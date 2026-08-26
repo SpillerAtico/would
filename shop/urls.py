@@ -1,0 +1,18 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.home, name='home'),
+    path('catalog/', views.catalog, name='catalog'),
+    path('category/<slug:slug>/', views.category_detail, name='category_detail'),
+    path('product/<slug:slug>/', views.product_detail, name='product_detail'),
+    path('cart/', views.cart_detail, name='cart_detail'),
+    path('cart/add/<int:variant_id>/', views.cart_add, name='cart_add'),
+    path('cart/remove/<str:key>/', views.cart_remove, name='cart_remove'),
+    path('cart/add-ajax/', views.cart_add_ajax, name='cart_add_ajax'),
+    path('cart/update-ajax/', views.cart_update_ajax, name='cart_update_ajax'),
+    path('cart/remove-ajax/', views.cart_remove_ajax, name='cart_remove_ajax'),
+    path('checkout/', views.checkout, name='checkout'),
+    path('buy-now/<int:variant_id>/', views.buy_now, name='buy_now'),
+    path('profile/', views.profile, name='profile'),
+]

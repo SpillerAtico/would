@@ -1,0 +1,358 @@
+[
+  {
+    "model": "shop.category",
+    "pk": 1,
+    "fields": {
+      "name": "Женские",
+      "slug": "zhenskie"
+    }
+  },
+  {
+    "model": "shop.category",
+    "pk": 2,
+    "fields": {
+      "name": "Мужские",
+      "slug": "muzhskie"
+    }
+  },
+  {
+    "model": "shop.tag",
+    "pk": 1,
+    "fields": {
+      "name": "Антивандальный",
+      "slug": "antivandalnyy"
+    }
+  },
+  {
+    "model": "shop.tag",
+    "pk": 2,
+    "fields": {
+      "name": "Ацетат",
+      "slug": "atsetat"
+    }
+  },
+  {
+    "model": "shop.tag",
+    "pk": 3,
+    "fields": {
+      "name": "Гриламид",
+      "slug": "grilamid"
+    }
+  },
+  {
+    "model": "shop.tag",
+    "pk": 4,
+    "fields": {
+      "name": "Медицинская сталь",
+      "slug": "meditsinskaya-stal"
+    }
+  },
+  {
+    "model": "shop.tag",
+    "pk": 5,
+    "fields": {
+      "name": "Металл",
+      "slug": "metall"
+    }
+  },
+  {
+    "model": "shop.tag",
+    "pk": 6,
+    "fields": {
+      "name": "Пластик",
+      "slug": "plastik"
+    }
+  },
+  {
+    "model": "shop.tag",
+    "pk": 7,
+    "fields": {
+      "name": "Титан",
+      "slug": "titan"
+    }
+  },
+  {
+    "model": "shop.tag",
+    "pk": 8,
+    "fields": {
+      "name": "Авиаторы",
+      "slug": "aviatory"
+    }
+  },
+  {
+    "model": "shop.tag",
+    "pk": 9,
+    "fields": {
+      "name": "Бабочки",
+      "slug": "babochki"
+    }
+  },
+  {
+    "model": "shop.tag",
+    "pk": 10,
+    "fields": {
+      "name": "Вайфаер",
+      "slug": "vayfaer"
+    }
+  },
+  {
+    "model": "shop.tag",
+    "pk": 11,
+    "fields": {
+      "name": "Геометрия",
+      "slug": "geometriya"
+    }
+  },
+  {
+    "model": "shop.tag",
+    "pk": 12,
+    "fields": {
+      "name": "Квадратные",
+      "slug": "kvadratnye"
+    }
+  },
+  {
+    "model": "shop.tag",
+    "pk": 13,
+    "fields": {
+      "name": "Клабастер",
+      "slug": "klabaster"
+    }
+  },
+  {
+    "model": "shop.tag",
+    "pk": 14,
+    "fields": {
+      "name": "Кошачий глаз",
+      "slug": "koshiy-glaz"
+    }
+  },
+  {
+    "model": "shop.tag",
+    "pk": 15,
+    "fields": {
+      "name": "Круглые",
+      "slug": "kruglye"
+    }
+  },
+  {
+    "model": "shop.tag",
+    "pk": 16,
+    "fields": {
+      "name": "Многоугольные",
+      "slug": "mnogougolnye"
+    }
+  },
+  {
+    "model": "shop.tag",
+    "pk": 17,
+    "fields": {
+      "name": "Овальные",
+      "slug": "ovalnye"
+    }
+  },
+  {
+    "model": "shop.tag",
+    "pk": 18,
+    "fields": {
+      "name": "Панто",
+      "slug": "panto"
+    }
+  },
+  {
+    "model": "shop.tag",
+    "pk": 19,
+    "fields": {
+      "name": "Прямоугольные",
+      "slug": "pryamougolnye"
+    }
+  },
+  {
+    "model": "shop.tag",
+    "pk": 20,
+    "fields": {
+      "name": "Спортивные",
+      "slug": "sportivnye"
+    }
+  },
+  {
+    "model": "shop.producttype",
+    "pk": 1,
+    "fields": {
+      "name": "Антивандальный",
+      "slug": "antivandalnyy",
+      "type": "material"
+    }
+  },
+  {
+    "model": "shop.producttype",
+    "pk": 2,
+    "fields": {
+      "name": "Ацетат",
+      "slug": "atsetat",
+      "type": "material"
+    }
+  },
+  {
+    "model": "shop.producttype",
+    "pk": 3,
+    "fields": {
+      "name": "Гриламид",
+      "slug": "grilamid",
+      "type": "material"
+    }
+  },
+  {
+    "model": "shop.producttype",
+    "pk": 4,
+    "fields": {
+      "name": "Медицинская сталь",
+      "slug": "meditsinskaya-stal",
+      "type": "material"
+    }
+  },
+  {
+    "model": "shop.producttype",
+    "pk": 5,
+    "fields": {
+      "name": "Металл",
+      "slug": "metall",
+      "type": "material"
+    }
+  },
+  {
+    "model": "shop.producttype",
+    "pk": 6,
+    "fields": {
+      "name": "Пластик",
+      "slug": "plastik",
+      "type": "material"
+    }
+  },
+  {
+    "model": "shop.producttype",
+    "pk": 7,
+    "fields": {
+      "name": "Титан",
+      "slug": "titan",
+      "type": "material"
+    }
+  },
+  {
+    "model": "shop.producttype",
+    "pk": 8,
+    "fields": {
+      "name": "Авиаторы",
+      "slug": "aviatory",
+      "type": "shape"
+    }
+  },
+  {
+    "model": "shop.producttype",
+    "pk": 9,
+    "fields": {
+      "name": "Бабочки",
+      "slug": "babochki",
+      "type": "shape"
+    }
+  },
+  {
+    "model": "shop.producttype",
+    "pk": 10,
+    "fields": {
+      "name": "Вайфаер",
+      "slug": "vayfaer",
+      "type": "shape"
+    }
+  },
+  {
+    "model": "shop.producttype",
+    "pk": 11,
+    "fields": {
+      "name": "Геометрия",
+      "slug": "geometriya",
+      "type": "shape"
+    }
+  },
+  {
+    "model": "shop.producttype",
+    "pk": 12,
+    "fields": {
+      "name": "Квадратные",
+      "slug": "kvadratnye",
+      "type": "shape"
+    }
+  },
+  {
+    "model": "shop.producttype",
+    "pk": 13,
+    "fields": {
+      "name": "Клабастер",
+      "slug": "klabaster",
+      "type": "shape"
+    }
+  },
+  {
+    "model": "shop.producttype",
+    "pk": 14,
+    "fields": {
+      "name": "Кошачий глаз",
+      "slug": "koshiy-glaz",
+      "type": "shape"
+    }
+  },
+  {
+    "model": "shop.producttype",
+    "pk": 15,
+    "fields": {
+      "name": "Круглые",
+      "slug": "kruglye",
+      "type": "shape"
+    }
+  },
+  {
+    "model": "shop.producttype",
+    "pk": 16,
+    "fields": {
+      "name": "Многоугольные",
+      "slug": "mnogougolnye",
+      "type": "shape"
+    }
+  },
+  {
+    "model": "shop.producttype",
+    "pk": 17,
+    "fields": {
+      "name": "Овальные",
+      "slug": "ovalnye",
+      "type": "shape"
+    }
+  },
+  {
+    "model": "shop.producttype",
+    "pk": 18,
+    "fields": {
+      "name": "Панто",
+      "slug": "panto",
+      "type": "shape"
+    }
+  },
+  {
+    "model": "shop.producttype",
+    "pk": 19,
+    "fields": {
+      "name": "Прямоугольные",
+      "slug": "pryamougolnye",
+      "type": "shape"
+    }
+  },
+  {
+    "model": "shop.producttype",
+    "pk": 20,
+    "fields": {
+      "name": "Спортивные",
+      "slug": "sportivnye",
+      "type": "shape"
+    }
+  }
+]

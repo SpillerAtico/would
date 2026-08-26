@@ -1,0 +1,12 @@
+{% extends 'shop/base.html' %}
+{% block title %}Заказ оформлен{% endblock %}
+{% block content %}
+<div class="text-center">
+    <h1>Спасибо за заказ!</h1>
+    <h3>Заказ #{{ order.id }} оформлен</h3>
+    <p>Сумма: {{ order.total_amount }} ₽</p>
+    <p>Статус: {{ order.get_status_display }}</p>
+    <a href="{% url 'home' %}" class="btn btn-primary">На главную</a>
+    <a href="{% url 'profile' %}" class="btn btn-secondary">Мои заказы</a>
+</div>
+{% endblock %}

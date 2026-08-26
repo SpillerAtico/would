@@ -1,0 +1,24 @@
+{% extends 'shop/base.html' %}
+{% block title %}Быстрый заказ{% endblock %}
+{% block content %}
+<h1>Быстрый заказ</h1>
+<div class="row">
+    <div class="col-md-4">
+        <img src="{% if variant.image %}{{ variant.image.url }}{% else %}{{ product.image.url }}{% endif %}" class="img-fluid">
+        <h4>{{ product.name }}</h4>
+        <p>{{ variant.color }} {{ variant.size }}</p>
+        <p class="h4">{{ product.final_price }} ₽</p>
+    </div>
+    <div class="col-md-6">
+        <form method="post">
+            {% csrf_token %}
+            <input type="number" name="quantity" value="1" min="1" class="form-control mb-2" required>
+            <input type="tel" name="phone" placeholder="Телефон *" class="form-control mb-2" required>
+            <textarea name="address" placeholder="Адрес доставки *" class="form-control mb-2" required></textarea>
+            <textarea name="comment" placeholder="Комментарий" class="form-control mb-2"></textarea>
+            <button type="submit" class="btn btn-success">Оформить заказ</button>
+            <a href="{% url 'product_detail' product.slug %}" class="btn btn-secondary">Назад</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

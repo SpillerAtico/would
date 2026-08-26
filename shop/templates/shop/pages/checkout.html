@@ -1,0 +1,13 @@
+{% extends 'shop/base.html' %}
+{% block title %}Оформление заказа{% endblock %}
+{% block content %}
+<h1>Оформление заказа</h1>
+<h3>Сумма: {{ cart.get_total_price }} ₽</h3>
+<form method="post">
+    {% csrf_token %}
+    <input type="tel" name="phone" placeholder="Телефон *" class="form-control mb-2" required>
+    <textarea name="address" placeholder="Адрес доставки *" class="form-control mb-2" required></textarea>
+    <textarea name="comment" placeholder="Комментарий" class="form-control mb-2"></textarea>
+    <button type="submit" class="btn btn-success">Подтвердить заказ</button>
+</form>
+{% endblock %}

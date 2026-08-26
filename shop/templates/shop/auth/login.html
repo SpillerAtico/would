@@ -1,0 +1,134 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}Вход — would{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <div class="login-box">
+        <h1 class="login-title">Добро пожаловать в <span class="brand">would</span></h1>
+        <p class="login-subtitle">Войдите в свой аккаунт</p>
+
+        {% if form.errors %}
+            <div class="login-error">
+                Неверное имя пользователя или пароль
+            </div>
+        {% endif %}
+
+        <form method="post" class="login-form">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="username">Имя пользователя</label>
+                <input type="text" name="username" id="username" class="form-input" required autofocus>
+            </div>
+            <div class="form-group">
+                <label for="password">Пароль</label>
+                <input type="password" name="password" id="password" class="form-input" required>
+            </div>
+            <button type="submit" class="login-btn">Войти</button>
+        </form>
+
+        <div class="login-footer">
+            <p>Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a></p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .login-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 80vh;
+        padding: 20px;
+    }
+    .login-box {
+        max-width: 400px;
+        width: 100%;
+        padding: 40px;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+    .login-title {
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        text-align: center;
+    }
+    .login-title .brand {
+        font-weight: 700;
+        font-size: 28px;
+        font-family: 'Inter', monospace;
+        letter-spacing: -0.02em;
+    }
+    .login-subtitle {
+        color: #888;
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 15px;
+    }
+    .login-error {
+        background: #ffebee;
+        color: #c62828;
+        padding: 12px 16px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-size: 14px;
+    }
+    .form-group {
+        margin-bottom: 20px;
+    }
+    .form-group label {
+        display: block;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 6px;
+    }
+    .form-input {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 15px;
+        transition: border-color 0.2s;
+        background: #fafafa;
+        box-sizing: border-box;
+    }
+    .form-input:focus {
+        outline: none;
+        border-color: #111;
+        background: #fff;
+    }
+    .login-btn {
+        width: 100%;
+        padding: 14px;
+        background: #111;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+        margin-top: 4px;
+    }
+    .login-btn:hover {
+        background: #333;
+    }
+    .login-footer {
+        text-align: center;
+        margin-top: 24px;
+        font-size: 14px;
+        color: #888;
+    }
+    .login-footer a {
+        color: #111;
+        font-weight: 500;
+        text-decoration: none;
+    }
+    .login-footer a:hover {
+        text-decoration: underline;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,194 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}Избранное — would{% endblock %}
+
+{% block extra_css %}
+<style>
+    .wishlist-page {
+        max-width: 1200px;
+        margin: 120px auto 60px;
+        padding: 0 20px;
+    }
+
+    .wishlist-title {
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .wishlist-sub {
+        color: #888;
+        margin-bottom: 32px;
+    }
+
+    .wishlist-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 24px;
+    }
+
+    .wishlist-card {
+        background: #f8f8f8;
+        border-radius: 10px;
+        overflow: hidden;
+        transition: transform 0.2s;
+        position: relative;
+    }
+
+    .wishlist-card:hover {
+        transform: scale(1.02);
+    }
+
+    .wishlist-card .image {
+        aspect-ratio: 1 / 1;
+        background: #f0f0f0;
+        overflow: hidden;
+    }
+
+    .wishlist-card .image img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .wishlist-card .info {
+        padding: 12px 16px 16px;
+    }
+
+    .wishlist-card .name {
+        font-weight: 500;
+        font-size: 15px;
+        margin-bottom: 4px;
+    }
+
+    .wishlist-card .price {
+        font-weight: 600;
+        font-size: 16px;
+    }
+
+    .wishlist-card .old-price {
+        font-size: 14px;
+        color: #888;
+        text-decoration: line-through;
+        margin-left: 8px;
+        font-weight: 400;
+    }
+
+    .wishlist-card .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 12px;
+    }
+
+    .wishlist-card .actions a {
+        flex: 1;
+        padding: 8px;
+        text-align: center;
+        border-radius: 6px;
+        font-size: 13px;
+        text-decoration: none;
+        transition: all 0.2s;
+        border: 1px solid #ddd;
+        color: #111;
+        background: #fff;
+    }
+
+    .wishlist-card .actions a:hover {
+        background: #111;
+        color: #fff;
+        border-color: #111;
+    }
+
+    .wishlist-card .actions .remove {
+        border-color: #c62828;
+        color: #c62828;
+        background: transparent;
+    }
+
+    .wishlist-card .actions .remove:hover {
+        background: #c62828;
+        color: #fff;
+        border-color: #c62828;
+    }
+
+    .empty-wishlist {
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    .empty-wishlist .icon {
+        font-size: 48px;
+        color: #ddd;
+        margin-bottom: 16px;
+    }
+
+    .empty-wishlist h2 {
+        font-size: 24px;
+        font-weight: 500;
+        margin-bottom: 8px;
+    }
+
+    .empty-wishlist p {
+        color: #888;
+        margin-bottom: 20px;
+    }
+
+    .empty-wishlist a {
+        color: #111;
+        text-decoration: none;
+        border-bottom: 1px solid #111;
+        padding-bottom: 2px;
+    }
+
+    @media (max-width: 600px) {
+        .wishlist-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .wishlist-card .actions {
+            flex-direction: column;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="wishlist-page">
+    <h1 class="wishlist-title">Избранное</h1>
+    <p class="wishlist-sub">Товары, которые вы отметили</p>
+
+    {% if items %}
+        <div class="wishlist-grid">
+            {% for item in items %}
+                <div class="wishlist-card">
+                    <div class="image">
+                        <img src="{{ item.product.preview_image_1 }}" alt="{{ item.product.name }}">
+                    </div>
+                    <div class="info">
+                        <div class="name">{{ item.product.name }}</div>
+                        <div class="price">
+                            {{ item.product.final_price|floatformat:2 }} ₽
+                            {% if item.product.discount_price %}
+                                <span class="old-price">{{ item.product.price|floatformat:2 }} ₽</span>
+                            {% endif %}
+                        </div>
+                        <div class="actions">
+                            <a href="{{ item.product.get_absolute_url }}">Смотреть</a>
+                            <a href="{% url 'remove_from_wishlist' item.product.id %}" class="remove">Удалить</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-wishlist">
+            <div class="icon">❤️</div>
+            <h2>Избранное пусто</h2>
+            <p>Добавляйте товары, чтобы не потерять их</p>
+            <a href="{% url 'catalog' %}">Перейти в каталог</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

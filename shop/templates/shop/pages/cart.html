@@ -1,0 +1,554 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}Корзина — would{% endblock %}
+
+{% block extra_css %}
+<style>
+    .cart-page {
+        max-width: 1200px;
+        margin: 120px auto 60px;
+        padding: 0 20px;
+    }
+
+    .cart-title {
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 32px;
+    }
+
+    .cart-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 40px;
+    }
+
+    .cart-items {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .cart-item {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 16px 20px;
+        background: #f8f8f8;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+    }
+
+    .cart-item.removing {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+
+    .cart-item-image {
+        width: 80px;
+        height: 80px;
+        flex-shrink: 0;
+        background: #f0f0f0;
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+    .cart-item-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .cart-item-info {
+        flex: 1;
+    }
+
+    .cart-item-name {
+        font-weight: 500;
+        font-size: 16px;
+        margin-bottom: 4px;
+    }
+
+    .cart-item-variant {
+        font-size: 14px;
+        color: #888;
+    }
+
+    .cart-item-quantity {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 8px;
+    }
+
+    .cart-item-quantity button {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1px solid #ddd;
+        background: #fff;
+        cursor: pointer;
+        font-size: 16px;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .cart-item-quantity button:hover {
+        background: #111;
+        color: #fff;
+        border-color: #111;
+    }
+
+    .cart-item-quantity button:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+    }
+
+    .cart-item-quantity span {
+        font-size: 16px;
+        font-weight: 500;
+        min-width: 24px;
+        text-align: center;
+    }
+
+    .cart-item-price {
+        text-align: right;
+        flex-shrink: 0;
+        min-width: 120px;
+    }
+
+    .cart-item-price .current {
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    .cart-item-price .old {
+        font-size: 14px;
+        color: #888;
+        text-decoration: line-through;
+        display: block;
+    }
+
+    .cart-item-remove {
+        color: #c62828;
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 14px;
+        padding: 6px 12px;
+        border-radius: 6px;
+        transition: background 0.2s;
+    }
+
+    .cart-item-remove:hover {
+        background: #ffebee;
+    }
+
+    /* Итого */
+    .cart-summary {
+        background: #f8f8f8;
+        padding: 30px;
+        border-radius: 12px;
+        align-self: start;
+        position: sticky;
+        top: 100px;
+        transition: all 0.3s ease;
+    }
+
+    .cart-summary h3 {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #e5e5e5;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        font-size: 15px;
+    }
+
+    .summary-row.total {
+        font-size: 20px;
+        font-weight: 600;
+        padding-top: 16px;
+        border-top: 1px solid #e5e5e5;
+        margin-top: 8px;
+    }
+
+    .summary-row .loading {
+        opacity: 0.5;
+    }
+
+    .checkout-btn {
+        display: block;
+        width: 100%;
+        padding: 14px;
+        background: #111;
+        color: #fff;
+        text-align: center;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s;
+        margin-top: 20px;
+        text-decoration: none;
+    }
+
+    .checkout-btn:hover {
+        background: #333;
+    }
+
+    .checkout-btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+
+    .continue-shopping {
+        display: inline-block;
+        margin-top: 16px;
+        color: #888;
+        text-decoration: none;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 2px;
+        transition: color 0.2s;
+    }
+
+    .continue-shopping:hover {
+        color: #111;
+        border-bottom-color: #111;
+    }
+
+    .empty-cart {
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    .empty-cart .icon {
+        font-size: 48px;
+        color: #ddd;
+        margin-bottom: 16px;
+    }
+
+    .empty-cart h2 {
+        font-size: 24px;
+        font-weight: 500;
+        margin-bottom: 8px;
+    }
+
+    .empty-cart p {
+        color: #888;
+        margin-bottom: 20px;
+    }
+
+    .empty-cart a {
+        color: #111;
+        text-decoration: none;
+        border-bottom: 1px solid #111;
+        padding-bottom: 2px;
+    }
+
+    .notification {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        padding: 16px 24px;
+        border-radius: 10px;
+        background: #111;
+        color: #fff;
+        font-size: 14px;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.3s ease;
+        z-index: 9999;
+    }
+
+    .notification.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .notification.success {
+        background: #2e7d32;
+    }
+
+    .notification.error {
+        background: #c62828;
+    }
+
+    @media (max-width: 900px) {
+        .cart-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .cart-item {
+            flex-wrap: wrap;
+            padding: 16px;
+        }
+
+        .cart-item-price {
+            text-align: left;
+            width: 100%;
+        }
+
+        .cart-summary {
+            position: static;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .cart-item {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .cart-item-image {
+            width: 120px;
+            height: 120px;
+        }
+
+        .cart-item-quantity {
+            justify-content: center;
+        }
+
+        .cart-item-price {
+            text-align: center;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="cart-page">
+    <h1 class="cart-title">Корзина</h1>
+
+    <div id="cart-container">
+        {% if cart_items %}
+            <div class="cart-grid">
+                <div class="cart-items" id="cart-items">
+                    {% for item in cart_items %}
+                        <div class="cart-item" id="item-{{ item.key }}">
+                            <div class="cart-item-image">
+                                <img src="{{ item.image }}" alt="{{ item.product_name }}">
+                            </div>
+                            <div class="cart-item-info">
+                                <div class="cart-item-name">{{ item.product_name }}</div>
+                                <div class="cart-item-variant">{{ item.variant_color }} / {{ item.variant_size }}</div>
+                                <div class="cart-item-quantity">
+                                    <button onclick="updateQuantity('{{ item.key }}', -1)" id="btn-minus-{{ item.key }}">−</button>
+                                    <span id="qty-{{ item.key }}">{{ item.quantity }}</span>
+                                    <button onclick="updateQuantity('{{ item.key }}', 1)" id="btn-plus-{{ item.key }}">+</button>
+                                </div>
+                                <button class="cart-item-remove" onclick="removeItem('{{ item.key }}')">Удалить</button>
+                            </div>
+                            <div class="cart-item-price">
+                                <span class="current" id="price-{{ item.key }}">{{ item.total_price|floatformat:2 }} ₽</span>
+                                {% if item.old_price %}
+                                    <span class="old">{{ item.old_price|floatformat:2 }} ₽</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="cart-summary" id="cart-summary">
+                    <h3>Итого</h3>
+                    <div class="summary-row">
+                        <span>Товары (<span id="items-count">{{ cart_items|length }}</span>)</span>
+                        <span id="subtotal">{{ cart.get_total_price|floatformat:2 }} ₽</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Доставка</span>
+                        <span>Рассчитывается при оформлении</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>К оплате</span>
+                        <span id="total">{{ cart.get_total_price|floatformat:2 }} ₽</span>
+                    </div>
+                    <a href="{% url 'checkout' %}" class="checkout-btn" id="checkout-btn">Оформить заказ</a>
+                    <a href="{% url 'catalog' %}" class="continue-shopping">Продолжить покупки</a>
+                </div>
+            </div>
+        {% else %}
+            <div class="empty-cart">
+                <div class="icon">🛒</div>
+                <h2>Корзина пуста</h2>
+                <p>Добавьте товары из каталога</p>
+                <a href="{% url 'catalog' %}">Перейти в каталог</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Уведомление -->
+<div id="notification" class="notification"></div>
+
+<script>
+    function showNotification(message, type = 'success') {
+        const el = document.getElementById('notification');
+        el.textContent = message;
+        el.className = 'notification ' + type + ' show';
+        setTimeout(() => {
+            el.classList.remove('show');
+        }, 2500);
+    }
+
+    function updateQuantity(key, change) {
+        const span = document.getElementById('qty-' + key);
+        let qty = parseInt(span.textContent) + change;
+        if (qty < 1) qty = 1;
+
+        // Блокируем кнопки
+        document.getElementById('btn-minus-' + key).disabled = true;
+        document.getElementById('btn-plus-' + key).disabled = true;
+
+        fetch('/cart/update-ajax/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCookie('csrftoken')
+            },
+            body: JSON.stringify({ key: key, quantity: qty })
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                // Обновляем количество
+                span.textContent = qty;
+
+                // Обновляем цену позиции
+                const priceEl = document.getElementById('price-' + key);
+                if (data.item_total_price) {
+                    priceEl.textContent = data.item_total_price + ' ₽';
+                }
+
+                // Обновляем итоговую сумму
+                const totalEl = document.getElementById('total');
+                const subtotalEl = document.getElementById('subtotal');
+                const countEl = document.getElementById('items-count');
+
+                if (data.total_price) {
+                    totalEl.textContent = data.total_price + ' ₽';
+                    subtotalEl.textContent = data.total_price + ' ₽';
+                }
+                if (data.total_items !== undefined) {
+                    countEl.textContent = data.total_items;
+                }
+
+                // Обновляем счётчик в навбаре
+                const counter = document.getElementById('cart-counter');
+                if (counter && data.total_items !== undefined) {
+                    counter.textContent = data.total_items;
+                    if (data.total_items > 0) {
+                        counter.style.display = 'inline-block';
+                    } else {
+                        counter.style.display = 'none';
+                    }
+                }
+
+                showNotification('Количество обновлено ✅');
+            } else {
+                showNotification(data.message || 'Ошибка', 'error');
+            }
+        })
+        .catch(() => {
+            showNotification('Ошибка соединения', 'error');
+        })
+        .finally(() => {
+            document.getElementById('btn-minus-' + key).disabled = false;
+            document.getElementById('btn-plus-' + key).disabled = false;
+        });
+    }
+
+    function removeItem(key) {
+        if (!confirm('Удалить товар из корзины?')) return;
+
+        const item = document.getElementById('item-' + key);
+        item.classList.add('removing');
+
+        fetch('/cart/remove-ajax/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCookie('csrftoken')
+            },
+            body: JSON.stringify({ key: key })
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                // Удаляем элемент из DOM
+                setTimeout(() => {
+                    item.remove();
+
+                    // Обновляем итог
+                    const totalEl = document.getElementById('total');
+                    const subtotalEl = document.getElementById('subtotal');
+                    const countEl = document.getElementById('items-count');
+
+                    if (data.total_price !== undefined) {
+                        totalEl.textContent = data.total_price + ' ₽';
+                        subtotalEl.textContent = data.total_price + ' ₽';
+                    }
+                    if (data.total_items !== undefined) {
+                        countEl.textContent = data.total_items;
+                    }
+
+                    // Обновляем счётчик в навбаре
+                    const counter = document.getElementById('cart-counter');
+                    if (counter && data.total_items !== undefined) {
+                        counter.textContent = data.total_items;
+                        if (data.total_items > 0) {
+                            counter.style.display = 'inline-block';
+                        } else {
+                            counter.style.display = 'none';
+                        }
+                    }
+
+                    // Если корзина пуста — показываем пустую страницу
+                    if (data.total_items === 0) {
+                        document.getElementById('cart-container').innerHTML = `
+                            <div class="empty-cart">
+                                <div class="icon">🛒</div>
+                                <h2>Корзина пуста</h2>
+                                <p>Добавьте товары из каталога</p>
+                                <a href="{% url 'catalog' %}">Перейти в каталог</a>
+                            </div>
+                        `;
+                    }
+
+                    showNotification('Товар удалён 🗑️');
+                }, 300);
+            } else {
+                showNotification(data.message || 'Ошибка', 'error');
+                item.classList.remove('removing');
+            }
+        })
+        .catch(() => {
+            showNotification('Ошибка соединения', 'error');
+            item.classList.remove('removing');
+        });
+    }
+
+    function getCookie(name) {
+        let value = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    value = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return value;
+    }
+</script>
+{% endblock %}

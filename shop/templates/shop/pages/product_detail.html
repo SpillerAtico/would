@@ -1,0 +1,59 @@
+{% extends 'shop/base.html' %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <img src="{{ product.image.url }}" class="img-fluid">
+    </div>
+    <div class="col-md-6">
+        <h1>{{ product.name }}</h1>
+        <p class="h3">{{ product.final_price }} ₽</p>
+        {% if product.discount_price %}<p class="text-danger">Было: {{ product.price }} ₽</p>{% endif %}
+        <p>{{ product.description }}</p>
+        <h4>Варианты:</h4>
+        <div class="row">
+            {% for variant in variants %}
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    {% if variant.image %}<img src="{{ variant.image.url }}" class="card-img-top">{% endif %}
+                    <div class="card-body">
+                        <p>{{ variant.color }} {{ variant.size }}</p>
+                        <button class="btn btn-success add-to-cart" data-variant-id="{{ variant.id }}">В корзину</button>
+                        <a href="{% url 'buy_now' variant.id %}" class="btn btn-danger mt-2">Купить сейчас</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% if user.is_authenticated %}
+            {% if in_wishlist %}
+                <a href="{% url 'remove_from_wishlist' product.id %}" class="btn btn-outline-danger">Убрать из избранного</a>
+            {% else %}
+                <a href="{% url 'add_to_wishlist' product.id %}" class="btn btn-outline-primary">Добавить в избранное</a>
+            {% endif %}
+        {% endif %}
+    </div>
+</div>
+<script>
+document.querySelectorAll('.add-to-cart').forEach(btn => {
+    btn.addEventListener('click', function() {
+        fetch('/cart/add-ajax/', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken')},
+            body: JSON.stringify({variant_id: this.dataset.variantId, quantity: 1})
+        })
+        .then(r => r.json())
+        .then(data => {
+            if(data.success) {
+                alert(data.message);
+                let counter = document.getElementById('cart-counter');
+                if(counter && data.total_items) {
+                    counter.textContent = data.total_items;
+                    counter.style.display = 'inline-block';
+                }
+            } else alert('Ошибка');
+        });
+    });
+});
+</script>
+{% endblock %}

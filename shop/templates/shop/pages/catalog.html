@@ -1,0 +1,621 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}Каталог — would{% endblock %}
+
+{% block extra_css %}
+<style>
+    .catalog-layout {
+        display: flex;
+        gap: 32px;
+        max-width: 1720px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+    .sidebar {
+        width: 280px;
+        flex-shrink: 0;
+    }
+    .product-grid {
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+    }
+    @media (max-width: 1280px) {
+        .product-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+        .catalog-layout { flex-direction: column; }
+        .sidebar { width: 100%; }
+        .product-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+        .product-grid { grid-template-columns: 1fr; }
+    }
+
+    .product-card {
+        background: #fff;
+        transition: transform 0.25s ease;
+        cursor: pointer;
+    }
+    .product-card:hover {
+        transform: scale(1.02);
+    }
+    .product-image {
+        position: relative;
+        background-color: #f5f5f5;
+        aspect-ratio: 1 / 1;
+        width: 100%;
+        overflow: hidden;
+        margin-bottom: 14px;
+        border-radius: 8px;
+    }
+
+    .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+        transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .product-image img {
+        transform: scale(1.03);
+    }
+    .product-info {
+        padding: 0 4px;
+    }
+    .product-title {
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.4;
+        margin-bottom: 8px;
+        color: #000;
+    }
+    .price-wrapper {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 8px;
+    }
+    .current-price {
+        font-size: 18px;
+        font-weight: 600;
+    }
+    .old-price {
+        font-size: 16px;
+        color: #888;
+        text-decoration: line-through;
+    }
+    .heart-icon {
+        position: absolute;
+        bottom: 16px;
+        right: 16px;
+        font-size: 22px;
+        color: #666;
+        cursor: pointer;
+        transition: all 0.2s;
+        background: rgba(255,255,255,0.8);
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .heart-icon:hover {
+        color: #ef4444;
+        transform: scale(1.1);
+    }
+    .heart-icon i {
+        pointer-events: none;
+    }
+
+    .filter-section {
+        border-bottom: 1px solid #e5e5e5;
+        margin-bottom: 16px;
+    }
+    .filter-header {
+        padding: 12px 0;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        user-select: none;
+    }
+    .filter-header:hover {
+        color: #000;
+    }
+    .filter-header i {
+        transition: transform 0.3s;
+    }
+    .filter-header.open i {
+        transform: rotate(180deg);
+    }
+    .filter-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+    }
+    .filter-content.open {
+        max-height: 500px;
+    }
+    .filter-option {
+        padding: 8px 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+    }
+    .filter-option input {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+    }
+    .filter-option label {
+        cursor: pointer;
+        font-size: 14px;
+        flex: 1;
+    }
+    .filter-count {
+        color: #999;
+        font-size: 12px;
+    }
+    .reset-filters {
+        width: 100%;
+        padding: 10px;
+        margin-top: 20px;
+        border: 1px solid #e5e5e5;
+        background: white;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .reset-filters:hover {
+        background: #f5f5f5;
+    }
+    .filter-title-main {
+        font-size: 20px;
+        font-weight: 500;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #000;
+    }
+
+    .search-section {
+        max-width: 1720px;
+        margin: 0 auto 30px;
+        padding: 0 20px;
+    }
+    .search-box {
+        max-width: 500px;
+        margin: 0 auto 20px auto;
+        position: relative;
+    }
+    .search-box input {
+        width: 100%;
+        padding: 14px 20px 14px 48px;
+        border: 1px solid #e5e5e5;
+        border-radius: 50px;
+        font-size: 15px;
+        outline: none;
+        transition: all 0.2s;
+    }
+    .search-box input:focus {
+        border-color: #000;
+    }
+    .search-box i {
+        position: absolute;
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #999;
+    }
+    .tags-cloud {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin-bottom: 15px;
+    }
+    .tag {
+        padding: 8px 18px;
+        background: #f5f5f5;
+        border-radius: 30px;
+        font-size: 13px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .tag:hover {
+        background: #e5e5e5;
+    }
+    .tag.active {
+        background: #000;
+        color: white;
+    }
+    .suggestions {
+        text-align: center;
+        font-size: 13px;
+        color: #999;
+        margin-bottom: 10px;
+    }
+    .results-count {
+        text-align: center;
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 30px;
+    }
+    .dynamic-title-wrap {
+        text-align: center;
+        margin-bottom: 24px;
+        margin-top: 100px;
+    }
+    #dynamic-title {
+        font-size: 2rem;
+        font-weight: 600;
+    }
+    @media (max-width: 640px) {
+        #dynamic-title { font-size: 1.5rem; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="catalog-page">
+    <div class="dynamic-title-wrap">
+        <h1 id="dynamic-title" class="transition-all duration-300">
+            Оправы
+        </h1>
+    </div>
+
+    <div class="search-section">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="search-input" placeholder="Поиск по названию, бренду, стилю..." onkeyup="handleSearch()">
+        </div>
+        <div class="tags-cloud" id="tags-cloud"></div>
+        <div class="suggestions" id="suggestions"></div>
+        <div class="results-count" id="results-count"></div>
+    </div>
+
+    <div class="catalog-layout">
+        <div class="sidebar">
+            <div class="filter-title-main">Фильтры</div>
+
+            <!-- категории тянутся с базы данных -->
+            <div class="filter-section">
+                <div class="filter-header" onclick="toggleSection(this)">
+                    Категория
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="filter-content" id="category-content">
+                    {% for category in categories %}
+                    <div class="filter-option" onclick="toggleCheckbox(this, 'category')">
+                        <input type="checkbox" value="{{ category.name }}" data-type="category">
+                        <label>{{ category.name }}</label>
+                        <span class="filter-count" id="count-category-{{ category.name }}">({{ category.product_count }})</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Материалы (динамические) -->
+            <div class="filter-section">
+                <div class="filter-header" onclick="toggleSection(this)">
+                    Материал
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="filter-content" id="material-content">
+                    {% for material in materials %}
+                    <div class="filter-option" onclick="toggleCheckbox(this, 'material')">
+                        <input type="checkbox" value="{{ material.name }}" data-type="material">
+                        <label>{{ material.name }}</label>
+                        <span class="filter-count" id="count-material-{{ material.name }}">({{ material.product_count }})</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Формы (динамические) -->
+            <div class="filter-section">
+                <div class="filter-header" onclick="toggleSection(this)">
+                    Форма
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="filter-content" id="shape-content">
+                    {% for shape in shapes %}
+                    <div class="filter-option" onclick="toggleCheckbox(this, 'shape')">
+                        <input type="checkbox" value="{{ shape.name }}" data-type="shape">
+                        <label>{{ shape.name }}</label>
+                        <span class="filter-count" id="count-shape-{{ shape.name }}">({{ shape.product_count }})</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <button class="reset-filters" onclick="resetAllFilters()">
+                <i class="fas fa-undo-alt mr-2"></i> Сбросить все фильтры
+            </button>
+        </div>
+
+        <div class="product-grid" id="products-grid"></div>
+    </div>
+</div>
+
+<script>
+    // ТОВАРЫ ИЗ БАЗЫ ДАННЫХ DJANGO
+    const products = [
+        {% for product in products %}
+        {
+            id: {{ product.id }},
+            name: "{{ product.name|escapejs }}",
+            price: {{ product.final_price|floatformat:0 }},
+            oldPrice: {% if product.discount_price %}{{ product.price|floatformat:0 }}{% else %}null{% endif %},
+            image: "{{ product.preview_image_1 }}",
+            url: "{{ product.get_absolute_url }}",
+            category: "{{ product.category.name }}",
+            material: "{{ product.variants.first.color|default:'Ацетат' }}",
+            shape: "{{ product.variants.first.size|default:'Квадратные' }}",
+            brand: "{{ product.category.name|default:'would' }}",
+            style: ["Классика"],
+            season: "Весна"
+        },
+        {% endfor %}
+    ];
+
+    // Динамическое построение доступных тегов (материалы и формы)
+    let allMaterials = [...new Set(products.map(p => p.material).filter(Boolean))];
+    let allShapes = [...new Set(products.map(p => p.shape).filter(Boolean))];
+    let allCategories = [...new Set(products.map(p => p.category).filter(Boolean))];
+
+    function getCountByFilter(products, key, value) {
+        return products.filter(p => p[key] === value).length;
+    }
+
+    function updateFilterCounts() {
+        allCategories.forEach(cat => {
+            const span = document.getElementById(`count-category-${cat}`);
+            if (span) span.textContent = `(${getCountByFilter(products, 'category', cat)})`;
+        });
+        allMaterials.forEach(mat => {
+            const span = document.getElementById(`count-material-${mat}`);
+            if (span) span.textContent = `(${getCountByFilter(products, 'material', mat)})`;
+        });
+        allShapes.forEach(shape => {
+            const span = document.getElementById(`count-shape-${shape}`);
+            if (span) span.textContent = `(${getCountByFilter(products, 'shape', shape)})`;
+        });
+    }
+
+
+    let activeFilters = {
+        category: new Set(),
+        material: new Set(),
+        shape: new Set()
+    };
+
+    let activeQuickTags = new Set();
+    let searchQuery = '';
+
+
+    const popularTags = [
+        { name: "Ray-Ban", type: "brand" },
+        { name: "Классика", type: "style" },
+        { name: "Спорт", type: "style" },
+        { name: "Люкс", type: "style" },
+        { name: "Лето", type: "season" },
+        { name: "Весна", type: "season" }
+    ];
+
+    const brandsFromProducts = [...new Set(products.map(p => p.brand))];
+    brandsFromProducts.forEach(b => {
+        if (!popularTags.some(t => t.name === b)) {
+            popularTags.push({ name: b, type: "brand" });
+        }
+    });
+
+    function renderQuickTags() {
+        const container = document.getElementById('tags-cloud');
+        if (!container) return;
+        container.innerHTML = popularTags.map(tag => `
+            <div class="tag ${activeQuickTags.has(tag.name) ? 'active' : ''}" onclick="toggleQuickTag('${tag.name.replace(/'/g, "\\'")}')">
+                ${tag.name}
+            </div>
+        `).join('');
+    }
+
+    function toggleQuickTag(tagName) {
+        if (activeQuickTags.has(tagName)) {
+            activeQuickTags.delete(tagName);
+        } else {
+            activeQuickTags.add(tagName);
+        }
+        renderQuickTags();
+        updateSuggestionsBasedOnSearch();
+        updateTitleAndRender();
+    }
+
+    function handleSearch() {
+        searchQuery = document.getElementById('search-input').value.toLowerCase();
+        updateSuggestionsBasedOnSearch();
+        updateTitleAndRender();
+    }
+
+    function updateSuggestionsBasedOnSearch() {
+        const suggestionsDiv = document.getElementById('suggestions');
+        if (!suggestionsDiv) return;
+
+        if (searchQuery && searchQuery.length > 1) {
+            const matchingTags = popularTags.filter(tag =>
+                tag.name.toLowerCase().includes(searchQuery) && !activeQuickTags.has(tag.name)
+            ).slice(0, 5);
+
+            if (matchingTags.length > 0) {
+                suggestionsDiv.innerHTML = `Быстрый фильтр: ${matchingTags.map(tag =>
+                    `<span class="tag" style="display: inline-block; margin: 0 5px;" onclick="toggleQuickTag('${tag.name}')">+ ${tag.name}</span>`
+                ).join('')}`;
+                return;
+            }
+        }
+        suggestionsDiv.innerHTML = '';
+    }
+
+    function toggleSection(header) {
+        header.classList.toggle('open');
+        const content = header.nextElementSibling;
+        content.classList.toggle('open');
+    }
+
+    function toggleCheckbox(element, filterType) {
+        const checkbox = element.querySelector('input');
+        checkbox.checked = !checkbox.checked;
+        const value = checkbox.value;
+
+        if (checkbox.checked) {
+            activeFilters[filterType].add(value);
+        } else {
+            activeFilters[filterType].delete(value);
+        }
+        updateTitleAndRender();
+    }
+
+    function resetAllFilters() {
+        activeFilters = { category: new Set(), material: new Set(), shape: new Set() };
+        activeQuickTags.clear();
+        searchQuery = '';
+        const searchInput = document.getElementById('search-input');
+        if (searchInput) searchInput.value = '';
+
+        document.querySelectorAll('.filter-option input').forEach(cb => {
+            cb.checked = false;
+        });
+
+        renderQuickTags();
+        updateSuggestionsBasedOnSearch();
+        updateTitleAndRender();
+    }
+
+    function getFilteredProducts() {
+        return products.filter(product => {
+            const catMatch = activeFilters.category.size === 0 || activeFilters.category.has(product.category);
+            const matMatch = activeFilters.material.size === 0 || activeFilters.material.has(product.material);
+            const shapeMatch = activeFilters.shape.size === 0 || activeFilters.shape.has(product.shape);
+            if (!catMatch || !matMatch || !shapeMatch) return false;
+
+            let tagMatch = true;
+            if (activeQuickTags.size > 0) {
+                tagMatch = false;
+                for (let tag of activeQuickTags) {
+                    if (product.brand === tag ||
+                        (product.style && product.style.includes(tag)) ||
+                        product.season === tag ||
+                        product.category === tag ||
+                        product.material === tag ||
+                        product.shape === tag) {
+                        tagMatch = true;
+                        break;
+                    }
+                }
+            }
+            if (!tagMatch) return false;
+
+            let searchMatch = true;
+            if (searchQuery) {
+                searchMatch = product.name.toLowerCase().includes(searchQuery) ||
+                              product.brand.toLowerCase().includes(searchQuery) ||
+                              product.category.toLowerCase().includes(searchQuery) ||
+                              product.material.toLowerCase().includes(searchQuery) ||
+                              product.shape.toLowerCase().includes(searchQuery) ||
+                              (product.style && product.style.some(s => s.toLowerCase().includes(searchQuery))) ||
+                              (product.season && product.season.toLowerCase().includes(searchQuery));
+            }
+            return searchMatch;
+        });
+    }
+
+    function updateTitleAndRender() {
+        const activeParts = [];
+
+        const cats = Array.from(activeFilters.category);
+        const mats = Array.from(activeFilters.material);
+        const shapes = Array.from(activeFilters.shape);
+        if (cats.length) activeParts.push(...cats);
+        if (mats.length) activeParts.push(...mats);
+        if (shapes.length) activeParts.push(...shapes);
+
+        if (activeQuickTags.size) activeParts.push(...Array.from(activeQuickTags));
+
+        let title = "Оправы";
+        if (searchQuery && activeParts.length === 0) {
+            title = `Поиск: "${searchQuery}"`;
+        } else if (activeParts.length > 0) {
+            const unique = [...new Set(activeParts)];
+            title = unique.slice(0, 4).join(" • ") + (unique.length > 4 ? ` +${unique.length-4}` : "");
+        }
+        document.getElementById('dynamic-title').innerText = title;
+
+        renderProducts();
+    }
+
+    function renderProducts() {
+        const container = document.getElementById('products-grid');
+        const resultsSpan = document.getElementById('results-count');
+        if (!container) return;
+
+        const filtered = getFilteredProducts();
+        const count = filtered.length;
+        resultsSpan.innerHTML = `Найдено ${count} ${getDeclension(count)}`;
+
+        if (count === 0) {
+            container.innerHTML = '<div class="col-span-full text-center py-12 text-gray-500">Ничего не найдено. Измените фильтры.</div>';
+            return;
+        }
+
+        container.innerHTML = filtered.map(product => `
+            <div class="product-card" onclick="window.location.href='${product.url}'">
+                <div class="product-image">
+                    <img src="${product.image}" alt="${product.name}">
+                    <div onclick="toggleLike(this, event)" class="heart-icon">
+                        <i class="fa-regular fa-heart"></i>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-title">${product.name}</div>
+                    <div class="price-wrapper">
+                        <span class="current-price">${product.price.toLocaleString('ru-RU')} ₽</span>
+                        ${product.oldPrice ? `<span class="old-price">${product.oldPrice.toLocaleString('ru-RU')} ₽</span>` : ''}
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function getDeclension(n) {
+        const titles = ['товар', 'товара', 'товаров'];
+        const cases = [2, 0, 1, 1, 1, 2];
+        return titles[(n % 100 > 4 && n % 100 < 20) ? 2 : cases[(n % 10 < 5) ? n % 10 : 5]];
+    }
+
+    function toggleLike(el, e) {
+        e.stopPropagation();
+        const icon = el.querySelector('i');
+        icon.classList.toggle('fa-regular');
+        icon.classList.toggle('fa-solid');
+        icon.classList.toggle('text-red-500');
+    }
+
+    window.onload = () => {
+        updateFilterCounts();
+        renderQuickTags();
+        renderProducts();
+        const firstHeader = document.querySelector('.filter-header');
+        if (firstHeader) {
+            firstHeader.classList.add('open');
+            firstHeader.nextElementSibling.classList.add('open');
+        }
+        updateTitleAndRender();
+    };
+</script>
+{% endblock %}

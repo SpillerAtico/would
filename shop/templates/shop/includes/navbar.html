@@ -1,0 +1,344 @@
+<header class="main-header">
+  <div class="header-inner">
+    <a href="{% url 'home' %}" class="logo">would</a>
+    <nav class="nav">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="{% url 'catalog' %}">КАТАЛОГ</a></li>
+        <li class="nav-item dropdown">
+          <a href="#">ЖЕНСКИЕ ОПРАВЫ</a>
+          <div class="mega-menu">
+            <div class="mega-container">
+              <div class="mega-col">
+                <h4>МАТЕРИАЛ</h4>
+                <a href="{% url 'catalog' %}?material=Антивандальный&category=Женские">Антивандальный</a>
+                <a href="{% url 'catalog' %}?material=Ацетат&category=Женские">Ацетат</a>
+                <a href="{% url 'catalog' %}?material=Гриламид&category=Женские">Гриламид</a>
+                <a href="{% url 'catalog' %}?material=Медицинская сталь&category=Женские">Медицинская сталь</a>
+                <a href="{% url 'catalog' %}?material=Металл&category=Женские">Металл</a>
+                <a href="{% url 'catalog' %}?material=Пластик&category=Женские">Пластик</a>
+                <a href="{% url 'catalog' %}?material=Титан&category=Женские">Титан</a>
+              </div>
+              <div class="mega-col">
+                <h4>ФОРМА</h4>
+                <a href="{% url 'catalog' %}?shape=Авиаторы&category=Женские">Авиаторы</a>
+                <a href="{% url 'catalog' %}?shape=Бабочки&category=Женские">Бабочки</a>
+                <a href="{% url 'catalog' %}?shape=Вайфаер&category=Женские">Вайфаер</a>
+                <a href="{% url 'catalog' %}?shape=Геометрия&category=Женские">Геометрия</a>
+                <a href="{% url 'catalog' %}?shape=Квадратные&category=Женские">Квадратные</a>
+                <a href="{% url 'catalog' %}?shape=Клабастер&category=Женские">Клабастер</a>
+                <a href="{% url 'catalog' %}?shape=Кошачий глаз&category=Женские">Кошачий глаз</a>
+                <a href="{% url 'catalog' %}?shape=Круглые&category=Женские">Круглые</a>
+                <a href="{% url 'catalog' %}?shape=Многоугольные&category=Женские">Многоугольные</a>
+                <a href="{% url 'catalog' %}?shape=Овальные&category=Женские">Овальные</a>
+                <a href="{% url 'catalog' %}?shape=Панто&category=Женские">Панто</a>
+                <a href="{% url 'catalog' %}?shape=Прямоугольные&category=Женские">Прямоугольные</a>
+                <a href="{% url 'catalog' %}?shape=Спортивные&category=Женские">Спортивные</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item dropdown">
+          <a href="#">МУЖСКИЕ ОПРАВЫ</a>
+          <div class="mega-menu">
+            <div class="mega-container">
+              <div class="mega-col">
+                <h4>МАТЕРИАЛ</h4>
+                <a href="{% url 'catalog' %}?material=Антивандальный&category=Мужские">Антивандальный</a>
+                <a href="{% url 'catalog' %}?material=Ацетат&category=Мужские">Ацетат</a>
+                <a href="{% url 'catalog' %}?material=Гриламид&category=Мужские">Гриламид</a>
+                <a href="{% url 'catalog' %}?material=Медицинская сталь&category=Мужские">Медицинская сталь</a>
+                <a href="{% url 'catalog' %}?material=Металл&category=Мужские">Металл</a>
+                <a href="{% url 'catalog' %}?material=Пластик&category=Мужские">Пластик</a>
+                <a href="{% url 'catalog' %}?material=Титан&category=Мужские">Титан</a>
+              </div>
+              <div class="mega-col">
+                <h4>ФОРМА</h4>
+                <a href="{% url 'catalog' %}?shape=Авиаторы&category=Мужские">Авиаторы</a>
+                <a href="{% url 'catalog' %}?shape=Вайфаер&category=Мужские">Вайфаер</a>
+                <a href="{% url 'catalog' %}?shape=Геометрия&category=Мужские">Геометрия</a>
+                <a href="{% url 'catalog' %}?shape=Квадратные&category=Мужские">Квадратные</a>
+                <a href="{% url 'catalog' %}?shape=Клабастер&category=Мужские">Клабастер</a>
+                <a href="{% url 'catalog' %}?shape=Круглые&category=Мужские">Круглые</a>
+                <a href="{% url 'catalog' %}?shape=Многоугольные&category=Мужские">Многоугольные</a>
+                <a href="{% url 'catalog' %}?shape=Овальные&category=Мужские">Овальные</a>
+                <a href="{% url 'catalog' %}?shape=Панто&category=Мужские">Панто</a>
+                <a href="{% url 'catalog' %}?shape=Прямоугольные&category=Мужские">Прямоугольные</a>
+                <a href="{% url 'catalog' %}?shape=Спортивные&category=Мужские">Спортивные</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item"><a href="#">БРЕНДЫ</a></li>
+        <li class="nav-item"><a href="#">СКИДКИ</a></li>
+      </ul>
+    </nav>
+    <div class="header-icons">
+      <button class="search-btn" id="searchToggle"><i class="fas fa-search"></i></button>
+      <form class="search-form" id="searchForm" action="{% url 'catalog' %}" method="get">
+        <input type="text" name="q" class="search-input" placeholder="Поиск...">
+      </form>
+      <a href="{% url 'profile' %}"><i class="fas fa-user"></i></a>
+      <a href="{% url 'wishlist_view' %}"><i class="fas fa-heart"></i></a>
+      <a href="{% url 'cart_detail' %}" class="cart-link">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-badge" id="cartCounter">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+.main-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: white;
+  padding: 20px 0;
+  z-index: 1000;
+}
+.header-inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.logo {
+  font-size: 1.6rem;
+  font-weight: 600;
+  text-decoration: none;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #111;
+}
+.nav-list {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-item > a {
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #111;
+  letter-spacing: 0.05em;
+  padding-bottom: 4px;
+  position: relative;
+}
+.nav-item > a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #111;
+  transition: width 0.25s;
+}
+.nav-item > a:hover::after {
+  width: 100%;
+}
+.dropdown {
+  position: static;
+}
+.mega-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  padding: 40px 0;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.05);
+  border-top: 1px solid #e5e5e5;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.2s ease;
+  z-index: 999;
+}
+.dropdown:hover .mega-menu {
+  opacity: 1;
+  visibility: visible;
+}
+.mega-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  gap: 60px;
+}
+.mega-col {
+  min-width: 200px;
+}
+.mega-col h4 {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  margin-bottom: 20px;
+  color: #999;
+}
+.mega-col a {
+  display: block;
+  font-size: 0.9rem;
+  color: #333;
+  text-decoration: none;
+  padding: 5px 0;
+}
+.mega-col a:hover {
+  color: #000;
+}
+.header-icons {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+}
+.header-icons a, .search-btn {
+  color: #111;
+  font-size: 1.2rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.search-form {
+  display: inline-block;
+}
+.search-input {
+  border: none;
+  background: transparent;
+  font-size: 0.9rem;
+  padding: 5px 0;
+  width: 0;
+  opacity: 0;
+  transition: 0.3s;
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+}
+.search-form:hover .search-input,
+.search-input:focus {
+  width: 140px;
+  opacity: 1;
+  border-bottom-color: #111;
+  outline: none;
+}
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  background: #111;
+  color: white;
+  font-size: 0.65rem;
+  padding: 2px 5px;
+  border-radius: 50%;
+  display: none;
+}
+@media (max-width: 900px) {
+  .header-inner {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .nav-list {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .mega-menu {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+    display: none;
+    padding: 20px;
+    box-shadow: none;
+    border-top: none;
+  }
+  .dropdown:hover .mega-menu {
+    display: block;
+  }
+  .mega-container {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+/* Стили для главной страницы */
+body.home-page .main-header {
+  background-color: transparent !important;
+}
+body.home-page .logo,
+body.home-page .nav-item > a,
+body.home-page .header-icons a,
+body.home-page .search-btn {
+  color: white !important;
+}
+body.home-page .nav-item > a::after {
+  background-color: white !important;
+}
+body.home-page .main-header:hover {
+  background-color: white !important;
+}
+body.home-page .main-header:hover .logo,
+body.home-page .main-header:hover .nav-item > a,
+body.home-page .main-header:hover .header-icons a,
+body.home-page .main-header:hover .search-btn {
+  color: #111 !important;
+}
+body.home-page .main-header:hover .nav-item > a::after {
+  background-color: #111 !important;
+}
+body.home-page .mega-menu,
+body.home-page .mega-menu * {
+  background-color: white !important;
+  color: #333 !important;
+}
+</style>
+
+<script>
+  const searchBtn = document.getElementById('searchToggle');
+  const searchInput = document.querySelector('.search-input');
+  if (searchBtn && searchInput) {
+    searchBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (searchInput.style.width === '0px' || searchInput.style.width === '') {
+        searchInput.style.width = '140px';
+        searchInput.style.opacity = '1';
+        searchInput.focus();
+      } else {
+        searchInput.style.width = '0';
+        searchInput.style.opacity = '0';
+      }
+    });
+  }
+  function updateCartCounter() {
+    fetch('/cart/add-ajax/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') },
+      body: JSON.stringify({ get_count: true })
+    })
+    .then(r => r.json())
+    .then(data => {
+      const counter = document.getElementById('cartCounter');
+      if (counter && data.total_items > 0) {
+        counter.textContent = data.total_items;
+        counter.style.display = 'inline-block';
+      }
+    })
+    .catch(e => console.error(e));
+  }
+  function getCookie(name) {
+    let value = null;
+    if (document.cookie && document.cookie !== '') {
+      const cookies = document.cookie.split(';');
+      for (let i = 0; i < cookies.length; i++) {
+        const cookie = cookies[i].trim();
+        if (cookie.substring(0, name.length + 1) === (name + '=')) {
+          value = decodeURIComponent(cookie.substring(name.length + 1));
+          break;
+        }
+      }
+    }
+    return value;
+  }
+  document.addEventListener('DOMContentLoaded', updateCartCounter);
+</script>
