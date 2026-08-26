@@ -34,3 +34,15 @@ staticfiles/
 # Secrets
 secrets.json
 config.json
+
+# Media files
+media/
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
