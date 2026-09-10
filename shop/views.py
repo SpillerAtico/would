@@ -1,16 +1,15 @@
 from django.shortcuts import render, get_object_or_404, redirect
-from django.db.models import Q
+from django.db.models import Q, Count
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.views.decorators.http import require_http_methods
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
 import json
-from .models import Category, Product, ProductVariant, ProductType
+from .models import Category, Product, ProductVariant, ProductType, Tag
 from .cart import Cart
 from wishlist.models import Wishlist
 from orders.models import Order, OrderItem
-from django.db.models import Count
 
 
 def home(request):
@@ -28,48 +27,50 @@ def catalog(request):
     category_filter = request.GET.get('category')
     material_filter = request.GET.get('material')
     shape_filter = request.GET.get('shape')
+    brand_filter = request.GET.get('brand')
     tag_filter = request.GET.get('tag')
+    query = request.GET.get('q')
 
     if category_filter:
         products = products.filter(category__name=category_filter)
     if material_filter:
-        products = products.filter(tags__name=material_filter)
+        products = products.filter(product_types__name=material_filter, product_types__type='material')
     if shape_filter:
-        products = products.filter(tags__name=shape_filter)
+        products = products.filter(product_types__name=shape_filter, product_types__type='shape')
+    if brand_filter:
+        products = products.filter(brand=brand_filter)
     if tag_filter:
         products = products.filter(tags__name=tag_filter)
 
-    products = products.distinct()
-
-    query = request.GET.get('q')
     if query:
         products = products.filter(
             Q(name__icontains=query) |
             Q(description__icontains=query) |
-            Q(tags__name__icontains=query)
+            Q(tags__name__icontains=query) |
+            Q(brand__icontains=query)
         ).distinct()
 
-    # Категории с количеством товаров
-    categories = Category.objects.annotate(
-        product_count=Count('products')
-    )
+    products = products.distinct()
 
-    # Материалы с количеством товаров
-    materials = ProductType.objects.filter(type='material').annotate(
-        product_count=Count('products')
-    )
+    categories = Category.objects.annotate(product_count=Count('products'))
+    materials = ProductType.objects.filter(type='material').annotate(product_count=Count('products'))
+    shapes = ProductType.objects.filter(type='shape').annotate(product_count=Count('products'))
+    brands = Product.objects.exclude(brand='').values_list('brand', flat=True).distinct()
+    tags = Tag.objects.all()
 
-    # Формы с количеством товаров
-    shapes = ProductType.objects.filter(type='shape').annotate(
-        product_count=Count('products')
-    )
+    wishlist_ids = []
+    if request.user.is_authenticated:
+        wishlist_ids = list(Wishlist.objects.filter(user=request.user).values_list('product_id', flat=True))
 
     return render(request, 'shop/pages/catalog.html', {
         'products': products,
         'categories': categories,
         'materials': materials,
         'shapes': shapes,
-        'query': query
+        'brands': brands,
+        'tags': tags,
+        'query': query,
+        'wishlist_ids': wishlist_ids,
     })
 
 

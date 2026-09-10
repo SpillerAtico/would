@@ -1,59 +1,604 @@
 {% extends 'shop/base.html' %}
-{% block title %}{{ product.name }}{% endblock %}
+{% load static %}
+
+{% block title %}{{ product.name }} — would{% endblock %}
+
+{% block extra_css %}
+<style>
+    .product-page {
+        max-width: 1300px;
+        margin: 120px auto 60px;
+        padding: 0 20px;
+    }
+
+    .product-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+    }
+
+    .gallery {
+        position: relative;
+    }
+
+    .main-image {
+        background: #f8f8f8;
+        border-radius: 12px;
+        overflow: hidden;
+        aspect-ratio: 1 / 1;
+        position: relative;
+        margin-bottom: 16px;
+    }
+
+    .main-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        transition: transform 0.3s ease;
+    }
+
+    .main-image:hover img {
+        transform: scale(1.02);
+    }
+
+    .thumbnails {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+    }
+
+    .thumb {
+        background: #f5f5f5;
+        border-radius: 8px;
+        overflow: hidden;
+        aspect-ratio: 1 / 1;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: border-color 0.2s;
+    }
+
+    .thumb:hover {
+        border-color: #ddd;
+    }
+
+    .thumb.active {
+        border-color: #111;
+    }
+
+    .thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .badge {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        background: #111;
+        color: #fff;
+        z-index: 2;
+    }
+
+    .badge.discount {
+        background: #e53935;
+    }
+
+    .badge.new {
+        background: #2e7d32;
+    }
+
+    .badge.hit {
+        background: #e65100;
+    }
+
+    .product-info {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .product-name {
+        font-size: 32px;
+        font-weight: 600;
+        line-height: 1.2;
+        margin-bottom: 4px;
+    }
+
+    .product-meta {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-size: 14px;
+        color: #888;
+    }
+
+    .product-meta span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .product-meta i {
+        font-size: 14px;
+    }
+
+    .product-price {
+        display: flex;
+        align-items: baseline;
+        gap: 16px;
+        padding: 16px 0;
+        border-top: 1px solid #eee;
+        border-bottom: 1px solid #eee;
+    }
+
+    .current-price {
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .old-price {
+        font-size: 20px;
+        color: #888;
+        text-decoration: line-through;
+    }
+
+    .discount-badge {
+        font-size: 14px;
+        font-weight: 600;
+        color: #e53935;
+        background: #ffebee;
+        padding: 4px 12px;
+        border-radius: 20px;
+    }
+
+    .product-description {
+        font-size: 15px;
+        line-height: 1.7;
+        color: #444;
+    }
+
+    .product-description p {
+        margin-bottom: 12px;
+    }
+
+    .specs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 24px;
+        background: #f8f8f8;
+        padding: 20px 24px;
+        border-radius: 10px;
+    }
+
+    .spec-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 4px 0;
+        font-size: 14px;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .spec-item:last-child {
+        border-bottom: none;
+    }
+
+    .spec-label {
+        color: #888;
+    }
+
+    .spec-value {
+        font-weight: 500;
+    }
+
+    .tags {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .tag-label {
+        padding: 4px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+        background: #f0f0f0;
+        color: #333;
+    }
+
+    .tag-label.hit { background: #fff3e0; color: #e65100; }
+    .tag-label.new { background: #e8f5e9; color: #2e7d32; }
+    .tag-label.sale { background: #ffebee; color: #c62828; }
+
+    .variants {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .variant-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .variant-btn {
+        padding: 8px 20px;
+        border: 1px solid #ddd;
+        border-radius: 30px;
+        background: #fff;
+        cursor: pointer;
+        font-size: 13px;
+        transition: all 0.2s;
+        font-family: inherit;
+    }
+
+    .variant-btn:hover {
+        border-color: #111;
+    }
+
+    .variant-btn.active {
+        border-color: #111;
+        background: #111;
+        color: #fff;
+    }
+
+    .variant-btn .stock {
+        font-size: 11px;
+        color: #888;
+        margin-left: 4px;
+    }
+
+    .variant-btn.active .stock {
+        color: #aaa;
+    }
+
+    .actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 4px;
+    }
+
+    .btn {
+        padding: 14px 24px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-decoration: none;
+        text-align: center;
+        font-family: inherit;
+    }
+
+    .btn-primary {
+        background: #111;
+        color: #fff;
+    }
+
+    .btn-primary:hover {
+        background: #333;
+    }
+
+    .btn-outline {
+        background: transparent;
+        color: #111;
+        border: 1px solid #111;
+    }
+
+    .btn-outline:hover {
+        background: #111;
+        color: #fff;
+    }
+
+    .btn-wishlist {
+        background: transparent;
+        color: #888;
+        border: 1px solid #ddd;
+        grid-column: 1 / -1;
+    }
+
+    .btn-wishlist:hover {
+        border-color: #111;
+        color: #111;
+    }
+
+    .btn-wishlist.active {
+        border-color: #c62828;
+        color: #c62828;
+    }
+
+    @media (max-width: 992px) {
+        .product-layout {
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .thumbnails {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+
+    @media (max-width: 600px) {
+        .product-page {
+            margin-top: 100px;
+            padding: 0 16px;
+        }
+
+        .product-name {
+            font-size: 24px;
+        }
+
+        .current-price {
+            font-size: 22px;
+        }
+
+        .specs {
+            grid-template-columns: 1fr;
+        }
+
+        .actions {
+            grid-template-columns: 1fr;
+        }
+
+        .btn-wishlist {
+            grid-column: 1;
+        }
+    }
+</style>
+{% endblock %}
+
 {% block content %}
-<div class="row">
-    <div class="col-md-6">
-        <img src="{{ product.image.url }}" class="img-fluid">
-    </div>
-    <div class="col-md-6">
-        <h1>{{ product.name }}</h1>
-        <p class="h3">{{ product.final_price }} ₽</p>
-        {% if product.discount_price %}<p class="text-danger">Было: {{ product.price }} ₽</p>{% endif %}
-        <p>{{ product.description }}</p>
-        <h4>Варианты:</h4>
-        <div class="row">
-            {% for variant in variants %}
-            <div class="col-md-6 mb-3">
-                <div class="card">
-                    {% if variant.image %}<img src="{{ variant.image.url }}" class="card-img-top">{% endif %}
-                    <div class="card-body">
-                        <p>{{ variant.color }} {{ variant.size }}</p>
-                        <button class="btn btn-success add-to-cart" data-variant-id="{{ variant.id }}">В корзину</button>
-                        <a href="{% url 'buy_now' variant.id %}" class="btn btn-danger mt-2">Купить сейчас</a>
+<div class="product-page">
+    <div class="product-layout">
+        <div class="gallery">
+            <div class="main-image" id="mainImage">
+                {% if product.discount_price %}
+                    <span class="badge discount">−{{ product.price|floatformat:0|add:product.discount_price|floatformat:0|add:product.price|floatformat:0 }}%</span>
+                {% endif %}
+                {% for tag in product.tags.all %}
+                    {% if tag.name == "Новинка" %}
+                        <span class="badge new">Новинка</span>
+                    {% endif %}
+                    {% if tag.name == "Хит" %}
+                        <span class="badge hit">Хит</span>
+                    {% endif %}
+                {% endfor %}
+                <img id="mainImageSrc" src="{{ product.main_detail_image }}" alt="{{ product.name }}">
+            </div>
+            <div class="thumbnails" id="thumbnails">
+                {% for img in product.detail_images %}
+                    <div class="thumb {% if forloop.first %}active{% endif %}" onclick="changeImage('{{ img.image.url }}', this)">
+                        <img src="{{ img.image.url }}" alt="Фото {{ forloop.counter }}">
                     </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="product-info">
+            <h1 class="product-name">{{ product.name }}</h1>
+            <div class="product-meta">
+                <span><i class="fas fa-tag"></i> {{ product.category.name }}</span>
+                <span><i class="fas fa-check-circle"></i> {% if product.available %}В наличии{% else %}Нет в наличии{% endif %}</span>
+                <span><i class="fas fa-star"></i> 0 отзывов</span>
+            </div>
+
+            <div class="product-price">
+                <span class="current-price">{{ product.final_price|floatformat:2 }} ₽</span>
+                {% if product.discount_price %}
+                    <span class="old-price">{{ product.price|floatformat:2 }} ₽</span>
+                    <span class="discount-badge">−{{ product.price|floatformat:0|add:product.discount_price|floatformat:0|add:product.price|floatformat:0 }}%</span>
+                {% endif %}
+            </div>
+
+            <div class="product-description">
+                <p>{{ product.description|linebreaks }}</p>
+            </div>
+
+            <div class="specs">
+                <div class="spec-item">
+                    <span class="spec-label">Материал</span>
+                    <span class="spec-value">{{ product.material|default:"Не указан" }}</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Форма</span>
+                    <span class="spec-value">{{ product.shape|default:"Не указана" }}</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Бренд</span>
+                    <span class="spec-value">{{ product.brand|default:"Не указан" }}</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Категория</span>
+                    <span class="spec-value">{{ product.category.name }}</span>
                 </div>
             </div>
-            {% endfor %}
-        </div>
-        {% if user.is_authenticated %}
-            {% if in_wishlist %}
-                <a href="{% url 'remove_from_wishlist' product.id %}" class="btn btn-outline-danger">Убрать из избранного</a>
-            {% else %}
-                <a href="{% url 'add_to_wishlist' product.id %}" class="btn btn-outline-primary">Добавить в избранное</a>
+
+            {% if product.tags.all %}
+                <div class="tags">
+                    {% for tag in product.tags.all %}
+                        <span class="tag-label
+                            {% if tag.name == 'Хит' %}hit
+                            {% elif tag.name == 'Новинка' %}new
+                            {% elif tag.name == 'Распродажа' %}sale
+                            {% endif %}">
+                            {{ tag.name }}
+                        </span>
+                    {% endfor %}
+                </div>
             {% endif %}
-        {% endif %}
+
+            {% if variants %}
+                <div class="variants">
+                    <div class="variant-group">
+                        {% for variant in variants %}
+                            <button class="variant-btn {% if forloop.first %}active{% endif %}"
+                                    data-id="{{ variant.id }}"
+                                    data-stock="{{ variant.stock }}">
+                                {{ variant.color }} {{ variant.size }}
+                                <span class="stock">({{ variant.stock }})</span>
+                            </button>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="actions">
+                <button class="btn btn-primary" id="addToCartBtn">
+                    <i class="fas fa-shopping-bag"></i> В корзину
+                </button>
+                <a href="{% url 'buy_now' variants.first.id %}" class="btn btn-outline" id="buyNowBtn">
+                    <i class="fas fa-bolt"></i> Купить сейчас
+                </a>
+                {% if user.is_authenticated %}
+                    {% if in_wishlist %}
+                        <a href="{% url 'remove_from_wishlist' product.id %}" class="btn btn-wishlist active">
+                            <i class="fas fa-heart"></i> Убрать из избранного
+                        </a>
+                    {% else %}
+                        <a href="{% url 'add_to_wishlist' product.id %}" class="btn btn-wishlist">
+                            <i class="fas fa-heart"></i> В избранное
+                        </a>
+                    {% endif %}
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-wishlist">
+                        <i class="fas fa-heart"></i> Войдите, чтобы добавить в избранное
+                    </a>
+                {% endif %}
+            </div>
+        </div>
     </div>
 </div>
+
 <script>
-document.querySelectorAll('.add-to-cart').forEach(btn => {
-    btn.addEventListener('click', function() {
+    function changeImage(src, el) {
+        document.getElementById('mainImageSrc').src = src;
+        document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+        el.classList.add('active');
+    }
+
+    const variantBtns = document.querySelectorAll('.variant-btn');
+    let selectedVariantId = variantBtns.length ? variantBtns[0].dataset.id : null;
+
+    variantBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            variantBtns.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            selectedVariantId = this.dataset.id;
+
+            const buyBtn = document.getElementById('buyNowBtn');
+            if (buyBtn) {
+                buyBtn.href = `/buy-now/${selectedVariantId}/`;
+            }
+        });
+    });
+
+    document.getElementById('addToCartBtn').addEventListener('click', function() {
+        if (!selectedVariantId) {
+            alert('Выберите вариант товара');
+            return;
+        }
+
+        const originalText = this.innerHTML;
+        this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Добавление...';
+        this.disabled = true;
+
         fetch('/cart/add-ajax/', {
             method: 'POST',
-            headers: {'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken')},
-            body: JSON.stringify({variant_id: this.dataset.variantId, quantity: 1})
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCookie('csrftoken')
+            },
+            body: JSON.stringify({
+                variant_id: selectedVariantId,
+                quantity: 1
+            })
         })
         .then(r => r.json())
         .then(data => {
-            if(data.success) {
-                alert(data.message);
-                let counter = document.getElementById('cart-counter');
-                if(counter && data.total_items) {
+            if (data.success) {
+                this.innerHTML = '<i class="fas fa-check"></i> Добавлено!';
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.disabled = false;
+                }, 1500);
+
+                const counter = document.getElementById('cart-counter');
+                if (counter && data.total_items) {
                     counter.textContent = data.total_items;
                     counter.style.display = 'inline-block';
                 }
-            } else alert('Ошибка');
+
+                showNotification(data.message);
+            } else {
+                this.innerHTML = originalText;
+                this.disabled = false;
+                showNotification(data.message || 'Ошибка', 'error');
+            }
+        })
+        .catch(() => {
+            this.innerHTML = originalText;
+            this.disabled = false;
+            showNotification('Ошибка соединения', 'error');
         });
     });
-});
+
+    function showNotification(message, type = 'success') {
+        const existing = document.getElementById('product-notification');
+        if (existing) existing.remove();
+
+        const el = document.createElement('div');
+        el.id = 'product-notification';
+        el.style.cssText = `
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 16px 24px;
+            border-radius: 10px;
+            font-size: 14px;
+            z-index: 9999;
+            background: ${type === 'success' ? '#2e7d32' : '#c62828'};
+            color: #fff;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            max-width: 400px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        `;
+        el.textContent = message;
+        document.body.appendChild(el);
+
+        setTimeout(() => {
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
+        }, 10);
+
+        setTimeout(() => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            setTimeout(() => el.remove(), 300);
+        }, 3000);
+    }
+
+    function getCookie(name) {
+        let value = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    value = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return value;
+    }
 </script>
 {% endblock %}

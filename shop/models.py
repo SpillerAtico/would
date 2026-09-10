@@ -39,9 +39,6 @@ class ProductType(models.Model):
     TYPE_CHOICES = [
         ('material', 'Материал'),
         ('shape', 'Форма'),
-        ('brand', 'Бренд'),
-        ('style', 'Стиль'),
-        ('season', 'Сезон'),
     ]
     name = models.CharField("Название", max_length=100)
     slug = models.SlugField("Slug", unique=True, blank=True)
@@ -70,9 +67,10 @@ class Product(models.Model):
     discount_price = models.DecimalField("Цена со скидкой", max_digits=10, decimal_places=2, blank=True, null=True)
     available = models.BooleanField("В наличии", default=True)
     created = models.DateTimeField(auto_now_add=True)
+    brand = models.CharField("Бренд", max_length=100, blank=True)
 
-    tags = models.ManyToManyField(Tag, blank=True, verbose_name="Теги", related_name='products')
-    product_types = models.ManyToManyField(ProductType, blank=True, verbose_name="Типы", related_name='products')
+    tags = models.ManyToManyField(Tag, blank=True, verbose_name="Метки", related_name='products')
+    product_types = models.ManyToManyField(ProductType, blank=True, verbose_name="Характеристики", related_name='products')
 
     class Meta:
         verbose_name = "Товар"
@@ -111,9 +109,17 @@ class Product(models.Model):
     @property
     def main_detail_image(self):
         img = self.images.filter(is_main=True).first()
-        if img:
-            return img.image.url
-        return self.preview_image_1
+        return img.image.url if img else self.preview_image_1
+
+    @property
+    def material(self):
+        pt = self.product_types.filter(type='material').first()
+        return pt.name if pt else None
+
+    @property
+    def shape(self):
+        pt = self.product_types.filter(type='shape').first()
+        return pt.name if pt else None
 
 
 class ProductImage(models.Model):

@@ -22,26 +22,18 @@
         grid-template-columns: repeat(3, 1fr);
         gap: 24px;
     }
-    @media (max-width: 1280px) {
-        .product-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 900px) {
-        .catalog-layout { flex-direction: column; }
-        .sidebar { width: 100%; }
-        .product-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 640px) {
-        .product-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 1280px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 900px) { .catalog-layout { flex-direction: column; } .sidebar { width: 100%; } .product-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .product-grid { grid-template-columns: 1fr; } }
 
     .product-card {
         background: #fff;
         transition: transform 0.25s ease;
         cursor: pointer;
     }
-    .product-card:hover {
-        transform: scale(1.02);
-    }
+    .product-card:hover { transform: scale(1.02); }
+
+    /* === КАРУСЕЛЬ ДВУХ ФОТО === */
     .product-image {
         position: relative;
         background-color: #f5f5f5;
@@ -52,20 +44,33 @@
         border-radius: 8px;
     }
 
-    .product-image img {
+    .product-image .img-slide {
+        position: absolute;
+        top: 0;
+        left: 0;
         width: 100%;
         height: 100%;
         object-fit: contain;
         object-position: center;
-        transition: transform 0.3s ease;
+        transition: opacity 0.5s ease, transform 0.5s ease;
     }
 
-    .product-card:hover .product-image img {
-        transform: scale(1.03);
+    .product-image .img-slide.second {
+        opacity: 0;
+        transform: translateX(100%);
     }
-    .product-info {
-        padding: 0 4px;
+
+    .product-card:hover .product-image .img-slide.first {
+        opacity: 0;
+        transform: translateX(-100%);
     }
+
+    .product-card:hover .product-image .img-slide.second {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .product-info { padding: 0 4px; }
     .product-title {
         font-size: 16px;
         font-weight: 500;
@@ -79,15 +84,10 @@
         gap: 8px;
         margin-bottom: 8px;
     }
-    .current-price {
-        font-size: 18px;
-        font-weight: 600;
-    }
-    .old-price {
-        font-size: 16px;
-        color: #888;
-        text-decoration: line-through;
-    }
+    .current-price { font-size: 18px; font-weight: 600; }
+    .old-price { font-size: 16px; color: #888; text-decoration: line-through; }
+
+    /* === ИКОНКА ИЗБРАННОГО === */
     .heart-icon {
         position: absolute;
         bottom: 16px;
@@ -96,26 +96,23 @@
         color: #666;
         cursor: pointer;
         transition: all 0.2s;
-        background: rgba(255,255,255,0.8);
+        background: rgba(255,255,255,0.85);
         width: 36px;
         height: 36px;
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
+        z-index: 5;
+        border: none;
+        font-family: inherit;
     }
-    .heart-icon:hover {
-        color: #ef4444;
-        transform: scale(1.1);
-    }
-    .heart-icon i {
-        pointer-events: none;
-    }
+    .heart-icon:hover { color: #ef4444; transform: scale(1.1); }
+    .heart-icon i { pointer-events: none; }
+    .heart-icon.active { color: #ef4444; }
+    .heart-icon.active i { font-weight: 900; }
 
-    .filter-section {
-        border-bottom: 1px solid #e5e5e5;
-        margin-bottom: 16px;
-    }
+    .filter-section { border-bottom: 1px solid #e5e5e5; margin-bottom: 16px; }
     .filter-header {
         padding: 12px 0;
         font-weight: 600;
@@ -125,23 +122,15 @@
         align-items: center;
         user-select: none;
     }
-    .filter-header:hover {
-        color: #000;
-    }
-    .filter-header i {
-        transition: transform 0.3s;
-    }
-    .filter-header.open i {
-        transform: rotate(180deg);
-    }
+    .filter-header:hover { color: #000; }
+    .filter-header i { transition: transform 0.3s; }
+    .filter-header.open i { transform: rotate(180deg); }
     .filter-content {
         max-height: 0;
         overflow: hidden;
         transition: max-height 0.3s ease-out;
     }
-    .filter-content.open {
-        max-height: 500px;
-    }
+    .filter-content.open { max-height: 500px; }
     .filter-option {
         padding: 8px 0;
         display: flex;
@@ -159,10 +148,7 @@
         font-size: 14px;
         flex: 1;
     }
-    .filter-count {
-        color: #999;
-        font-size: 12px;
-    }
+    .filter-count { color: #999; font-size: 12px; }
     .reset-filters {
         width: 100%;
         padding: 10px;
@@ -173,9 +159,7 @@
         cursor: pointer;
         transition: all 0.2s;
     }
-    .reset-filters:hover {
-        background: #f5f5f5;
-    }
+    .reset-filters:hover { background: #f5f5f5; }
     .filter-title-main {
         font-size: 20px;
         font-weight: 500;
@@ -203,9 +187,7 @@
         outline: none;
         transition: all 0.2s;
     }
-    .search-box input:focus {
-        border-color: #000;
-    }
+    .search-box input:focus { border-color: #000; }
     .search-box i {
         position: absolute;
         left: 18px;
@@ -228,19 +210,8 @@
         cursor: pointer;
         transition: all 0.2s;
     }
-    .tag:hover {
-        background: #e5e5e5;
-    }
-    .tag.active {
-        background: #000;
-        color: white;
-    }
-    .suggestions {
-        text-align: center;
-        font-size: 13px;
-        color: #999;
-        margin-bottom: 10px;
-    }
+    .tag:hover { background: #e5e5e5; }
+    .tag.active { background: #000; color: white; }
     .results-count {
         text-align: center;
         font-size: 14px;
@@ -252,22 +223,15 @@
         margin-bottom: 24px;
         margin-top: 100px;
     }
-    #dynamic-title {
-        font-size: 2rem;
-        font-weight: 600;
-    }
-    @media (max-width: 640px) {
-        #dynamic-title { font-size: 1.5rem; }
-    }
+    #dynamic-title { font-size: 2rem; font-weight: 600; }
+    @media (max-width: 640px) { #dynamic-title { font-size: 1.5rem; } }
 </style>
 {% endblock %}
 
 {% block content %}
 <div class="catalog-page">
     <div class="dynamic-title-wrap">
-        <h1 id="dynamic-title" class="transition-all duration-300">
-            Оправы
-        </h1>
+        <h1 id="dynamic-title" class="transition-all duration-300">Оправы</h1>
     </div>
 
     <div class="search-section">
@@ -275,8 +239,11 @@
             <i class="fas fa-search"></i>
             <input type="text" id="search-input" placeholder="Поиск по названию, бренду, стилю..." onkeyup="handleSearch()">
         </div>
-        <div class="tags-cloud" id="tags-cloud"></div>
-        <div class="suggestions" id="suggestions"></div>
+        <div class="tags-cloud" id="tags-cloud">
+            {% for tag in tags %}
+                <span class="tag" onclick="toggleQuickTag('{{ tag.name }}')">{{ tag.name }}</span>
+            {% endfor %}
+        </div>
         <div class="results-count" id="results-count"></div>
     </div>
 
@@ -284,7 +251,6 @@
         <div class="sidebar">
             <div class="filter-title-main">Фильтры</div>
 
-            <!-- категории тянутся с базы данных -->
             <div class="filter-section">
                 <div class="filter-header" onclick="toggleSection(this)">
                     Категория
@@ -295,13 +261,12 @@
                     <div class="filter-option" onclick="toggleCheckbox(this, 'category')">
                         <input type="checkbox" value="{{ category.name }}" data-type="category">
                         <label>{{ category.name }}</label>
-                        <span class="filter-count" id="count-category-{{ category.name }}">({{ category.product_count }})</span>
+                        <span class="filter-count">({{ category.product_count|default:0 }})</span>
                     </div>
                     {% endfor %}
                 </div>
             </div>
 
-            <!-- Материалы (динамические) -->
             <div class="filter-section">
                 <div class="filter-header" onclick="toggleSection(this)">
                     Материал
@@ -312,13 +277,12 @@
                     <div class="filter-option" onclick="toggleCheckbox(this, 'material')">
                         <input type="checkbox" value="{{ material.name }}" data-type="material">
                         <label>{{ material.name }}</label>
-                        <span class="filter-count" id="count-material-{{ material.name }}">({{ material.product_count }})</span>
+                        <span class="filter-count">({{ material.product_count|default:0 }})</span>
                     </div>
                     {% endfor %}
                 </div>
             </div>
 
-            <!-- Формы (динамические) -->
             <div class="filter-section">
                 <div class="filter-header" onclick="toggleSection(this)">
                     Форма
@@ -329,7 +293,23 @@
                     <div class="filter-option" onclick="toggleCheckbox(this, 'shape')">
                         <input type="checkbox" value="{{ shape.name }}" data-type="shape">
                         <label>{{ shape.name }}</label>
-                        <span class="filter-count" id="count-shape-{{ shape.name }}">({{ shape.product_count }})</span>
+                        <span class="filter-count">({{ shape.count|default:0 }})</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-header" onclick="toggleSection(this)">
+                    Бренд
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="filter-content" id="brand-content">
+                    {% for brand in brands %}
+                    <div class="filter-option" onclick="toggleCheckbox(this, 'brand')">
+                        <input type="checkbox" value="{{ brand }}" data-type="brand">
+                        <label>{{ brand }}</label>
+                        <span class="filter-count" id="count-brand-{{ brand }}"></span>
                     </div>
                     {% endfor %}
                 </div>
@@ -345,7 +325,6 @@
 </div>
 
 <script>
-    // ТОВАРЫ ИЗ БАЗЫ ДАННЫХ DJANGO
     const products = [
         {% for product in products %}
         {
@@ -353,113 +332,58 @@
             name: "{{ product.name|escapejs }}",
             price: {{ product.final_price|floatformat:0 }},
             oldPrice: {% if product.discount_price %}{{ product.price|floatformat:0 }}{% else %}null{% endif %},
-            image: "{{ product.preview_image_1 }}",
+            image1: "{{ product.preview_image_1 }}",
+            image2: "{{ product.preview_image_2 }}",
             url: "{{ product.get_absolute_url }}",
             category: "{{ product.category.name }}",
-            material: "{{ product.variants.first.color|default:'Ацетат' }}",
-            shape: "{{ product.variants.first.size|default:'Квадратные' }}",
-            brand: "{{ product.category.name|default:'would' }}",
-            style: ["Классика"],
-            season: "Весна"
+            material: "{{ product.material }}",
+            shape: "{{ product.shape }}",
+            brand: "{{ product.brand }}",
+            inWishlist: {% if product.id in wishlist_ids %}true{% else %}false{% endif %},
+            tags: [{% for tag in product.tags.all %}"{{ tag.name }}",{% endfor %}]
         },
         {% endfor %}
     ];
 
-    // Динамическое построение доступных тегов (материалы и формы)
-    let allMaterials = [...new Set(products.map(p => p.material).filter(Boolean))];
-    let allShapes = [...new Set(products.map(p => p.shape).filter(Boolean))];
-    let allCategories = [...new Set(products.map(p => p.category).filter(Boolean))];
-
-    function getCountByFilter(products, key, value) {
-        return products.filter(p => p[key] === value).length;
-    }
-
-    function updateFilterCounts() {
-        allCategories.forEach(cat => {
-            const span = document.getElementById(`count-category-${cat}`);
-            if (span) span.textContent = `(${getCountByFilter(products, 'category', cat)})`;
-        });
-        allMaterials.forEach(mat => {
-            const span = document.getElementById(`count-material-${mat}`);
-            if (span) span.textContent = `(${getCountByFilter(products, 'material', mat)})`;
-        });
-        allShapes.forEach(shape => {
-            const span = document.getElementById(`count-shape-${shape}`);
-            if (span) span.textContent = `(${getCountByFilter(products, 'shape', shape)})`;
-        });
-    }
-
-
     let activeFilters = {
         category: new Set(),
         material: new Set(),
-        shape: new Set()
+        shape: new Set(),
+        brand: new Set()
     };
-
     let activeQuickTags = new Set();
     let searchQuery = '';
 
-
-    const popularTags = [
-        { name: "Ray-Ban", type: "brand" },
-        { name: "Классика", type: "style" },
-        { name: "Спорт", type: "style" },
-        { name: "Люкс", type: "style" },
-        { name: "Лето", type: "season" },
-        { name: "Весна", type: "season" }
-    ];
-
-    const brandsFromProducts = [...new Set(products.map(p => p.brand))];
-    brandsFromProducts.forEach(b => {
-        if (!popularTags.some(t => t.name === b)) {
-            popularTags.push({ name: b, type: "brand" });
-        }
-    });
+    function updateFilterCounts() {
+        ['category', 'material', 'shape', 'brand'].forEach(type => {
+            document.querySelectorAll(`[data-type="${type}"]`).forEach(cb => {
+                const val = cb.value;
+                const count = products.filter(p => p[type] === val).length;
+                const span = cb.parentElement.querySelector('.filter-count');
+                if (span) span.textContent = `(${count})`;
+            });
+        });
+    }
 
     function renderQuickTags() {
         const container = document.getElementById('tags-cloud');
         if (!container) return;
-        container.innerHTML = popularTags.map(tag => `
-            <div class="tag ${activeQuickTags.has(tag.name) ? 'active' : ''}" onclick="toggleQuickTag('${tag.name.replace(/'/g, "\\'")}')">
-                ${tag.name}
-            </div>
+        const allTags = [...new Set(products.flatMap(p => p.tags))];
+        container.innerHTML = allTags.map(tag => `
+            <span class="tag ${activeQuickTags.has(tag) ? 'active' : ''}" onclick="toggleQuickTag('${tag}')">${tag}</span>
         `).join('');
     }
 
     function toggleQuickTag(tagName) {
-        if (activeQuickTags.has(tagName)) {
-            activeQuickTags.delete(tagName);
-        } else {
-            activeQuickTags.add(tagName);
-        }
+        if (activeQuickTags.has(tagName)) activeQuickTags.delete(tagName);
+        else activeQuickTags.add(tagName);
         renderQuickTags();
-        updateSuggestionsBasedOnSearch();
         updateTitleAndRender();
     }
 
     function handleSearch() {
         searchQuery = document.getElementById('search-input').value.toLowerCase();
-        updateSuggestionsBasedOnSearch();
         updateTitleAndRender();
-    }
-
-    function updateSuggestionsBasedOnSearch() {
-        const suggestionsDiv = document.getElementById('suggestions');
-        if (!suggestionsDiv) return;
-
-        if (searchQuery && searchQuery.length > 1) {
-            const matchingTags = popularTags.filter(tag =>
-                tag.name.toLowerCase().includes(searchQuery) && !activeQuickTags.has(tag.name)
-            ).slice(0, 5);
-
-            if (matchingTags.length > 0) {
-                suggestionsDiv.innerHTML = `Быстрый фильтр: ${matchingTags.map(tag =>
-                    `<span class="tag" style="display: inline-block; margin: 0 5px;" onclick="toggleQuickTag('${tag.name}')">+ ${tag.name}</span>`
-                ).join('')}`;
-                return;
-            }
-        }
-        suggestionsDiv.innerHTML = '';
     }
 
     function toggleSection(header) {
@@ -472,28 +396,19 @@
         const checkbox = element.querySelector('input');
         checkbox.checked = !checkbox.checked;
         const value = checkbox.value;
-
-        if (checkbox.checked) {
-            activeFilters[filterType].add(value);
-        } else {
-            activeFilters[filterType].delete(value);
-        }
+        if (checkbox.checked) activeFilters[filterType].add(value);
+        else activeFilters[filterType].delete(value);
         updateTitleAndRender();
     }
 
     function resetAllFilters() {
-        activeFilters = { category: new Set(), material: new Set(), shape: new Set() };
+        activeFilters = { category: new Set(), material: new Set(), shape: new Set(), brand: new Set() };
         activeQuickTags.clear();
         searchQuery = '';
         const searchInput = document.getElementById('search-input');
         if (searchInput) searchInput.value = '';
-
-        document.querySelectorAll('.filter-option input').forEach(cb => {
-            cb.checked = false;
-        });
-
+        document.querySelectorAll('.filter-option input').forEach(cb => cb.checked = false);
         renderQuickTags();
-        updateSuggestionsBasedOnSearch();
         updateTitleAndRender();
     }
 
@@ -502,18 +417,14 @@
             const catMatch = activeFilters.category.size === 0 || activeFilters.category.has(product.category);
             const matMatch = activeFilters.material.size === 0 || activeFilters.material.has(product.material);
             const shapeMatch = activeFilters.shape.size === 0 || activeFilters.shape.has(product.shape);
-            if (!catMatch || !matMatch || !shapeMatch) return false;
+            const brandMatch = activeFilters.brand.size === 0 || activeFilters.brand.has(product.brand);
+            if (!catMatch || !matMatch || !shapeMatch || !brandMatch) return false;
 
             let tagMatch = true;
             if (activeQuickTags.size > 0) {
                 tagMatch = false;
                 for (let tag of activeQuickTags) {
-                    if (product.brand === tag ||
-                        (product.style && product.style.includes(tag)) ||
-                        product.season === tag ||
-                        product.category === tag ||
-                        product.material === tag ||
-                        product.shape === tag) {
+                    if (product.tags && product.tags.includes(tag)) {
                         tagMatch = true;
                         break;
                     }
@@ -524,12 +435,8 @@
             let searchMatch = true;
             if (searchQuery) {
                 searchMatch = product.name.toLowerCase().includes(searchQuery) ||
-                              product.brand.toLowerCase().includes(searchQuery) ||
-                              product.category.toLowerCase().includes(searchQuery) ||
-                              product.material.toLowerCase().includes(searchQuery) ||
-                              product.shape.toLowerCase().includes(searchQuery) ||
-                              (product.style && product.style.some(s => s.toLowerCase().includes(searchQuery))) ||
-                              (product.season && product.season.toLowerCase().includes(searchQuery));
+                              (product.brand && product.brand.toLowerCase().includes(searchQuery)) ||
+                              product.category.toLowerCase().includes(searchQuery);
             }
             return searchMatch;
         });
@@ -537,25 +444,23 @@
 
     function updateTitleAndRender() {
         const activeParts = [];
-
         const cats = Array.from(activeFilters.category);
         const mats = Array.from(activeFilters.material);
         const shapes = Array.from(activeFilters.shape);
+        const brands = Array.from(activeFilters.brand);
         if (cats.length) activeParts.push(...cats);
         if (mats.length) activeParts.push(...mats);
         if (shapes.length) activeParts.push(...shapes);
-
+        if (brands.length) activeParts.push(...brands);
         if (activeQuickTags.size) activeParts.push(...Array.from(activeQuickTags));
 
         let title = "Оправы";
-        if (searchQuery && activeParts.length === 0) {
-            title = `Поиск: "${searchQuery}"`;
-        } else if (activeParts.length > 0) {
+        if (searchQuery && activeParts.length === 0) title = `Поиск: "${searchQuery}"`;
+        else if (activeParts.length > 0) {
             const unique = [...new Set(activeParts)];
             title = unique.slice(0, 4).join(" • ") + (unique.length > 4 ? ` +${unique.length-4}` : "");
         }
         document.getElementById('dynamic-title').innerText = title;
-
         renderProducts();
     }
 
@@ -563,11 +468,9 @@
         const container = document.getElementById('products-grid');
         const resultsSpan = document.getElementById('results-count');
         if (!container) return;
-
         const filtered = getFilteredProducts();
         const count = filtered.length;
         resultsSpan.innerHTML = `Найдено ${count} ${getDeclension(count)}`;
-
         if (count === 0) {
             container.innerHTML = '<div class="col-span-full text-center py-12 text-gray-500">Ничего не найдено. Измените фильтры.</div>';
             return;
@@ -576,10 +479,11 @@
         container.innerHTML = filtered.map(product => `
             <div class="product-card" onclick="window.location.href='${product.url}'">
                 <div class="product-image">
-                    <img src="${product.image}" alt="${product.name}">
-                    <div onclick="toggleLike(this, event)" class="heart-icon">
-                        <i class="fa-regular fa-heart"></i>
-                    </div>
+                    <img class="img-slide first" src="${product.image1}" alt="${product.name}">
+                    <img class="img-slide second" src="${product.image2}" alt="${product.name}">
+                    <button onclick="toggleWishlist(event, ${product.id}, this)" class="heart-icon ${product.inWishlist ? 'active' : ''}">
+                        <i class="${product.inWishlist ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+                    </button>
                 </div>
                 <div class="product-info">
                     <div class="product-title">${product.name}</div>
@@ -592,18 +496,61 @@
         `).join('');
     }
 
+    // === ИЗБРАННОЕ ЧЕРЕЗ AJAX ===
+    function toggleWishlist(e, productId, btn) {
+        e.stopPropagation();
+
+        fetch('/wishlist/toggle-ajax/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCookie('csrftoken')
+            },
+            body: JSON.stringify({ product_id: productId })
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                const icon = btn.querySelector('i');
+                if (data.in_wishlist) {
+                    btn.classList.add('active');
+                    icon.classList.remove('fa-regular');
+                    icon.classList.add('fa-solid');
+                } else {
+                    btn.classList.remove('active');
+                    icon.classList.remove('fa-solid');
+                    icon.classList.add('fa-regular');
+                }
+            } else {
+                if (data.redirect) {
+                    window.location.href = data.redirect;
+                } else {
+                    alert(data.message || 'Ошибка');
+                }
+            }
+        })
+        .catch(() => alert('Ошибка соединения'));
+    }
+
     function getDeclension(n) {
         const titles = ['товар', 'товара', 'товаров'];
         const cases = [2, 0, 1, 1, 1, 2];
         return titles[(n % 100 > 4 && n % 100 < 20) ? 2 : cases[(n % 10 < 5) ? n % 10 : 5]];
     }
 
-    function toggleLike(el, e) {
-        e.stopPropagation();
-        const icon = el.querySelector('i');
-        icon.classList.toggle('fa-regular');
-        icon.classList.toggle('fa-solid');
-        icon.classList.toggle('text-red-500');
+    function getCookie(name) {
+        let value = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    value = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return value;
     }
 
     window.onload = () => {
