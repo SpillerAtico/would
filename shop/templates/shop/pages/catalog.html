@@ -5,226 +5,202 @@
 
 {% block extra_css %}
 <style>
-    .catalog-layout {
-        display: flex;
-        gap: 32px;
-        max-width: 1720px;
-        margin: 0 auto;
-        padding: 0 20px;
-    }
-    .sidebar {
-        width: 280px;
-        flex-shrink: 0;
-    }
-    .product-grid {
-        flex: 1;
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 24px;
-    }
+    .catalog-layout { display: flex; gap: 32px; max-width: 1720px; margin: 0 auto; padding: 0 20px; }
+    .sidebar { width: 280px; flex-shrink: 0; }
+    .product-grid { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
     @media (max-width: 1280px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 900px) { .catalog-layout { flex-direction: column; } .sidebar { width: 100%; } .product-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 640px) { .product-grid { grid-template-columns: 1fr; } }
 
-    .product-card {
-        background: #fff;
-        transition: transform 0.25s ease;
-        cursor: pointer;
-    }
+    .product-card { background: #EFEFEF; transition: transform 0.25s ease; cursor: pointer; border-radius: 8px; overflow: hidden; }
     .product-card:hover { transform: scale(1.02); }
-
-    /* === КАРУСЕЛЬ ДВУХ ФОТО === */
-    .product-image {
-        position: relative;
-        background-color: #f5f5f5;
-        aspect-ratio: 1 / 1;
-        width: 100%;
-        overflow: hidden;
-        margin-bottom: 14px;
-        border-radius: 8px;
-    }
-
-    .product-image .img-slide {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        object-position: center;
-        transition: opacity 0.5s ease, transform 0.5s ease;
-    }
-
-    .product-image .img-slide.second {
-        opacity: 0;
-        transform: translateX(100%);
-    }
-
-    .product-card:hover .product-image .img-slide.first {
-        opacity: 0;
-        transform: translateX(-100%);
-    }
-
-    .product-card:hover .product-image .img-slide.second {
-        opacity: 1;
-        transform: translateX(0);
-    }
-
-    .product-info { padding: 0 4px; }
-    .product-title {
-        font-size: 16px;
-        font-weight: 500;
-        line-height: 1.4;
-        margin-bottom: 8px;
-        color: #000;
-    }
-    .price-wrapper {
-        display: flex;
-        align-items: baseline;
-        gap: 8px;
-        margin-bottom: 8px;
-    }
+    .product-image { position: relative; background-color: #EFEFEF; aspect-ratio: 1 / 1; width: 100%; overflow: hidden; margin-bottom: 0; }
+    .product-image .img-slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; transition: opacity 0.5s ease, transform 0.5s ease; }
+    .product-image .img-slide.second { opacity: 0; transform: translateX(100%); }
+    .product-card:hover .product-image .img-slide.first { opacity: 0; transform: translateX(-100%); }
+    .product-card:hover .product-image .img-slide.second { opacity: 1; transform: translateX(0); }
+    .product-info { padding: 12px 14px 16px; }
+    .product-title { font-size: 16px; font-weight: 500; line-height: 1.4; margin-bottom: 8px; color: #000; }
+    .price-wrapper { display: flex; align-items: baseline; gap: 8px; margin-bottom: 0; }
     .current-price { font-size: 18px; font-weight: 600; }
     .old-price { font-size: 16px; color: #888; text-decoration: line-through; }
 
-    /* === ИКОНКА ИЗБРАННОГО === */
-    .heart-icon {
-        position: absolute;
-        bottom: 16px;
-        right: 16px;
-        font-size: 22px;
-        color: #666;
-        cursor: pointer;
-        transition: all 0.2s;
-        background: rgba(255,255,255,0.85);
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 5;
-        border: none;
-        font-family: inherit;
-    }
+    .heart-icon { position: absolute; bottom: 16px; right: 16px; font-size: 22px; color: #666; cursor: pointer; transition: all 0.2s; background: rgba(255,255,255,0.85); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 5; border: none; font-family: inherit; }
     .heart-icon:hover { color: #ef4444; transform: scale(1.1); }
     .heart-icon i { pointer-events: none; }
     .heart-icon.active { color: #ef4444; }
     .heart-icon.active i { font-weight: 900; }
 
     .filter-section { border-bottom: 1px solid #e5e5e5; margin-bottom: 16px; }
-    .filter-header {
-        padding: 12px 0;
-        font-weight: 600;
-        cursor: pointer;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        user-select: none;
-    }
+    .filter-header { padding: 12px 0; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
     .filter-header:hover { color: #000; }
     .filter-header i { transition: transform 0.3s; }
     .filter-header.open i { transform: rotate(180deg); }
+
+    /* ============ СКРОЛЛ ФИЛЬТРОВ ============ */
     .filter-content {
         max-height: 0;
-        overflow: hidden;
+        overflow-y: auto;
+        overflow-x: hidden;
         transition: max-height 0.3s ease-out;
-    }
-    .filter-content.open { max-height: 500px; }
-    .filter-option {
-        padding: 8px 0;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        cursor: pointer;
-    }
-    .filter-option input {
-        width: 18px;
-        height: 18px;
-        cursor: pointer;
-    }
-    .filter-option label {
-        cursor: pointer;
-        font-size: 14px;
-        flex: 1;
-    }
-    .filter-count { color: #999; font-size: 12px; }
-    .reset-filters {
-        width: 100%;
-        padding: 10px;
-        margin-top: 20px;
-        border: 1px solid #e5e5e5;
-        background: white;
-        border-radius: 8px;
-        cursor: pointer;
-        transition: all 0.2s;
-    }
-    .reset-filters:hover { background: #f5f5f5; }
-    .filter-title-main {
-        font-size: 20px;
-        font-weight: 500;
-        margin-bottom: 20px;
-        padding-bottom: 12px;
-        border-bottom: 2px solid #000;
+        scrollbar-width: thin;
+        scrollbar-color: #ccc transparent;
     }
 
-    .search-section {
-        max-width: 1720px;
-        margin: 0 auto 30px;
-        padding: 0 20px;
+    .filter-content.open {
+        max-height: 300px;
     }
-    .search-box {
-        max-width: 500px;
-        margin: 0 auto 20px auto;
-        position: relative;
+
+    .filter-content::-webkit-scrollbar {
+        width: 4px;
     }
-    .search-box input {
-        width: 100%;
-        padding: 14px 20px 14px 48px;
-        border: 1px solid #e5e5e5;
-        border-radius: 50px;
-        font-size: 15px;
-        outline: none;
-        transition: all 0.2s;
+
+    .filter-content::-webkit-scrollbar-track {
+        background: transparent;
     }
+
+    .filter-content::-webkit-scrollbar-thumb {
+        background: #ddd;
+        border-radius: 2px;
+    }
+
+    .filter-content::-webkit-scrollbar-thumb:hover {
+        background: #bbb;
+    }
+
+    .filter-option { padding: 8px 0; display: flex; align-items: center; gap: 10px; cursor: pointer; transition: opacity 0.2s; }
+    .filter-option input { width: 18px; height: 18px; cursor: pointer; }
+    .filter-option label { cursor: pointer; font-size: 14px; flex: 1; }
+    .filter-count { color: #999; font-size: 12px; }
+    .filter-option.disabled { opacity: 0.35; pointer-events: none; }
+    .filter-option.disabled .filter-count { color: #ccc; }
+    .reset-filters { width: 100%; padding: 10px; margin-top: 20px; border: 1px solid #e5e5e5; background: white; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+    .reset-filters:hover { background: #f5f5f5; }
+    .filter-title-main { font-size: 20px; font-weight: 500; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid #000; }
+
+    .search-section { max-width: 1720px; margin: 0 auto 30px; padding: 0 20px; }
+    .search-box { max-width: 500px; margin: 0 auto 20px auto; position: relative; }
+    .search-box input { width: 100%; padding: 14px 20px 14px 48px; border: 1px solid #e5e5e5; border-radius: 50px; font-size: 15px; outline: none; transition: all 0.2s; }
     .search-box input:focus { border-color: #000; }
-    .search-box i {
-        position: absolute;
-        left: 18px;
-        top: 50%;
-        transform: translateY(-50%);
-        color: #999;
-    }
-    .tags-cloud {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        justify-content: center;
-        margin-bottom: 15px;
-    }
-    .tag {
-        padding: 8px 18px;
-        background: #f5f5f5;
-        border-radius: 30px;
-        font-size: 13px;
-        cursor: pointer;
-        transition: all 0.2s;
-    }
+    .search-box i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: #999; }
+    .tags-cloud { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 15px; }
+    .tag { padding: 8px 18px; background: #f5f5f5; border-radius: 30px; font-size: 13px; cursor: pointer; transition: all 0.2s; }
     .tag:hover { background: #e5e5e5; }
     .tag.active { background: #000; color: white; }
-    .results-count {
-        text-align: center;
-        font-size: 14px;
-        color: #666;
-        margin-bottom: 30px;
-    }
-    .dynamic-title-wrap {
-        text-align: center;
-        margin-bottom: 24px;
-        margin-top: 100px;
-    }
+    .results-count { text-align: center; font-size: 14px; color: #666; margin-bottom: 30px; }
+    .dynamic-title-wrap { text-align: center; margin-bottom: 24px; margin-top: 100px; }
     #dynamic-title { font-size: 2rem; font-weight: 600; }
     @media (max-width: 640px) { #dynamic-title { font-size: 1.5rem; } }
+
+    /* ============ СОРТИРОВКА ============ */
+    .sort-bar {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+
+    .sort-buttons {
+        position: relative;
+        display: inline-flex;
+        gap: 4px;
+        padding: 4px;
+        background: #EFEFEF;
+        border-radius: 30px;
+    }
+
+    .sort-slider {
+        position: absolute;
+        top: 4px;
+        left: 4px;
+        height: calc(100% - 8px);
+        background: #111;
+        border-radius: 30px;
+        transition: left 0.3s ease, width 0.3s ease;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .sort-btn {
+        position: relative;
+        z-index: 1;
+        padding: 8px 16px;
+        background: transparent;
+        border: none;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 500;
+        color: #555;
+        cursor: pointer;
+        transition: color 0.3s;
+        font-family: inherit;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+    }
+
+    .sort-btn:hover {
+        color: #111;
+    }
+
+    .sort-btn.active {
+        color: #fff;
+    }
+
+    .sort-btn i {
+        font-size: 11px;
+    }
+
+    /* ============ ПАГИНАЦИЯ ============ */
+    .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        margin-top: 40px;
+        flex-wrap: wrap;
+    }
+
+    .page-btn {
+        min-width: 40px;
+        height: 40px;
+        padding: 0 12px;
+        background: transparent;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #555;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: inherit;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .page-btn:hover:not(:disabled) {
+        border-color: #111;
+        color: #111;
+    }
+
+    .page-btn.active {
+        background: #111;
+        border-color: #111;
+        color: #fff;
+    }
+
+    .page-btn:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+    }
+
+    .page-btn.prev-next {
+        padding: 0 16px;
+    }
 </style>
 {% endblock %}
 
@@ -258,7 +234,7 @@
                 </div>
                 <div class="filter-content" id="category-content">
                     {% for category in categories %}
-                    <div class="filter-option" onclick="toggleCheckbox(this, 'category')">
+                    <div class="filter-option" data-filter-type="category" data-filter-value="{{ category.name }}" onclick="toggleCheckbox(this, 'category')">
                         <input type="checkbox" value="{{ category.name }}" data-type="category">
                         <label>{{ category.name }}</label>
                         <span class="filter-count">({{ category.product_count|default:0 }})</span>
@@ -274,7 +250,7 @@
                 </div>
                 <div class="filter-content" id="material-content">
                     {% for material in materials %}
-                    <div class="filter-option" onclick="toggleCheckbox(this, 'material')">
+                    <div class="filter-option" data-filter-type="material" data-filter-value="{{ material.name }}" onclick="toggleCheckbox(this, 'material')">
                         <input type="checkbox" value="{{ material.name }}" data-type="material">
                         <label>{{ material.name }}</label>
                         <span class="filter-count">({{ material.product_count|default:0 }})</span>
@@ -290,10 +266,10 @@
                 </div>
                 <div class="filter-content" id="shape-content">
                     {% for shape in shapes %}
-                    <div class="filter-option" onclick="toggleCheckbox(this, 'shape')">
+                    <div class="filter-option" data-filter-type="shape" data-filter-value="{{ shape.name }}" onclick="toggleCheckbox(this, 'shape')">
                         <input type="checkbox" value="{{ shape.name }}" data-type="shape">
                         <label>{{ shape.name }}</label>
-                        <span class="filter-count">({{ shape.count|default:0 }})</span>
+                        <span class="filter-count">({{ shape.product_count|default:0 }})</span>
                     </div>
                     {% endfor %}
                 </div>
@@ -304,15 +280,7 @@
                     Бренд
                     <i class="fas fa-chevron-down"></i>
                 </div>
-                <div class="filter-content" id="brand-content">
-                    {% for brand in brands %}
-                    <div class="filter-option" onclick="toggleCheckbox(this, 'brand')">
-                        <input type="checkbox" value="{{ brand }}" data-type="brand">
-                        <label>{{ brand }}</label>
-                        <span class="filter-count" id="count-brand-{{ brand }}"></span>
-                    </div>
-                    {% endfor %}
-                </div>
+                <div class="filter-content" id="brand-content"></div>
             </div>
 
             <button class="reset-filters" onclick="resetAllFilters()">
@@ -320,7 +288,29 @@
             </button>
         </div>
 
-        <div class="product-grid" id="products-grid"></div>
+        <div style="flex: 1;">
+            <div class="sort-bar">
+                <div class="sort-buttons" id="sortButtons">
+                    <div class="sort-slider" id="sortSlider"></div>
+                    <button class="sort-btn active" data-sort="default" onclick="setSort('default', this)">
+                        По умолчанию
+                    </button>
+                    <button class="sort-btn" data-sort="price-asc" onclick="setSort('price-asc', this)">
+                        <i class="fas fa-arrow-up"></i> Дешевле
+                    </button>
+                    <button class="sort-btn" data-sort="price-desc" onclick="setSort('price-desc', this)">
+                        <i class="fas fa-arrow-down"></i> Дороже
+                    </button>
+                    <button class="sort-btn" data-sort="name-asc" onclick="setSort('name-asc', this)">
+                        <i class="fas fa-sort-alpha-down"></i> А-Я
+                    </button>
+                </div>
+            </div>
+
+            <div class="product-grid" id="products-grid"></div>
+
+            <div class="pagination" id="pagination"></div>
+        </div>
     </div>
 </div>
 
@@ -345,22 +335,147 @@
         {% endfor %}
     ];
 
+    const urlParams = new URLSearchParams(window.location.search);
+
     let activeFilters = {
         category: new Set(),
         material: new Set(),
         shape: new Set(),
         brand: new Set()
     };
-    let activeQuickTags = new Set();
-    let searchQuery = '';
 
-    function updateFilterCounts() {
+    function addFromUrl(key, targetSet) {
+        const value = urlParams.get(key);
+        if (value) {
+            value.split(',').forEach(v => {
+                if (v.trim()) targetSet.add(v.trim());
+            });
+        }
+    }
+
+    addFromUrl('category', activeFilters.category);
+    addFromUrl('material', activeFilters.material);
+    addFromUrl('shape', activeFilters.shape);
+    addFromUrl('brand', activeFilters.brand);
+
+    let activeQuickTags = new Set();
+    const urlTag = urlParams.get('tag');
+    if (urlTag) {
+        urlTag.split(',').forEach(t => {
+            if (t.trim()) activeQuickTags.add(t.trim());
+        });
+    }
+
+    let searchQuery = urlParams.get('q') || '';
+    if (searchQuery) {
+        document.getElementById('search-input').value = searchQuery;
+    }
+
+    let currentSort = 'default';
+    let currentPage = 1;
+    const ITEMS_PER_PAGE = 9;
+
+    // ============ СОРТИРОВКА ============
+    function setSort(sortType, btn) {
+        currentSort = sortType;
+        currentPage = 1;
+        document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        moveSortSlider(btn);
+        updateTitleAndRender();
+    }
+
+    function moveSortSlider(activeBtn) {
+        const slider = document.getElementById('sortSlider');
+        const parent = document.getElementById('sortButtons');
+        if (!slider || !parent || !activeBtn) return;
+
+        const btnRect = activeBtn.getBoundingClientRect();
+        const parentRect = parent.getBoundingClientRect();
+
+        slider.style.left = (btnRect.left - parentRect.left) + 'px';
+        slider.style.width = btnRect.width + 'px';
+    }
+
+    function applySort(items) {
+        const sorted = [...items];
+        if (currentSort === 'price-asc') {
+            sorted.sort((a, b) => a.price - b.price);
+        } else if (currentSort === 'price-desc') {
+            sorted.sort((a, b) => b.price - a.price);
+        } else if (currentSort === 'name-asc') {
+            sorted.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+        }
+        return sorted;
+    }
+
+    // ============ РЕНДЕР БРЕНДОВ ============
+    function renderBrands() {
+        const container = document.getElementById('brand-content');
+        if (!container) return;
+
+        const uniqueBrands = [...new Set(products.map(p => p.brand).filter(Boolean))].sort();
+
+        container.innerHTML = uniqueBrands.map(brand => `
+            <div class="filter-option" data-filter-type="brand" data-filter-value="${brand}" onclick="toggleCheckbox(this, 'brand')">
+                <input type="checkbox" value="${brand}" data-type="brand">
+                <label>${brand}</label>
+                <span class="filter-count"></span>
+            </div>
+        `).join('');
+    }
+
+    function syncCheckboxesFromUrl() {
         ['category', 'material', 'shape', 'brand'].forEach(type => {
             document.querySelectorAll(`[data-type="${type}"]`).forEach(cb => {
+                cb.checked = activeFilters[type].has(cb.value);
+            });
+        });
+    }
+
+    // ============ ДИНАМИЧЕСКИЕ СЧЁТЧИКИ ============
+    function updateFilterCounts() {
+        ['category', 'material', 'shape', 'brand'].forEach(currentType => {
+            document.querySelectorAll(`[data-type="${currentType}"]`).forEach(cb => {
                 const val = cb.value;
-                const count = products.filter(p => p[type] === val).length;
-                const span = cb.parentElement.querySelector('.filter-count');
+                const optionDiv = cb.closest('.filter-option');
+                if (!optionDiv) return;
+
+                const count = products.filter(p => {
+                    for (let type of ['category', 'material', 'shape', 'brand']) {
+                        if (type === currentType) continue;
+                        if (activeFilters[type].size > 0 && !activeFilters[type].has(p[type])) {
+                            return false;
+                        }
+                    }
+
+                    if (activeQuickTags.size > 0) {
+                        let tagMatch = false;
+                        for (let tag of activeQuickTags) {
+                            if (p.tags && p.tags.includes(tag)) { tagMatch = true; break; }
+                        }
+                        if (!tagMatch) return false;
+                    }
+
+                    if (searchQuery) {
+                        if (!(p.name.toLowerCase().includes(searchQuery) ||
+                              (p.brand && p.brand.toLowerCase().includes(searchQuery)) ||
+                              p.category.toLowerCase().includes(searchQuery))) {
+                            return false;
+                        }
+                    }
+
+                    return p[currentType] === val;
+                }).length;
+
+                const span = optionDiv.querySelector('.filter-count');
                 if (span) span.textContent = `(${count})`;
+
+                if (count === 0 && !cb.checked) {
+                    optionDiv.classList.add('disabled');
+                } else {
+                    optionDiv.classList.remove('disabled');
+                }
             });
         });
     }
@@ -378,11 +493,13 @@
         if (activeQuickTags.has(tagName)) activeQuickTags.delete(tagName);
         else activeQuickTags.add(tagName);
         renderQuickTags();
+        currentPage = 1;
         updateTitleAndRender();
     }
 
     function handleSearch() {
         searchQuery = document.getElementById('search-input').value.toLowerCase();
+        currentPage = 1;
         updateTitleAndRender();
     }
 
@@ -398,6 +515,7 @@
         const value = checkbox.value;
         if (checkbox.checked) activeFilters[filterType].add(value);
         else activeFilters[filterType].delete(value);
+        currentPage = 1;
         updateTitleAndRender();
     }
 
@@ -405,6 +523,7 @@
         activeFilters = { category: new Set(), material: new Set(), shape: new Set(), brand: new Set() };
         activeQuickTags.clear();
         searchQuery = '';
+        currentPage = 1;
         const searchInput = document.getElementById('search-input');
         if (searchInput) searchInput.value = '';
         document.querySelectorAll('.filter-option input').forEach(cb => cb.checked = false);
@@ -461,22 +580,36 @@
             title = unique.slice(0, 4).join(" • ") + (unique.length > 4 ? ` +${unique.length-4}` : "");
         }
         document.getElementById('dynamic-title').innerText = title;
+
         renderProducts();
+        updateFilterCounts();
     }
 
+    // ============ ПАГИНАЦИЯ + РЕНДЕР ============
     function renderProducts() {
         const container = document.getElementById('products-grid');
         const resultsSpan = document.getElementById('results-count');
         if (!container) return;
-        const filtered = getFilteredProducts();
+
+        let filtered = getFilteredProducts();
+        filtered = applySort(filtered);
+
         const count = filtered.length;
         resultsSpan.innerHTML = `Найдено ${count} ${getDeclension(count)}`;
+
         if (count === 0) {
-            container.innerHTML = '<div class="col-span-full text-center py-12 text-gray-500">Ничего не найдено. Измените фильтры.</div>';
+            container.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #888;">Ничего не найдено. Измените фильтры.</div>';
+            document.getElementById('pagination').innerHTML = '';
             return;
         }
 
-        container.innerHTML = filtered.map(product => `
+        const totalPages = Math.ceil(count / ITEMS_PER_PAGE);
+        if (currentPage > totalPages) currentPage = totalPages;
+        const start = (currentPage - 1) * ITEMS_PER_PAGE;
+        const end = start + ITEMS_PER_PAGE;
+        const pageItems = filtered.slice(start, end);
+
+        container.innerHTML = pageItems.map(product => `
             <div class="product-card" onclick="window.location.href='${product.url}'">
                 <div class="product-image">
                     <img class="img-slide first" src="${product.image1}" alt="${product.name}">
@@ -494,9 +627,53 @@
                 </div>
             </div>
         `).join('');
+
+        renderPagination(totalPages);
     }
 
-    // === ИЗБРАННОЕ ЧЕРЕЗ AJAX ===
+    function renderPagination(totalPages) {
+        const container = document.getElementById('pagination');
+        if (!container) return;
+
+        if (totalPages <= 1) {
+            container.innerHTML = '';
+            return;
+        }
+
+        let html = '';
+
+        html += `<button class="page-btn prev-next" onclick="goToPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>
+            <i class="fas fa-chevron-left"></i>
+        </button>`;
+
+        for (let i = 1; i <= totalPages; i++) {
+            if (
+                i === 1 ||
+                i === totalPages ||
+                (i >= currentPage - 1 && i <= currentPage + 1)
+            ) {
+                html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+            } else if (
+                i === currentPage - 2 ||
+                i === currentPage + 2
+            ) {
+                html += `<span style="padding: 0 6px; color: #888;">...</span>`;
+            }
+        }
+
+        html += `<button class="page-btn prev-next" onclick="goToPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>
+            <i class="fas fa-chevron-right"></i>
+        </button>`;
+
+        container.innerHTML = html;
+    }
+
+    function goToPage(page) {
+        currentPage = page;
+        renderProducts();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function toggleWishlist(e, productId, btn) {
         e.stopPropagation();
 
@@ -553,10 +730,19 @@
         return value;
     }
 
+    window.addEventListener('resize', () => {
+        moveSortSlider(document.querySelector('.sort-btn.active'));
+    });
+
     window.onload = () => {
-        updateFilterCounts();
+        renderBrands();
+        syncCheckboxesFromUrl();
         renderQuickTags();
         renderProducts();
+        updateFilterCounts();
+
+        moveSortSlider(document.querySelector('.sort-btn.active'));
+
         const firstHeader = document.querySelector('.filter-header');
         if (firstHeader) {
             firstHeader.classList.add('open');

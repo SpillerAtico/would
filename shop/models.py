@@ -93,6 +93,12 @@ class Product(models.Model):
         return self.discount_price if self.discount_price else self.price
 
     @property
+    def discount_percent(self):
+        if self.discount_price and self.price:
+            return round((self.price - self.discount_price) / self.price * 100)
+        return 0
+
+    @property
     def preview_image_1(self):
         img = self.images.filter(is_preview=True).first()
         return img.image.url if img else None
@@ -109,7 +115,9 @@ class Product(models.Model):
     @property
     def main_detail_image(self):
         img = self.images.filter(is_main=True).first()
-        return img.image.url if img else self.preview_image_1
+        if img:
+            return img.image.url
+        return self.preview_image_1
 
     @property
     def material(self):

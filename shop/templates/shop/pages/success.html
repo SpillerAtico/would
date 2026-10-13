@@ -1,12 +1,293 @@
 {% extends 'shop/base.html' %}
-{% block title %}Заказ оформлен{% endblock %}
+{% load static %}
+
+{% block title %}Заказ оформлен — would{% endblock %}
+
+{% block extra_css %}
+<style>
+    .success-page {
+        max-width: 700px;
+        margin: 120px auto 80px;
+        padding: 0 20px;
+        text-align: center;
+    }
+
+    /* Анимированная галочка */
+    .success-icon {
+        width: 100px;
+        height: 100px;
+        margin: 0 auto 32px;
+        border-radius: 50%;
+        background: #EFEFEF;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: scaleIn 0.5s ease-out;
+    }
+
+    .success-icon i {
+        font-size: 48px;
+        color: #2e7d32;
+        animation: checkIn 0.5s ease-out 0.2s both;
+    }
+
+    @keyframes scaleIn {
+        from { transform: scale(0); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes checkIn {
+        from { transform: scale(0) rotate(-45deg); opacity: 0; }
+        to { transform: scale(1) rotate(0); opacity: 1; }
+    }
+
+    .success-title {
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        letter-spacing: -0.02em;
+    }
+
+    .success-subtitle {
+        font-size: 16px;
+        color: #888;
+        margin-bottom: 48px;
+        line-height: 1.5;
+    }
+
+    /* Карточка с инфо о заказе */
+    .order-card {
+        background: #EFEFEF;
+        border-radius: 16px;
+        padding: 32px;
+        margin-bottom: 32px;
+        text-align: left;
+        animation: fadeInUp 0.5s ease-out 0.3s both;
+    }
+
+    @keyframes fadeInUp {
+        from { transform: translateY(20px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+
+    .order-card-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 16px;
+    }
+
+    .order-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 12px 0;
+        border-bottom: 1px solid #ddd;
+        font-size: 15px;
+    }
+
+    .order-row:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    .order-row:first-of-type {
+        padding-top: 0;
+    }
+
+    .order-label {
+        color: #888;
+        flex-shrink: 0;
+    }
+
+    .order-value {
+        font-weight: 600;
+        color: #111;
+        text-align: right;
+    }
+
+    .order-value.status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        border-radius: 20px;
+        background: #fff3e0;
+        color: #e65100;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .order-value.status i {
+        font-size: 8px;
+    }
+
+    /* Кнопки */
+    .success-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        animation: fadeInUp 0.5s ease-out 0.4s both;
+    }
+
+    .btn {
+        padding: 16px 24px;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: none;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: all 0.2s;
+        font-family: inherit;
+    }
+
+    .btn-primary {
+        background: #111;
+        color: #fff;
+    }
+    .btn-primary:hover {
+        background: #333;
+        color: #fff;
+    }
+
+    .btn-outline {
+        background: transparent;
+        color: #111;
+        border: 1px solid #111;
+    }
+    .btn-outline:hover {
+        background: #111;
+        color: #fff;
+    }
+
+    /* Дополнительная информация */
+    .success-info {
+        margin-top: 48px;
+        padding-top: 32px;
+        border-top: 1px solid #eee;
+        font-size: 14px;
+        color: #888;
+        line-height: 1.6;
+        animation: fadeInUp 0.5s ease-out 0.5s both;
+    }
+
+    .success-info i {
+        color: #111;
+        margin-right: 6px;
+    }
+
+    @media (max-width: 600px) {
+        .success-page {
+            margin-top: 100px;
+            padding: 0 16px;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 24px;
+        }
+
+        .success-icon i {
+            font-size: 36px;
+        }
+
+        .success-title {
+            font-size: 26px;
+        }
+
+        .success-subtitle {
+            font-size: 14px;
+            margin-bottom: 32px;
+        }
+
+        .order-card {
+            padding: 24px 20px;
+        }
+
+        .success-actions {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
 {% block content %}
-<div class="text-center">
-    <h1>Спасибо за заказ!</h1>
-    <h3>Заказ #{{ order.id }} оформлен</h3>
-    <p>Сумма: {{ order.total_amount }} ₽</p>
-    <p>Статус: {{ order.get_status_display }}</p>
-    <a href="{% url 'home' %}" class="btn btn-primary">На главную</a>
-    <a href="{% url 'profile' %}" class="btn btn-secondary">Мои заказы</a>
+<div class="success-page">
+
+    <!-- Анимированная галочка -->
+    <div class="success-icon">
+        <i class="fas fa-check"></i>
+    </div>
+
+    <h1 class="success-title">Спасибо за заказ!</h1>
+    <p class="success-subtitle">
+        Мы получили ваш заказ и уже начали его обработку.<br>
+        Менеджер свяжется с вами в ближайшее время.
+    </p>
+
+    <!-- Карточка с информацией о заказе -->
+    <div class="order-card">
+        <div class="order-card-title">Информация о заказе</div>
+
+        <div class="order-row">
+            <span class="order-label">Номер заказа</span>
+            <span class="order-value">#{{ order.id }}</span>
+        </div>
+
+        <div class="order-row">
+            <span class="order-label">Дата оформления</span>
+            <span class="order-value">{{ order.created_at|date:"d.m.Y H:i" }}</span>
+        </div>
+
+        <div class="order-row">
+            <span class="order-label">Сумма заказа</span>
+            <span class="order-value">{{ order.total_amount|floatformat:0 }} ₽</span>
+        </div>
+
+        <div class="order-row">
+            <span class="order-label">Телефон</span>
+            <span class="order-value">{{ order.phone }}</span>
+        </div>
+
+        <div class="order-row">
+            <span class="order-label">Адрес доставки</span>
+            <span class="order-value">{{ order.address|truncatechars:60 }}</span>
+        </div>
+
+        <div class="order-row">
+            <span class="order-label">Статус</span>
+            <span class="order-value status">
+                <i class="fas fa-circle"></i>
+                {{ order.get_status_display }}
+            </span>
+        </div>
+    </div>
+
+    <!-- Кнопки -->
+    <div class="success-actions">
+        <a href="{% url 'profile' %}" class="btn btn-primary">
+            <i class="fas fa-box"></i> Мои заказы
+        </a>
+        <a href="{% url 'catalog' %}" class="btn btn-outline">
+            <i class="fas fa-arrow-left"></i> В каталог
+        </a>
+    </div>
+
+    <!-- Информация -->
+    <div class="success-info">
+        <i class="fas fa-info-circle"></i>
+        Если у вас возникли вопросы, свяжитесь с нами по телефону
+        <strong style="color: #111;">+7 (999) 123-45-67</strong>
+        или email <strong style="color: #111;">info@would.ru</strong>
+    </div>
+
 </div>
 {% endblock %}

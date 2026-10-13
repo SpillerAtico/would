@@ -5,6 +5,7 @@ from django.http import JsonResponse
 from django.views.decorators.http import require_http_methods
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
+from django.core.paginator import Paginator
 import json
 from .models import Category, Product, ProductVariant, ProductType, Tag
 from .cart import Cart
@@ -24,24 +25,7 @@ def home(request):
 def catalog(request):
     products = Product.objects.filter(available=True)
 
-    category_filter = request.GET.get('category')
-    material_filter = request.GET.get('material')
-    shape_filter = request.GET.get('shape')
-    brand_filter = request.GET.get('brand')
-    tag_filter = request.GET.get('tag')
     query = request.GET.get('q')
-
-    if category_filter:
-        products = products.filter(category__name=category_filter)
-    if material_filter:
-        products = products.filter(product_types__name=material_filter, product_types__type='material')
-    if shape_filter:
-        products = products.filter(product_types__name=shape_filter, product_types__type='shape')
-    if brand_filter:
-        products = products.filter(brand=brand_filter)
-    if tag_filter:
-        products = products.filter(tags__name=tag_filter)
-
     if query:
         products = products.filter(
             Q(name__icontains=query) |
@@ -50,12 +34,10 @@ def catalog(request):
             Q(brand__icontains=query)
         ).distinct()
 
-    products = products.distinct()
-
     categories = Category.objects.annotate(product_count=Count('products'))
     materials = ProductType.objects.filter(type='material').annotate(product_count=Count('products'))
     shapes = ProductType.objects.filter(type='shape').annotate(product_count=Count('products'))
-    brands = Product.objects.exclude(brand='').values_list('brand', flat=True).distinct()
+    brands = Product.objects.exclude(brand='').values_list('brand', flat=True).distinct().order_by('brand')
     tags = Tag.objects.all()
 
     wishlist_ids = []
@@ -87,13 +69,27 @@ def product_detail(request, slug):
     product = get_object_or_404(Product, slug=slug)
     variants = product.variants.all()
     in_wishlist = False
+    in_cart = False
+
     if request.user.is_authenticated:
         in_wishlist = Wishlist.objects.filter(user=request.user, product=product).exists()
+
+    cart = Cart(request)
+    variant_ids = [v.id for v in variants]
+    for key, item in cart.cart.items():
+        try:
+            variant_id = int(key.split('_')[1])
+            if variant_id in variant_ids:
+                in_cart = True
+                break
+        except (IndexError, ValueError):
+            continue
 
     return render(request, 'shop/pages/product_detail.html', {
         'product': product,
         'variants': variants,
-        'in_wishlist': in_wishlist
+        'in_wishlist': in_wishlist,
+        'in_cart': in_cart,
     })
 
 
@@ -125,12 +121,23 @@ def checkout(request):
         return redirect('cart_detail')
 
     if request.method == 'POST':
+        full_name = request.POST.get('full_name', '')
+        phone = request.POST.get('phone', '')
+        email = request.POST.get('email', '')
+        city = request.POST.get('city', '')
+        address = request.POST.get('address', '')
+        comment = request.POST.get('comment', '')
+
+        full_address = f"{city}, {address}" if city else address
+
         order = Order.objects.create(
             user=request.user if request.user.is_authenticated else None,
             total_amount=cart.get_total_price(),
-            address=request.POST.get('address', ''),
-            phone=request.POST.get('phone', ''),
-            comment=request.POST.get('comment', '')
+            full_name=full_name,
+            email=email,
+            phone=phone,
+            address=full_address,
+            comment=comment
         )
 
         for item in cart.get_cart_items():
@@ -214,12 +221,48 @@ def profile(request):
     orders = Order.objects.filter(user=request.user).order_by('-created_at')
     wishlist_items = Wishlist.objects.filter(user=request.user).select_related('product')
 
+    status_filter = request.GET.get('status', '')
+
+    if status_filter == 'active':
+        orders = orders.filter(status__in=['pending', 'paid', 'assembling', 'shipped', 'delivering'])
+    elif status_filter == 'delivered':
+        orders = orders.filter(status='delivered')
+    elif status_filter == 'cancelled':
+        orders = orders.filter(status='cancelled')
+
+    all_orders = Order.objects.filter(user=request.user)
+    counts = {
+        'all': all_orders.count(),
+        'active': all_orders.filter(status__in=['pending', 'paid', 'assembling', 'shipped', 'delivering']).count(),
+        'delivered': all_orders.filter(status='delivered').count(),
+        'cancelled': all_orders.filter(status='cancelled').count(),
+    }
+
     context = {
         'user': request.user,
         'orders': orders,
         'wishlist_items': wishlist_items,
+        'status_filter': status_filter,
+        'counts': counts,
     }
     return render(request, 'shop/pages/profile.html', context)
+
+
+@login_required
+def order_detail(request, order_id):
+    order = get_object_or_404(Order, id=order_id, user=request.user)
+    return render(request, 'shop/pages/order_detail.html', {'order': order})
+
+
+@login_required
+@require_http_methods(["POST"])
+def order_cancel(request, order_id):
+    order = get_object_or_404(Order, id=order_id, user=request.user)
+    if order.can_cancel():
+        order.status = 'cancelled'
+        order.save()
+        return JsonResponse({'success': True, 'message': 'Заказ отменён'})
+    return JsonResponse({'success': False, 'message': 'Заказ нельзя отменить'}, status=400)
 
 
 @require_http_methods(["POST"])
@@ -262,9 +305,17 @@ def cart_remove_ajax(request):
     try:
         data = json.loads(request.body)
         key = data.get('key')
+        variant_id = data.get('variant_id')
 
         cart = Cart(request)
-        cart.remove(key)
+
+        if variant_id:
+            for cart_key, item in list(cart.cart.items()):
+                if item.get('variant_id') == int(variant_id):
+                    cart.remove(cart_key)
+                    break
+        elif key:
+            cart.remove(key)
 
         total_price = cart.get_total_price()
         total_items = sum(item['quantity'] for item in cart.cart.values())

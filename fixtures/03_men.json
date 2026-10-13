@@ -1,0 +1,169 @@
+[
+  {
+    "model": "shop.product", "pk": 14,
+    "fields": {"category": 2, "name": "Kappa Солнцезащитные очки", "slug": "kappa-ochki",
+      "description": "Солнцезащитные очки с оправой из поликарбоната и металла и линзами из ацетатного волокна. UV400. Поляризационный фильтр, 3 категория затемнения.\n\nСостав: поликарбонат — 100%, ацетат — 100%.\n\nВысота линзы: 6 см.",
+      "price": "2444.00", "discount_price": "977.00", "available": true, "brand": "Kappa",
+      "tags": [3], "product_types": [1, 7], "created": "2025-09-10T19:00:00Z"}
+  },
+  {"model": "shop.productimage", "pk": 66, "fields": {"product": 14, "image": "products/kappa-sport/1.webp", "is_main": true, "is_preview": true, "order": 1}},
+  {"model": "shop.productimage", "pk": 67, "fields": {"product": 14, "image": "products/kappa-sport/2.webp", "is_main": false, "is_preview": true, "order": 2}},
+  {"model": "shop.productimage", "pk": 68, "fields": {"product": 14, "image": "products/kappa-sport/3.webp", "is_main": false, "is_preview": false, "order": 3}},
+  {"model": "shop.productimage", "pk": 69, "fields": {"product": 14, "image": "products/kappa-sport/4.webp", "is_main": false, "is_preview": false, "order": 4}},
+  {"model": "shop.productimage", "pk": 70, "fields": {"product": 14, "image": "products/kappa-sport/5.webp", "is_main": false, "is_preview": false, "order": 5}},
+  {"model": "shop.productvariant", "pk": 14, "fields": {"product": 14, "color": "Черный", "size": "Универсальный", "stock": 10}},
+
+  {
+    "model": "shop.product", "pk": 15,
+    "fields": {"category": 2, "name": "Sovateka Солнцезащитные очки UV-400", "slug": "sovateka-uv400-chernye",
+      "description": "Очки солнцезащитные UV-400. 3 категория.",
+      "price": "5000.00", "discount_price": "1260.00", "available": true, "brand": "Sovateka",
+      "tags": [3], "product_types": [1], "created": "2025-09-10T19:30:00Z"}
+  },
+  {"model": "shop.productimage", "pk": 71, "fields": {"product": 15, "image": "products/sovateka-kids-black/1.webp", "is_main": true, "is_preview": true, "order": 1}},
+  {"model": "shop.productimage", "pk": 72, "fields": {"product": 15, "image": "products/sovateka-kids-black/2.webp", "is_main": false, "is_preview": true, "order": 2}},
+  {"model": "shop.productimage", "pk": 73, "fields": {"product": 15, "image": "products/sovateka-kids-black/3.webp", "is_main": false, "is_preview": false, "order": 3}},
+  {"model": "shop.productimage", "pk": 74, "fields": {"product": 15, "image": "products/sovateka-kids-black/4.webp", "is_main": false, "is_preview": false, "order": 4}},
+  {"model": "shop.productimage", "pk": 75, "fields": {"product": 15, "image": "products/sovateka-kids-black/5.webp", "is_main": false, "is_preview": false, "order": 5}},
+  {"model": "shop.productvariant", "pk": 15, "fields": {"product": 15, "color": "Черный", "size": "Универсальный", "stock": 10}},
+
+  {
+    "model": "shop.product", "pk": 16,
+    "fields": {"category": 2, "name": "Kappa Солнцезащитные очки с поляризованными линзами", "slug": "kappa-serebryanye",
+      "description": "Солнцезащитные очки Kappa. Оправа из металла. Поляризация. UV400.",
+      "price": "3851.00", "discount_price": "1443.00", "available": true, "brand": "Kappa",
+      "tags": [3], "product_types": [4], "created": "2025-09-10T20:00:00Z"}
+  },
+  {"model": "shop.productimage", "pk": 76, "fields": {"product": 16, "image": "products/kappa-silver/1.webp", "is_main": true, "is_preview": true, "order": 1}},
+  {"model": "shop.productimage", "pk": 77, "fields": {"product": 16, "image": "products/kappa-silver/2.webp", "is_main": false, "is_preview": true, "order": 2}},
+  {"model": "shop.productimage", "pk": 78, "fields": {"product": 16, "image": "products/kappa-silver/3.webp", "is_main": false, "is_preview": false, "order": 3}},
+  {"model": "shop.productimage", "pk": 79, "fields": {"product": 16, "image": "products/kappa-silver/4.webp", "is_main": false, "is_preview": false, "order": 4}},
+  {"model": "shop.productimage", "pk": 80, "fields": {"product": 16, "image": "products/kappa-silver/5.webp", "is_main": false, "is_preview": false, "order": 5}},
+  {"model": "shop.productvariant", "pk": 16, "fields": {"product": 16, "color": "Серебряный", "size": "Универсальный", "stock": 10}},
+
+  {
+    "model": "shop.product", "pk": 17,
+    "fields": {"category": 2, "name": "Mascotte Солнцезащитные очки", "slug": "mascotte-korichnevye",
+      "description": "Классические мужские очки. UV400. Cat.4.",
+      "price": "4990.00", "discount_price": "1236.00", "available": true, "brand": "Mascotte",
+      "tags": [3], "product_types": [3], "created": "2025-09-10T20:30:00Z"}
+  },
+  {"model": "shop.productimage", "pk": 81, "fields": {"product": 17, "image": "products/mascotte-brown/1.webp", "is_main": true, "is_preview": true, "order": 1}},
+  {"model": "shop.productimage", "pk": 82, "fields": {"product": 17, "image": "products/mascotte-brown/2.webp", "is_main": false, "is_preview": true, "order": 2}},
+  {"model": "shop.productimage", "pk": 83, "fields": {"product": 17, "image": "products/mascotte-brown/3.webp", "is_main": false, "is_preview": false, "order": 3}},
+  {"model": "shop.productimage", "pk": 84, "fields": {"product": 17, "image": "products/mascotte-brown/4.webp", "is_main": false, "is_preview": false, "order": 4}},
+  {"model": "shop.productimage", "pk": 85, "fields": {"product": 17, "image": "products/mascotte-brown/5.webp", "is_main": false, "is_preview": false, "order": 5}},
+  {"model": "shop.productvariant", "pk": 17, "fields": {"product": 17, "color": "Коричневый", "size": "Универсальный", "stock": 10}},
+
+  {
+    "model": "shop.product", "pk": 18,
+    "fields": {"category": 2, "name": "Polaroid Солнцезащитные очки PLD 2155/S 003", "slug": "polaroid-pld-2155",
+      "description": "Солнцезащитные очки Polaroid PLD 2155/S 003.",
+      "price": "7999.00", "discount_price": "3804.00", "available": true, "brand": "Polaroid",
+      "tags": [1], "product_types": [1, 4], "created": "2025-09-10T21:00:00Z"}
+  },
+  {"model": "shop.productimage", "pk": 86, "fields": {"product": 18, "image": "products/polaroid-pld2155/1.webp", "is_main": true, "is_preview": true, "order": 1}},
+  {"model": "shop.productimage", "pk": 87, "fields": {"product": 18, "image": "products/polaroid-pld2155/2.webp", "is_main": false, "is_preview": true, "order": 2}},
+  {"model": "shop.productimage", "pk": 88, "fields": {"product": 18, "image": "products/polaroid-pld2155/3.webp", "is_main": false, "is_preview": false, "order": 3}},
+  {"model": "shop.productimage", "pk": 89, "fields": {"product": 18, "image": "products/polaroid-pld2155/4.webp", "is_main": false, "is_preview": false, "order": 4}},
+  {"model": "shop.productimage", "pk": 90, "fields": {"product": 18, "image": "products/polaroid-pld2155/5.webp", "is_main": false, "is_preview": false, "order": 5}},
+  {"model": "shop.productvariant", "pk": 18, "fields": {"product": 18, "color": "Черный", "size": "Универсальный", "stock": 10}},
+
+  {
+    "model": "shop.product", "pk": 19,
+    "fields": {"category": 2, "name": "Havvs Солнцезащитные очки HV68061", "slug": "havvs-hv68061",
+      "description": "Солнцезащитные очки Havvs HV68061.",
+      "price": "4500.00", "discount_price": "2772.00", "available": true, "brand": "Havvs",
+      "tags": [3], "product_types": [4, 1], "created": "2025-09-10T21:30:00Z"}
+  },
+  {"model": "shop.productimage", "pk": 91, "fields": {"product": 19, "image": "products/havvs-hv68061/1.webp", "is_main": true, "is_preview": true, "order": 1}},
+  {"model": "shop.productimage", "pk": 92, "fields": {"product": 19, "image": "products/havvs-hv68061/2.webp", "is_main": false, "is_preview": true, "order": 2}},
+  {"model": "shop.productimage", "pk": 93, "fields": {"product": 19, "image": "products/havvs-hv68061/3.webp", "is_main": false, "is_preview": false, "order": 3}},
+  {"model": "shop.productimage", "pk": 94, "fields": {"product": 19, "image": "products/havvs-hv68061/4.webp", "is_main": false, "is_preview": false, "order": 4}},
+  {"model": "shop.productimage", "pk": 95, "fields": {"product": 19, "image": "products/havvs-hv68061/5.webp", "is_main": false, "is_preview": false, "order": 5}},
+  {"model": "shop.productvariant", "pk": 19, "fields": {"product": 19, "color": "Серебряный", "size": "Универсальный", "stock": 10}},
+
+  {
+    "model": "shop.product", "pk": 20,
+    "fields": {"category": 2, "name": "Ted Browne Солнцезащитные очки фотохромные", "slug": "ted-browne-fotohromnye",
+      "description": "Солнцезащитные очки Ted Browne. Фотохромные линзы (хамелеон). UV400.",
+      "price": "4990.00", "discount_price": "3693.00", "available": true, "brand": "Ted Browne",
+      "tags": [1], "product_types": [4, 1], "created": "2025-09-11T08:00:00Z"}
+  },
+  {"model": "shop.productimage", "pk": 96, "fields": {"product": 20, "image": "products/ted-browne-photochromic/1.webp", "is_main": true, "is_preview": true, "order": 1}},
+  {"model": "shop.productimage", "pk": 97, "fields": {"product": 20, "image": "products/ted-browne-photochromic/2.webp", "is_main": false, "is_preview": true, "order": 2}},
+  {"model": "shop.productimage", "pk": 98, "fields": {"product": 20, "image": "products/ted-browne-photochromic/3.webp", "is_main": false, "is_preview": false, "order": 3}},
+  {"model": "shop.productimage", "pk": 99, "fields": {"product": 20, "image": "products/ted-browne-photochromic/4.webp", "is_main": false, "is_preview": false, "order": 4}},
+  {"model": "shop.productimage", "pk": 100, "fields": {"product": 20, "image": "products/ted-browne-photochromic/5.webp", "is_main": false, "is_preview": false, "order": 5}},
+  {"model": "shop.productvariant", "pk": 20, "fields": {"product": 20, "color": "Черный", "size": "Универсальный", "stock": 10}},
+
+  {
+    "model": "shop.product", "pk": 21,
+    "fields": {"category": 2, "name": "Thom Richard Солнцезащитные очки", "slug": "thom-richard-ochki",
+      "description": "Солнцезащитные очки Thom Richard.",
+      "price": "5590.00", "discount_price": "3926.00", "available": true, "brand": "Thom Richard",
+      "tags": [1], "product_types": [4], "created": "2025-09-11T08:30:00Z"}
+  },
+  {"model": "shop.productimage", "pk": 101, "fields": {"product": 21, "image": "products/thom-richard-black/1.webp", "is_main": true, "is_preview": true, "order": 1}},
+  {"model": "shop.productimage", "pk": 102, "fields": {"product": 21, "image": "products/thom-richard-black/2.webp", "is_main": false, "is_preview": true, "order": 2}},
+  {"model": "shop.productimage", "pk": 103, "fields": {"product": 21, "image": "products/thom-richard-black/3.webp", "is_main": false, "is_preview": false, "order": 3}},
+  {"model": "shop.productimage", "pk": 104, "fields": {"product": 21, "image": "products/thom-richard-black/4.webp", "is_main": false, "is_preview": false, "order": 4}},
+  {"model": "shop.productimage", "pk": 105, "fields": {"product": 21, "image": "products/thom-richard-black/5.webp", "is_main": false, "is_preview": false, "order": 5}},
+  {"model": "shop.productvariant", "pk": 21, "fields": {"product": 21, "color": "Черный", "size": "Универсальный", "stock": 10}},
+
+  {
+    "model": "shop.product", "pk": 22,
+    "fields": {"category": 2, "name": "Sovateka Солнцезащитные очки с поляризационными линзами", "slug": "sovateka-derevo-polirovannye",
+      "description": "Очки солнцезащитные с поляризационными линзами. UV-400. Дужки из дерева.",
+      "price": "8000.00", "discount_price": "1356.00", "available": true, "brand": "Sovateka",
+      "tags": [3], "product_types": [6, 9], "created": "2025-09-11T09:00:00Z"}
+  },
+  {"model": "shop.productimage", "pk": 106, "fields": {"product": 22, "image": "products/sovateka-wood-polarized/1.webp", "is_main": true, "is_preview": true, "order": 1}},
+  {"model": "shop.productimage", "pk": 107, "fields": {"product": 22, "image": "products/sovateka-wood-polarized/2.webp", "is_main": false, "is_preview": true, "order": 2}},
+  {"model": "shop.productimage", "pk": 108, "fields": {"product": 22, "image": "products/sovateka-wood-polarized/3.webp", "is_main": false, "is_preview": false, "order": 3}},
+  {"model": "shop.productimage", "pk": 109, "fields": {"product": 22, "image": "products/sovateka-wood-polarized/4.webp", "is_main": false, "is_preview": false, "order": 4}},
+  {"model": "shop.productimage", "pk": 110, "fields": {"product": 22, "image": "products/sovateka-wood-polarized/5.webp", "is_main": false, "is_preview": false, "order": 5}},
+  {"model": "shop.productvariant", "pk": 22, "fields": {"product": 22, "color": "Черный", "size": "Универсальный", "stock": 10}},
+
+  {
+    "model": "shop.product", "pk": 23,
+    "fields": {"category": 2, "name": "Sovateka Солнцезащитные очки металл и дерево", "slug": "sovateka-metall-derevo",
+      "description": "Очки из металла и дерева. Поляризация, UV400.",
+      "price": "8000.00", "discount_price": "2373.00", "available": true, "brand": "Sovateka",
+      "tags": [3], "product_types": [4, 6, 9], "created": "2025-09-11T09:30:00Z"}
+  },
+  {"model": "shop.productimage", "pk": 111, "fields": {"product": 23, "image": "products/sovateka-metal-wood/1.webp", "is_main": true, "is_preview": true, "order": 1}},
+  {"model": "shop.productimage", "pk": 112, "fields": {"product": 23, "image": "products/sovateka-metal-wood/2.webp", "is_main": false, "is_preview": true, "order": 2}},
+  {"model": "shop.productimage", "pk": 113, "fields": {"product": 23, "image": "products/sovateka-metal-wood/3.webp", "is_main": false, "is_preview": false, "order": 3}},
+  {"model": "shop.productimage", "pk": 114, "fields": {"product": 23, "image": "products/sovateka-metal-wood/4.webp", "is_main": false, "is_preview": false, "order": 4}},
+  {"model": "shop.productimage", "pk": 115, "fields": {"product": 23, "image": "products/sovateka-metal-wood/5.webp", "is_main": false, "is_preview": false, "order": 5}},
+  {"model": "shop.productvariant", "pk": 23, "fields": {"product": 23, "color": "Черный", "size": "Универсальный", "stock": 10}},
+
+  {
+    "model": "shop.product", "pk": 24,
+    "fields": {"category": 2, "name": "Arny Praht Солнцезащитные очки", "slug": "arny-praht-ochki",
+      "description": "Солнцезащитные очки Arny Praht.",
+      "price": "7900.00", "discount_price": "5530.00", "available": true, "brand": "Arny Praht",
+      "tags": [1], "product_types": [4, 8], "created": "2025-09-11T10:00:00Z"}
+  },
+  {"model": "shop.productimage", "pk": 116, "fields": {"product": 24, "image": "products/arny-praht-black/1.webp", "is_main": true, "is_preview": true, "order": 1}},
+  {"model": "shop.productimage", "pk": 117, "fields": {"product": 24, "image": "products/arny-praht-black/2.webp", "is_main": false, "is_preview": true, "order": 2}},
+  {"model": "shop.productimage", "pk": 118, "fields": {"product": 24, "image": "products/arny-praht-black/3.webp", "is_main": false, "is_preview": false, "order": 3}},
+  {"model": "shop.productimage", "pk": 119, "fields": {"product": 24, "image": "products/arny-praht-black/4.webp", "is_main": false, "is_preview": false, "order": 4}},
+  {"model": "shop.productimage", "pk": 120, "fields": {"product": 24, "image": "products/arny-praht-black/5.webp", "is_main": false, "is_preview": false, "order": 5}},
+  {"model": "shop.productvariant", "pk": 24, "fields": {"product": 24, "color": "Черный", "size": "Универсальный", "stock": 10}},
+
+  {
+    "model": "shop.product", "pk": 25,
+    "fields": {"category": 2, "name": "Sovateka Солнцезащитные очки (металл и дерево)", "slug": "sovateka-metall-derevo-2",
+      "description": "Очки солнцезащитные. Металл + дерево.",
+      "price": "8000.00", "discount_price": "2034.00", "available": true, "brand": "Sovateka",
+      "tags": [3], "product_types": [4, 6, 9], "created": "2025-09-11T10:30:00Z"}
+  },
+  {"model": "shop.productimage", "pk": 121, "fields": {"product": 25, "image": "products/sovateka-metal-wood-2/1.webp", "is_main": true, "is_preview": true, "order": 1}},
+  {"model": "shop.productimage", "pk": 122, "fields": {"product": 25, "image": "products/sovateka-metal-wood-2/2.webp", "is_main": false, "is_preview": true, "order": 2}},
+  {"model": "shop.productimage", "pk": 123, "fields": {"product": 25, "image": "products/sovateka-metal-wood-2/3.webp", "is_main": false, "is_preview": false, "order": 3}},
+  {"model": "shop.productimage", "pk": 124, "fields": {"product": 25, "image": "products/sovateka-metal-wood-2/4.webp", "is_main": false, "is_preview": false, "order": 4}},
+  {"model": "shop.productimage", "pk": 125, "fields": {"product": 25, "image": "products/sovateka-metal-wood-2/5.webp", "is_main": false, "is_preview": false, "order": 5}},
+  {"model": "shop.productvariant", "pk": 25, "fields": {"product": 25, "color": "Черный", "size": "Универсальный", "stock": 10}}
+]

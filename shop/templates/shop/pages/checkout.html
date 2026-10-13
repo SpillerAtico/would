@@ -1,13 +1,447 @@
 {% extends 'shop/base.html' %}
-{% block title %}Оформление заказа{% endblock %}
+{% load static %}
+
+{% block title %}Оформление заказа — would{% endblock %}
+
+{% block extra_css %}
+<style>
+    .checkout-page {
+        max-width: 1200px;
+        margin: 120px auto 60px;
+        padding: 0 20px;
+    }
+
+    .checkout-title {
+        font-size: 32px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .checkout-subtitle {
+        font-size: 15px;
+        color: #888;
+        margin-bottom: 40px;
+    }
+
+    .checkout-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 40px;
+    }
+
+    /* ============ ФОРМА ============ */
+    .checkout-form-block {
+        background: #EFEFEF;
+        border-radius: 12px;
+        padding: 32px;
+    }
+
+    .form-section {
+        margin-bottom: 32px;
+    }
+
+    .form-section:last-of-type {
+        margin-bottom: 0;
+    }
+
+    .form-section-title {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .form-section-title .num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #111;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 16px;
+    }
+
+    .form-row.single {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .form-group label {
+        font-size: 13px;
+        font-weight: 500;
+        color: #555;
+    }
+
+    .form-group label .req {
+        color: #e53935;
+    }
+
+    .form-input,
+    .form-textarea {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        font-size: 15px;
+        font-family: inherit;
+        background: #fff;
+        transition: border-color 0.2s, box-shadow 0.2s;
+        outline: none;
+        color: #111;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+        border-color: #111;
+        box-shadow: 0 0 0 3px rgba(0,0,0,0.05);
+    }
+
+    .form-textarea {
+        resize: vertical;
+        min-height: 90px;
+        line-height: 1.5;
+    }
+
+    /* ============ СВОДКА ============ */
+    .checkout-summary {
+        background: #EFEFEF;
+        border-radius: 12px;
+        padding: 32px;
+        align-self: start;
+        position: sticky;
+        top: 100px;
+    }
+
+    .summary-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .summary-items {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 20px;
+        max-height: 300px;
+        overflow-y: auto;
+        padding-right: 4px;
+    }
+
+    .summary-items::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    .summary-items::-webkit-scrollbar-thumb {
+        background: #ccc;
+        border-radius: 2px;
+    }
+
+    .summary-item {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .summary-item-image {
+        width: 60px;
+        height: 60px;
+        flex-shrink: 0;
+        background: #fff;
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+    .summary-item-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .summary-item-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .summary-item-name {
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .summary-item-qty {
+        font-size: 12px;
+        color: #888;
+    }
+
+    .summary-item-price {
+        font-size: 14px;
+        font-weight: 600;
+        flex-shrink: 0;
+    }
+
+    .summary-divider {
+        border: none;
+        border-top: 1px solid #ddd;
+        margin: 20px 0;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 8px 0;
+        font-size: 15px;
+    }
+
+    .summary-row > span:first-child {
+        flex-shrink: 0;
+        color: #555;
+    }
+
+    .summary-row > span:last-child {
+        text-align: right;
+        color: #111;
+        font-weight: 500;
+    }
+
+    .summary-row.delivery > span:last-child {
+        font-weight: 400;
+        font-size: 13px;
+        color: #888;
+        max-width: 150px;
+        line-height: 1.3;
+    }
+
+    .summary-total {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 20px;
+        margin-top: 16px;
+        border-top: 1px solid #ddd;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .summary-total .total-price {
+        font-size: 26px;
+        font-weight: 700;
+    }
+
+    .checkout-submit {
+        display: block;
+        width: 100%;
+        padding: 16px;
+        background: #111;
+        color: #fff;
+        text-align: center;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.1s;
+        margin-top: 24px;
+        font-family: inherit;
+    }
+
+    .checkout-submit:hover {
+        background: #333;
+    }
+
+    .checkout-submit:active {
+        transform: scale(0.98);
+    }
+
+    .checkout-submit:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .back-to-cart {
+        display: inline-block;
+        margin-top: 16px;
+        color: #888;
+        text-decoration: none;
+        font-size: 14px;
+        transition: color 0.2s;
+    }
+
+    .back-to-cart:hover {
+        color: #111;
+    }
+
+    @media (max-width: 900px) {
+        .checkout-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .checkout-summary {
+            position: static;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .checkout-page {
+            margin-top: 100px;
+            padding: 0 16px;
+        }
+
+        .checkout-title {
+            font-size: 24px;
+        }
+
+        .checkout-form-block,
+        .checkout-summary {
+            padding: 20px;
+        }
+    }
+</style>
+{% endblock %}
+
 {% block content %}
-<h1>Оформление заказа</h1>
-<h3>Сумма: {{ cart.get_total_price }} ₽</h3>
-<form method="post">
-    {% csrf_token %}
-    <input type="tel" name="phone" placeholder="Телефон *" class="form-control mb-2" required>
-    <textarea name="address" placeholder="Адрес доставки *" class="form-control mb-2" required></textarea>
-    <textarea name="comment" placeholder="Комментарий" class="form-control mb-2"></textarea>
-    <button type="submit" class="btn btn-success">Подтвердить заказ</button>
-</form>
+<div class="checkout-page">
+    <h1 class="checkout-title">Оформление заказа</h1>
+    <p class="checkout-subtitle">Заполните данные для доставки — это займёт меньше минуты</p>
+
+    <form method="POST" id="checkoutForm">
+        {% csrf_token %}
+        <div class="checkout-grid">
+
+            <div class="checkout-form-block">
+
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span class="num">1</span> Контактные данные
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Имя и фамилия <span class="req">*</span></label>
+                            <input type="text" name="full_name" class="form-input" placeholder="Иван Иванов" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Телефон <span class="req">*</span></label>
+                            <input type="tel" name="phone" class="form-input" placeholder="+7 (___) ___-__-__" required>
+                        </div>
+                    </div>
+                    <div class="form-row single">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" name="email" class="form-input" placeholder="example@mail.ru">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span class="num">2</span> Адрес доставки
+                    </div>
+                    <div class="form-row single">
+                        <div class="form-group">
+                            <label>Город <span class="req">*</span></label>
+                            <input type="text" name="city" class="form-input" placeholder="Москва" required>
+                        </div>
+                    </div>
+                    <div class="form-row single">
+                        <div class="form-group">
+                            <label>Адрес (улица, дом, квартира) <span class="req">*</span></label>
+                            <textarea name="address" class="form-textarea" placeholder="ул. Тверская, д. 15, кв. 42" required></textarea>
+                        </div>
+                    </div>
+                    <div class="form-row single">
+                        <div class="form-group">
+                            <label>Комментарий к заказу</label>
+                            <textarea name="comment" class="form-textarea" placeholder="Например: позвоните за час до доставки"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="checkout-summary">
+                <h3 class="summary-title">Ваш заказ</h3>
+
+                <div class="summary-items">
+                    {% for item in cart %}
+                        <div class="summary-item">
+                            <div class="summary-item-image">
+                                {% if item.variant.image %}
+                                    <img src="{{ item.variant.image.url }}" alt="{{ item.variant.product.name }}">
+                                {% else %}
+                                    <img src="{{ item.variant.product.main_detail_image }}" alt="{{ item.variant.product.name }}">
+                                {% endif %}
+                            </div>
+                            <div class="summary-item-info">
+                                <div class="summary-item-name">{{ item.variant.product.name }}</div>
+                                <div class="summary-item-qty">{{ item.variant.color }} · {{ item.quantity }} шт.</div>
+                            </div>
+                            <div class="summary-item-price">{{ item.total_price|floatformat:0 }} ₽</div>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <hr class="summary-divider">
+
+                <div class="summary-row">
+                    <span>Товары ({{ cart|length }})</span>
+                    <span>{{ cart.get_total_price|floatformat:2 }} ₽</span>
+                </div>
+                <div class="summary-row delivery">
+                    <span>Доставка</span>
+                    <span>Рассчитывается<br>при оформлении</span>
+                </div>
+
+                <div class="summary-total">
+                    <span>Итого</span>
+                    <span class="total-price">{{ cart.get_total_price|floatformat:0 }} ₽</span>
+                </div>
+
+                <button type="submit" class="checkout-submit" id="submitBtn">
+                    <i class="fas fa-check"></i> Подтвердить заказ
+                </button>
+
+                <a href="{% url 'cart_detail' %}" class="back-to-cart">
+                    <i class="fas fa-arrow-left"></i> Вернуться в корзину
+                </a>
+            </div>
+
+        </div>
+    </form>
+</div>
+
+<script>
+    document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Оформляем...';
+    });
+</script>
 {% endblock %}

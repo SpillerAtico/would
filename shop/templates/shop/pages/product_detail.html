@@ -22,33 +22,36 @@
     }
 
     .main-image {
-        background: #f8f8f8;
+        background: #EFEFEF;
         border-radius: 12px;
         overflow: hidden;
         aspect-ratio: 1 / 1;
         position: relative;
         margin-bottom: 16px;
+        cursor: zoom-in;
     }
 
     .main-image img {
         width: 100%;
         height: 100%;
         object-fit: contain;
-        transition: transform 0.3s ease;
+        transition: transform 0.1s ease;
+        display: block;
     }
 
-    .main-image:hover img {
-        transform: scale(1.02);
+    .main-image.zoom-active img {
+        transform: scale(2);
+        cursor: zoom-out;
     }
 
     .thumbnails {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(5, 1fr);
         gap: 12px;
     }
 
     .thumb {
-        background: #f5f5f5;
+        background: #EFEFEF;
         border-radius: 8px;
         overflow: hidden;
         aspect-ratio: 1 / 1;
@@ -69,6 +72,7 @@
         width: 100%;
         height: 100%;
         object-fit: contain;
+        display: block;
     }
 
     .badge {
@@ -84,17 +88,9 @@
         z-index: 2;
     }
 
-    .badge.discount {
-        background: #e53935;
-    }
-
-    .badge.new {
-        background: #2e7d32;
-    }
-
-    .badge.hit {
-        background: #e65100;
-    }
+    .badge.discount { background: #e53935; }
+    .badge.new { background: #2e7d32; }
+    .badge.hit { background: #e65100; }
 
     .product-info {
         display: flex;
@@ -121,10 +117,6 @@
         display: flex;
         align-items: center;
         gap: 6px;
-    }
-
-    .product-meta i {
-        font-size: 14px;
     }
 
     .product-price {
@@ -170,7 +162,7 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 8px 24px;
-        background: #f8f8f8;
+        background: #EFEFEF;
         padding: 20px 24px;
         border-radius: 10px;
     }
@@ -180,20 +172,15 @@
         justify-content: space-between;
         padding: 4px 0;
         font-size: 14px;
-        border-bottom: 1px solid #f0f0f0;
+        border-bottom: 1px solid #ddd;
     }
 
     .spec-item:last-child {
         border-bottom: none;
     }
 
-    .spec-label {
-        color: #888;
-    }
-
-    .spec-value {
-        font-weight: 500;
-    }
+    .spec-label { color: #888; }
+    .spec-value { font-weight: 500; }
 
     .tags {
         display: flex;
@@ -206,7 +193,7 @@
         border-radius: 20px;
         font-size: 12px;
         font-weight: 500;
-        background: #f0f0f0;
+        background: #EFEFEF;
         color: #333;
     }
 
@@ -264,6 +251,19 @@
         margin-top: 4px;
     }
 
+    .cart-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 4px;
+        animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(5px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
     .btn {
         padding: 14px 24px;
         border: none;
@@ -275,25 +275,38 @@
         text-decoration: none;
         text-align: center;
         font-family: inherit;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
     }
 
-    .btn-primary {
-        background: #111;
-        color: #fff;
-    }
-
-    .btn-primary:hover {
-        background: #333;
-    }
+    .btn-primary { background: #111; color: #fff; }
+    .btn-primary:hover { background: #333; }
 
     .btn-outline {
         background: transparent;
         color: #111;
         border: 1px solid #111;
     }
+    .btn-outline:hover { background: #111; color: #fff; }
 
-    .btn-outline:hover {
+    .btn-cart-go {
         background: #111;
+        color: #fff;
+    }
+    .btn-cart-go:hover {
+        background: #333;
+        color: #fff;
+    }
+
+    .btn-cart-remove {
+        background: transparent;
+        color: #c62828;
+        border: 1px solid #c62828;
+    }
+    .btn-cart-remove:hover {
+        background: #c62828;
         color: #fff;
     }
 
@@ -302,54 +315,23 @@
         color: #888;
         border: 1px solid #ddd;
         grid-column: 1 / -1;
+        width: 100%;
     }
-
-    .btn-wishlist:hover {
-        border-color: #111;
-        color: #111;
-    }
-
-    .btn-wishlist.active {
-        border-color: #c62828;
-        color: #c62828;
-    }
+    .btn-wishlist:hover { border-color: #111; color: #111; }
+    .btn-wishlist.active { border-color: #c62828; color: #c62828; }
 
     @media (max-width: 992px) {
-        .product-layout {
-            grid-template-columns: 1fr;
-            gap: 30px;
-        }
-
-        .thumbnails {
-            grid-template-columns: repeat(4, 1fr);
-        }
+        .product-layout { grid-template-columns: 1fr; gap: 30px; }
     }
 
     @media (max-width: 600px) {
-        .product-page {
-            margin-top: 100px;
-            padding: 0 16px;
-        }
-
-        .product-name {
-            font-size: 24px;
-        }
-
-        .current-price {
-            font-size: 22px;
-        }
-
-        .specs {
-            grid-template-columns: 1fr;
-        }
-
-        .actions {
-            grid-template-columns: 1fr;
-        }
-
-        .btn-wishlist {
-            grid-column: 1;
-        }
+        .product-page { margin-top: 100px; padding: 0 16px; }
+        .product-name { font-size: 24px; }
+        .current-price { font-size: 22px; }
+        .specs { grid-template-columns: 1fr; }
+        .actions, .cart-actions { grid-template-columns: 1fr; }
+        .btn-wishlist { grid-column: 1; }
+        .thumbnails { grid-template-columns: repeat(4, 1fr); }
     }
 </style>
 {% endblock %}
@@ -360,7 +342,7 @@
         <div class="gallery">
             <div class="main-image" id="mainImage">
                 {% if product.discount_price %}
-                    <span class="badge discount">−{{ product.price|floatformat:0|add:product.discount_price|floatformat:0|add:product.price|floatformat:0 }}%</span>
+                    <span class="badge discount">−{{ product.discount_percent }}%</span>
                 {% endif %}
                 {% for tag in product.tags.all %}
                     {% if tag.name == "Новинка" %}
@@ -393,7 +375,7 @@
                 <span class="current-price">{{ product.final_price|floatformat:2 }} ₽</span>
                 {% if product.discount_price %}
                     <span class="old-price">{{ product.price|floatformat:2 }} ₽</span>
-                    <span class="discount-badge">−{{ product.price|floatformat:0|add:product.discount_price|floatformat:0|add:product.price|floatformat:0 }}%</span>
+                    <span class="discount-badge">−{{ product.discount_percent }}%</span>
                 {% endif %}
             </div>
 
@@ -449,28 +431,45 @@
                 </div>
             {% endif %}
 
-            <div class="actions">
-                <button class="btn btn-primary" id="addToCartBtn">
-                    <i class="fas fa-shopping-bag"></i> В корзину
-                </button>
-                <a href="{% url 'buy_now' variants.first.id %}" class="btn btn-outline" id="buyNowBtn">
-                    <i class="fas fa-bolt"></i> Купить сейчас
-                </a>
-                {% if user.is_authenticated %}
-                    {% if in_wishlist %}
-                        <a href="{% url 'remove_from_wishlist' product.id %}" class="btn btn-wishlist active">
-                            <i class="fas fa-heart"></i> Убрать из избранного
+            <!-- Блок кнопок корзины -->
+            <div id="cartButtonsBlock">
+                {% if in_cart %}
+                    <div class="cart-actions" id="cartActions">
+                        <a href="{% url 'cart_detail' %}" class="btn btn-cart-go">
+                            <i class="fas fa-shopping-bag"></i> Перейти в корзину
                         </a>
+                        <button class="btn btn-cart-remove" id="removeFromCartBtn">
+                            <i class="fas fa-trash"></i> Удалить
+                        </button>
+                    </div>
+                {% else %}
+                    <div class="actions" id="addActions">
+                        <button class="btn btn-primary" id="addToCartBtn">
+                            <i class="fas fa-shopping-bag"></i> В корзину
+                        </button>
+                        <a href="{% url 'buy_now' variants.first.id %}" class="btn btn-outline" id="buyNowBtn">
+                            <i class="fas fa-bolt"></i> Купить сейчас
+                        </a>
+                    </div>
+                {% endif %}
+
+                <div style="margin-top: 12px;">
+                    {% if user.is_authenticated %}
+                        {% if in_wishlist %}
+                            <a href="{% url 'remove_from_wishlist' product.id %}" class="btn btn-wishlist active">
+                                <i class="fas fa-heart"></i> Убрать из избранного
+                            </a>
+                        {% else %}
+                            <a href="{% url 'add_to_wishlist' product.id %}" class="btn btn-wishlist">
+                                <i class="fas fa-heart"></i> В избранное
+                            </a>
+                        {% endif %}
                     {% else %}
-                        <a href="{% url 'add_to_wishlist' product.id %}" class="btn btn-wishlist">
-                            <i class="fas fa-heart"></i> В избранное
+                        <a href="{% url 'login' %}" class="btn btn-wishlist">
+                            <i class="fas fa-heart"></i> Войдите, чтобы добавить в избранное
                         </a>
                     {% endif %}
-                {% else %}
-                    <a href="{% url 'login' %}" class="btn btn-wishlist">
-                        <i class="fas fa-heart"></i> Войдите, чтобы добавить в избранное
-                    </a>
-                {% endif %}
+                </div>
             </div>
         </div>
     </div>
@@ -483,6 +482,29 @@
         el.classList.add('active');
     }
 
+    // ============ ЭФФЕКТ ЛУПЫ ============
+    const mainImage = document.getElementById('mainImage');
+    const mainImageSrc = document.getElementById('mainImageSrc');
+
+    if (mainImage && mainImageSrc) {
+        mainImage.addEventListener('mousemove', function(e) {
+            const rect = this.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            mainImageSrc.style.transformOrigin = `${x}% ${y}%`;
+        });
+
+        mainImage.addEventListener('mouseenter', function() {
+            this.classList.add('zoom-active');
+        });
+
+        mainImage.addEventListener('mouseleave', function() {
+            this.classList.remove('zoom-active');
+            mainImageSrc.style.transformOrigin = 'center center';
+        });
+    }
+
+    // ============ ВАРИАНТЫ ============
     const variantBtns = document.querySelectorAll('.variant-btn');
     let selectedVariantId = variantBtns.length ? variantBtns[0].dataset.id : null;
 
@@ -499,15 +521,78 @@
         });
     });
 
-    document.getElementById('addToCartBtn').addEventListener('click', function() {
+    // ============ ПЕРЕКЛЮЧЕНИЕ БЛОКОВ ============
+    const wishlistHTML = `
+        <div style="margin-top: 12px;">
+            {% if user.is_authenticated %}
+                {% if in_wishlist %}
+                    <a href="{% url 'remove_from_wishlist' product.id %}" class="btn btn-wishlist active">
+                        <i class="fas fa-heart"></i> Убрать из избранного
+                    </a>
+                {% else %}
+                    <a href="{% url 'add_to_wishlist' product.id %}" class="btn btn-wishlist">
+                        <i class="fas fa-heart"></i> В избранное
+                    </a>
+                {% endif %}
+            {% else %}
+                <a href="{% url 'login' %}" class="btn btn-wishlist">
+                    <i class="fas fa-heart"></i> Войдите, чтобы добавить в избранное
+                </a>
+            {% endif %}
+        </div>
+    `;
+
+    function showCartActions() {
+        document.getElementById('cartButtonsBlock').innerHTML = `
+            <div class="cart-actions" id="cartActions">
+                <a href="/cart/" class="btn btn-cart-go">
+                    <i class="fas fa-shopping-bag"></i> Перейти в корзину
+                </a>
+                <button class="btn btn-cart-remove" id="removeFromCartBtn">
+                    <i class="fas fa-trash"></i> Удалить
+                </button>
+            </div>
+            ${wishlistHTML}
+        `;
+        bindRemoveBtn();
+    }
+
+    function showAddActions() {
+        document.getElementById('cartButtonsBlock').innerHTML = `
+            <div class="actions" id="addActions">
+                <button class="btn btn-primary" id="addToCartBtn">
+                    <i class="fas fa-shopping-bag"></i> В корзину
+                </button>
+                <a href="/buy-now/${selectedVariantId}/" class="btn btn-outline" id="buyNowBtn">
+                    <i class="fas fa-bolt"></i> Купить сейчас
+                </a>
+            </div>
+            ${wishlistHTML}
+        `;
+        bindAddBtn();
+    }
+
+    function bindAddBtn() {
+        const btn = document.getElementById('addToCartBtn');
+        if (btn) btn.addEventListener('click', addToCart);
+    }
+
+    function bindRemoveBtn() {
+        const btn = document.getElementById('removeFromCartBtn');
+        if (btn) btn.addEventListener('click', removeFromCart);
+    }
+
+    // ============ ДОБАВЛЕНИЕ В КОРЗИНУ ============
+    function addToCart() {
         if (!selectedVariantId) {
             alert('Выберите вариант товара');
             return;
         }
 
-        const originalText = this.innerHTML;
-        this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Добавление...';
-        this.disabled = true;
+        const btn = document.getElementById('addToCartBtn');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Добавление...';
+        btn.disabled = true;
 
         fetch('/cart/add-ajax/', {
             method: 'POST',
@@ -523,32 +608,73 @@
         .then(r => r.json())
         .then(data => {
             if (data.success) {
-                this.innerHTML = '<i class="fas fa-check"></i> Добавлено!';
-                setTimeout(() => {
-                    this.innerHTML = originalText;
-                    this.disabled = false;
-                }, 1500);
-
                 const counter = document.getElementById('cart-counter');
                 if (counter && data.total_items) {
                     counter.textContent = data.total_items;
                     counter.style.display = 'inline-block';
                 }
-
                 showNotification(data.message);
+                showCartActions();
             } else {
-                this.innerHTML = originalText;
-                this.disabled = false;
+                btn.innerHTML = originalText;
+                btn.disabled = false;
                 showNotification(data.message || 'Ошибка', 'error');
             }
         })
         .catch(() => {
-            this.innerHTML = originalText;
-            this.disabled = false;
+            btn.innerHTML = originalText;
+            btn.disabled = false;
             showNotification('Ошибка соединения', 'error');
         });
-    });
+    }
 
+    // ============ УДАЛЕНИЕ ИЗ КОРЗИНЫ ============
+    function removeFromCart() {
+        const btn = document.getElementById('removeFromCartBtn');
+        if (!btn) return;
+
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Удаление...';
+        btn.disabled = true;
+
+        fetch('/cart/remove-ajax/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCookie('csrftoken')
+            },
+            body: JSON.stringify({
+                variant_id: selectedVariantId
+            })
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                const counter = document.getElementById('cart-counter');
+                if (counter) {
+                    counter.textContent = data.total_items;
+                    if (data.total_items === 0) counter.style.display = 'none';
+                }
+                showNotification('Товар удалён из корзины');
+                showAddActions();
+            } else {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                showNotification(data.message || 'Ошибка', 'error');
+            }
+        })
+        .catch(() => {
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+            showNotification('Ошибка соединения', 'error');
+        });
+    }
+
+    // Привязка при загрузке
+    bindAddBtn();
+    bindRemoveBtn();
+
+    // ============ УВЕДОМЛЕНИЯ ============
     function showNotification(message, type = 'success') {
         const existing = document.getElementById('product-notification');
         if (existing) existing.remove();

@@ -110,6 +110,75 @@
         border-bottom: 1px solid #e5e5e5;
     }
 
+    /* ============ ВКЛАДКИ ЗАКАЗОВ ============ */
+    .order-tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+        position: relative;
+        border-bottom: 1px solid #e5e5e5;
+        padding-bottom: 0;
+    }
+
+    /* Скользящая линия */
+    .order-tabs-slider {
+        position: absolute;
+        bottom: -1px;
+        height: 2px;
+        background: #111;
+        transition: left 0.3s ease, width 0.3s ease;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .order-tab {
+        padding: 12px 20px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        color: #888;
+        text-decoration: none;
+        transition: color 0.2s;
+        font-family: inherit;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        position: relative;
+        z-index: 2;
+        white-space: nowrap;
+    }
+
+    .order-tab:hover {
+        color: #111;
+    }
+
+    .order-tab.active {
+        color: #111;
+        font-weight: 600;
+    }
+
+    .order-tab .count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 20px;
+        height: 20px;
+        padding: 0 6px;
+        font-size: 11px;
+        font-weight: 600;
+        background: #EFEFEF;
+        color: #555;
+        border-radius: 10px;
+    }
+
+    .order-tab.active .count {
+        background: #111;
+        color: #fff;
+    }
+
     .order-item {
         display: flex;
         justify-content: space-between;
@@ -149,12 +218,16 @@
         border-radius: 20px;
         background: #eee;
         color: #333;
+        white-space: nowrap;
     }
 
     .order-status.pending { background: #fff3e0; color: #e65100; }
     .order-status.paid { background: #e8f5e9; color: #2e7d32; }
-    .order-status.shipped { background: #e3f2fd; color: #0d47a1; }
-    .order-status.delivered { background: #f3e5f5; color: #6a1b9a; }
+    .order-status.assembling { background: #e3f2fd; color: #0d47a1; }
+    .order-status.shipped { background: #f3e5f5; color: #6a1b9a; }
+    .order-status.delivering { background: #fff8e1; color: #f57c00; }
+    .order-status.delivered { background: #e8f5e9; color: #2e7d32; }
+    .order-status.cancelled { background: #ffebee; color: #c62828; }
 
     .order-detail-link {
         font-size: 13px;
@@ -163,7 +236,7 @@
         border-bottom: 1px solid #ccc;
         padding-bottom: 2px;
         transition: opacity 0.2s;
-        cursor: pointer;
+        white-space: nowrap;
     }
 
     .order-detail-link:hover {
@@ -245,83 +318,6 @@
         margin-bottom: 48px;
     }
 
-    /* Скидки */
-    .discount-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-        gap: 20px;
-    }
-
-    .discount-card {
-        background: #fafafa;
-        border: 1px solid #e5e5e5;
-        border-radius: 10px;
-        padding: 24px;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        transition: border-color 0.2s;
-    }
-
-    .discount-card:hover {
-        border-color: #111;
-    }
-
-    .discount-badge {
-        font-size: 12px;
-        font-weight: 600;
-        color: #e53935;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-    }
-
-    .discount-title {
-        font-size: 18px;
-        font-weight: 500;
-    }
-
-    .discount-desc {
-        font-size: 14px;
-        color: #555;
-        line-height: 1.5;
-        margin: 4px 0 8px;
-    }
-
-    .discount-code {
-        background: #f0f0f0;
-        padding: 8px 14px;
-        border-radius: 6px;
-        font-family: monospace;
-        font-size: 14px;
-        letter-spacing: 0.05em;
-        display: inline-block;
-        align-self: flex-start;
-    }
-
-    .discount-valid {
-        font-size: 13px;
-        color: #888;
-        margin-top: 4px;
-    }
-
-    .discount-valid strong {
-        color: #111;
-    }
-
-    .used {
-        opacity: 0.5;
-        border-color: #e0e0e0;
-    }
-
-    .used .discount-badge {
-        color: #999;
-    }
-
-    .used .discount-code {
-        background: #e8e8e8;
-        color: #999;
-    }
-
     @media (max-width: 768px) {
         .profile-page {
             padding: 0 16px;
@@ -353,21 +349,25 @@
             text-align: center;
         }
 
+        .order-tabs {
+            overflow-x: auto;
+            flex-wrap: nowrap;
+            padding-bottom: 2px;
+        }
+
+        .order-tab {
+            white-space: nowrap;
+            padding: 12px 14px;
+            font-size: 13px;
+        }
+
         .wishlist-grid {
             grid-template-columns: repeat(2, 1fr);
             gap: 12px;
         }
-
-        .discount-grid {
-            grid-template-columns: 1fr;
-        }
     }
 
     @media (max-width: 480px) {
-        .profile-stats {
-            grid-template-columns: 1fr 1fr;
-        }
-
         .wishlist-grid {
             grid-template-columns: 1fr 1fr;
         }
@@ -385,7 +385,6 @@
 <div class="profile-page">
     <div class="profile-inner">
 
-        <!-- Шапка профиля -->
         <div class="profile-header">
             <div class="profile-avatar">
                 <i class="fas fa-user"></i>
@@ -399,10 +398,9 @@
             </div>
         </div>
 
-        <!-- Статистика (кликабельная) -->
         <div class="profile-stats">
             <a href="{% url 'profile' %}" class="stat-card">
-                <div class="stat-number">{{ orders|length }}</div>
+                <div class="stat-number">{{ counts.all }}</div>
                 <div class="stat-label">Заказов</div>
             </a>
             <a href="{% url 'wishlist_view' %}" class="stat-card">
@@ -410,18 +408,39 @@
                 <div class="stat-label">В избранном</div>
             </a>
             <div class="stat-card">
-                <div class="stat-number">0</div>
-                <div class="stat-label">Просмотров</div>
+                <div class="stat-number">{{ counts.active }}</div>
+                <div class="stat-label">Активных</div>
             </div>
             <div class="stat-card">
-                <div class="stat-number">1</div>
-                <div class="stat-label">Активных скидок</div>
+                <div class="stat-number">{{ counts.cancelled }}</div>
+                <div class="stat-label">Отменённых</div>
             </div>
         </div>
 
-        <!-- Заказы -->
         <div class="profile-section">
             <h2 class="section-title">Заказы</h2>
+
+            <div class="order-tabs" id="orderTabs">
+                <a href="{% url 'profile' %}" class="order-tab {% if not status_filter %}active{% endif %}">
+                    Все
+                    <span class="count">{{ counts.all }}</span>
+                </a>
+                <a href="{% url 'profile' %}?status=active" class="order-tab {% if status_filter == 'active' %}active{% endif %}">
+                    Активные
+                    <span class="count">{{ counts.active }}</span>
+                </a>
+                <a href="{% url 'profile' %}?status=delivered" class="order-tab {% if status_filter == 'delivered' %}active{% endif %}">
+                    Доставленные
+                    <span class="count">{{ counts.delivered }}</span>
+                </a>
+                <a href="{% url 'profile' %}?status=cancelled" class="order-tab {% if status_filter == 'cancelled' %}active{% endif %}">
+                    Отменённые
+                    <span class="count">{{ counts.cancelled }}</span>
+                </a>
+
+                <div class="order-tabs-slider" id="tabsSlider"></div>
+            </div>
+
             {% if orders %}
                 {% for order in orders %}
                     <div class="order-item">
@@ -435,18 +454,22 @@
                         <div>
                             <span class="order-status {{ order.status }}">{{ order.get_status_display }}</span>
                         </div>
-                        <a href="#" class="order-detail-link" onclick="alert('Детали заказа в разработке.')">Подробнее</a>
+                        <a href="{% url 'order_detail' order.id %}" class="order-detail-link">Подробнее</a>
                     </div>
                 {% endfor %}
             {% else %}
                 <div class="empty-state">
-                    <p>У вас пока нет заказов</p>
-                    <a href="{% url 'catalog' %}">Перейти в каталог</a>
+                    {% if status_filter %}
+                        <p>Заказов с таким статусом нет</p>
+                        <a href="{% url 'profile' %}">Показать все</a>
+                    {% else %}
+                        <p>У вас пока нет заказов</p>
+                        <a href="{% url 'catalog' %}">Перейти в каталог</a>
+                    {% endif %}
                 </div>
             {% endif %}
         </div>
 
-        <!-- Избранное -->
         <div class="profile-section">
             <h2 class="section-title">Избранное</h2>
             {% if wishlist_items %}
@@ -470,44 +493,46 @@
             {% endif %}
         </div>
 
-        <!-- Мои скидки -->
-        <div class="profile-section">
-            <h2 class="section-title">Мои скидки</h2>
-            <div class="discount-grid">
-                <div class="discount-card">
-                    <span class="discount-badge">Активна до 31 декабря</span>
-                    <div class="discount-title">Скидка 15% на первый заказ</div>
-                    <div class="discount-desc">Для новых пользователей при заказе от 5 000 ₽</div>
-                    <span class="discount-code">WELCOME15</span>
-                    <div class="discount-valid">Минимальная сумма: <strong>5 000 ₽</strong></div>
-                </div>
-
-                <div class="discount-card">
-                    <span class="discount-badge">Активна до 30 ноября</span>
-                    <div class="discount-title">Бесплатная доставка</div>
-                    <div class="discount-desc">При заказе от 10 000 ₽ доставка по Москве бесплатно</div>
-                    <span class="discount-code">FREESHIP</span>
-                    <div class="discount-valid">Минимальная сумма: <strong>10 000 ₽</strong></div>
-                </div>
-
-                <div class="discount-card">
-                    <span class="discount-badge">Активна до 15 октября</span>
-                    <div class="discount-title">Скидка 10% на вторую пару</div>
-                    <div class="discount-desc">При покупке двух товаров из одной коллекции</div>
-                    <span class="discount-code">PAIR10</span>
-                    <div class="discount-valid">Действует на товары из раздела «Коллекции»</div>
-                </div>
-
-                <div class="discount-card used">
-                    <span class="discount-badge">Использована</span>
-                    <div class="discount-title">Скидка 20% на день рождения</div>
-                    <div class="discount-desc">Персональное предложение на день рождения</div>
-                    <span class="discount-code">BDAY20</span>
-                    <div class="discount-valid">Использована: 15.08.2025</div>
-                </div>
-            </div>
-        </div>
-
     </div>
 </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const tabs = document.querySelectorAll('.order-tab');
+        const slider = document.getElementById('tabsSlider');
+
+        function moveSlider(activeTab) {
+            if (!activeTab || !slider) return;
+            const rect = activeTab.getBoundingClientRect();
+            const parentRect = activeTab.parentElement.getBoundingClientRect();
+
+            slider.style.left = (rect.left - parentRect.left) + 'px';
+            slider.style.width = rect.width + 'px';
+        }
+
+        // Находим активную вкладку
+        const activeTab = document.querySelector('.order-tab.active');
+        moveSlider(activeTab);
+
+        // При наведении — линия следует за курсором
+        tabs.forEach(tab => {
+            tab.addEventListener('mouseenter', function() {
+                moveSlider(this);
+            });
+        });
+
+        // При уходе с блока — возвращаем линию на активную вкладку
+        const tabsBlock = document.getElementById('orderTabs');
+        if (tabsBlock) {
+            tabsBlock.addEventListener('mouseleave', function() {
+                moveSlider(document.querySelector('.order-tab.active'));
+            });
+        }
+
+        // При изменении размера окна — пересчитываем
+        window.addEventListener('resize', function() {
+            moveSlider(document.querySelector('.order-tab.active'));
+        });
+    });
+</script>
 {% endblock %}

@@ -1,0 +1,18 @@
+[
+  {"model": "shop.category", "pk": 1, "fields": {"name": "Женские", "slug": "zhenskie"}},
+  {"model": "shop.category", "pk": 2, "fields": {"name": "Мужские", "slug": "muzhskie"}},
+  {"model": "shop.category", "pk": 3, "fields": {"name": "Детские", "slug": "detskie"}},
+  {"model": "shop.tag", "pk": 1, "fields": {"name": "Новинка", "slug": "novinka"}},
+  {"model": "shop.tag", "pk": 2, "fields": {"name": "Хит", "slug": "hit"}},
+  {"model": "shop.tag", "pk": 3, "fields": {"name": "Распродажа", "slug": "rasprodazha"}},
+  {"model": "shop.producttype", "pk": 1, "fields": {"name": "Поликарбонат", "slug": "polikarbonat", "type": "material"}},
+  {"model": "shop.producttype", "pk": 2, "fields": {"name": "Вайфаер", "slug": "vayfaer", "type": "shape"}},
+  {"model": "shop.producttype", "pk": 3, "fields": {"name": "Пластик", "slug": "plastik", "type": "material"}},
+  {"model": "shop.producttype", "pk": 4, "fields": {"name": "Металл", "slug": "metall", "type": "material"}},
+  {"model": "shop.producttype", "pk": 5, "fields": {"name": "Авиаторы", "slug": "aviatory", "type": "shape"}},
+  {"model": "shop.producttype", "pk": 6, "fields": {"name": "Полимер", "slug": "polimer", "type": "material"}},
+  {"model": "shop.producttype", "pk": 7, "fields": {"name": "Ацетат", "slug": "atsetat", "type": "material"}},
+  {"model": "shop.producttype", "pk": 8, "fields": {"name": "Нейлон", "slug": "neylon", "type": "material"}},
+  {"model": "shop.producttype", "pk": 9, "fields": {"name": "Дерево", "slug": "derevo", "type": "material"}},
+  {"model": "shop.producttype", "pk": 10, "fields": {"name": "Сталь", "slug": "stal", "type": "material"}}
+]

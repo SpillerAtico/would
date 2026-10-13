@@ -1,0 +1,225 @@
+[
+  {
+    "model": "shop.product", "pk": 1,
+    "fields": {"category": 1, "name": "Sovateka Солнцезащитные очки", "slug": "sovateka-ochki-solntsezaschitnye",
+      "description": "Очки солнцезащитные, защита от ультрафиолета UV-400. 3 категория светопропускания. Винтовое крепление дужек.\n\nКомплектация: очки, салфетка, мешочек, футляр.\n\nСостав: поликарбонат — 100%.\n\nВысота линзы: 4.4 см. Длина заушника: 13.5 см.",
+      "price": "5000.00", "discount_price": "885.00", "available": true, "brand": "Sovateka",
+      "tags": [3], "product_types": [1, 2], "created": "2025-09-10T12:00:00Z"}
+  },
+  {"model": "shop.productimage", "pk": 1, "fields": {"product": 1, "image": "products/sovateka-glasses/1.webp", "is_main": true, "is_preview": true, "order": 1}},
+  {"model": "shop.productimage", "pk": 2, "fields": {"product": 1, "image": "products/sovateka-glasses/2.webp", "is_main": false, "is_preview": true, "order": 2}},
+  {"model": "shop.productimage", "pk": 3, "fields": {"product": 1, "image": "products/sovateka-glasses/3.webp", "is_main": false, "is_preview": false, "order": 3}},
+  {"model": "shop.productimage", "pk": 4, "fields": {"product": 1, "image": "products/sovateka-glasses/4.webp", "is_main": false, "is_preview": false, "order": 4}},
+  {"model": "shop.productimage", "pk": 5, "fields": {"product": 1, "image": "products/sovateka-glasses/5.webp", "is_main": false, "is_preview": false, "order": 5}},
+  {"model": "shop.productvariant", "pk": 1, "fields": {"product": 1, "color": "Черный", "size": "Универсальный", "stock": 10}},
+
+  {
+    "model": "shop.product", "pk": 3,
+    "fields": {"category": 1, "name": "WYSH Солнцезащитные очки-маска", "slug": "wysh-ochki-maska",
+      "description": "Солнцезащитные очки-маска WYSH.\n\nОправа: 100% поликарбонат.\n\nВысота линзы: 6 см.",
+      "price": "2990.00", "discount_price": null, "available": true, "brand": "WYSH",
+      "tags": [1], "product_types": [1, 5], "created": "2025-09-10T13:00:00Z"}
+  },
+  {"model": "shop.productimage", "pk": 11, "fields": {"product": 3, "image": "products/wysh-mask/1.webp", "is_main": true, "is_preview": true, "order": 1}},
+  {"model": "shop.productimage", "pk": 12, "fields": {"product": 3, "image": "products/wysh-mask/2.webp", "is_main": false, "is_preview": true, "order": 2}},
+  {"model": "shop.productimage", "pk": 13, "fields": {"product": 3, "image": "products/wysh-mask/3.webp", "is_main": false, "is_preview": false, "order": 3}},
+  {"model": "shop.productimage", "pk": 14, "fields": {"product": 3, "image": "products/wysh-mask/4.webp", "is_main": false, "is_preview": false, "order": 4}},
+  {"model": "shop.productimage", "pk": 15, "fields": {"product": 3, "image": "products/wysh-mask/5.webp", "is_main": false, "is_preview": false, "order": 5}},
+  {"model": "shop.productvariant", "pk": 3, "fields": {"product": 3, "color": "Зеленый", "size": "Универсальный", "stock": 10}},
+
+  {
+    "model": "shop.product", "pk": 4,
+    "fields": {"category": 1, "name": "Keddo Солнцезащитные очки", "slug": "keddo-ochki",
+      "description": "Солнцезащитные очки Keddo.\n\nСостав: пластик — 100%.",
+      "price": "1499.00", "discount_price": "599.00", "available": true, "brand": "Keddo",
+      "tags": [3], "product_types": [3, 2], "created": "2025-09-10T13:30:00Z"}
+  },
+  {"model": "shop.productimage", "pk": 16, "fields": {"product": 4, "image": "products/keddo/1.webp", "is_main": true, "is_preview": true, "order": 1}},
+  {"model": "shop.productimage", "pk": 17, "fields": {"product": 4, "image": "products/keddo/2.webp", "is_main": false, "is_preview": true, "order": 2}},
+  {"model": "shop.productimage", "pk": 18, "fields": {"product": 4, "image": "products/keddo/3.webp", "is_main": false, "is_preview": false, "order": 3}},
+  {"model": "shop.productimage", "pk": 19, "fields": {"product": 4, "image": "products/keddo/4.webp", "is_main": false, "is_preview": false, "order": 4}},
+  {"model": "shop.productimage", "pk": 20, "fields": {"product": 4, "image": "products/keddo/5.webp", "is_main": false, "is_preview": false, "order": 5}},
+  {"model": "shop.productvariant", "pk": 4, "fields": {"product": 4, "color": "Коричневый", "size": "Универсальный", "stock": 10}},
+
+  {
+    "model": "shop.product", "pk": 5,
+    "fields": {"category": 1, "name": "Roberto Marco Солнцезащитные очки", "slug": "roberto-marco-ochki",
+      "description": "Солнцезащитные очки Roberto Marco.\n\nСостав: пластик — 100%.",
+      "price": "4270.00", "discount_price": "3971.00", "available": true, "brand": "Roberto Marco",
+      "tags": [1], "product_types": [3, 2], "created": "2025-09-10T14:00:00Z"}
+  },
+  {"model": "shop.productimage", "pk": 21, "fields": {"product": 5, "image": "products/roberto-marco/1.webp", "is_main": true, "is_preview": true, "order": 1}},
+  {"model": "shop.productimage", "pk": 22, "fields": {"product": 5, "image": "products/roberto-marco/2.webp", "is_main": false, "is_preview": true, "order": 2}},
+  {"model": "shop.productimage", "pk": 23, "fields": {"product": 5, "image": "products/roberto-marco/3.webp", "is_main": false, "is_preview": false, "order": 3}},
+  {"model": "shop.productimage", "pk": 24, "fields": {"product": 5, "image": "products/roberto-marco/4.webp", "is_main": false, "is_preview": false, "order": 4}},
+  {"model": "shop.productimage", "pk": 25, "fields": {"product": 5, "image": "products/roberto-marco/5.webp", "is_main": false, "is_preview": false, "order": 5}},
+  {"model": "shop.productvariant", "pk": 5, "fields": {"product": 5, "color": "Черный", "size": "Универсальный", "stock": 10}},
+
+  {
+    "model": "shop.product", "pk": 6,
+    "fields": {"category": 1, "name": "Sovateka Солнцезащитные очки (модель 2)", "slug": "sovateka-ochki-model-2",
+      "description": "Очки солнцезащитные, защита от ультрафиолета UV-400.",
+      "price": "5000.00", "discount_price": "1134.00", "available": true, "brand": "Sovateka",
+      "tags": [3], "product_types": [6, 2], "created": "2025-09-10T14:30:00Z"}
+  },
+  {"model": "shop.productimage", "pk": 26, "fields": {"product": 6, "image": "products/sovateka-model-2/1.webp", "is_main": true, "is_preview": true, "order": 1}},
+  {"model": "shop.productimage", "pk": 27, "fields": {"product": 6, "image": "products/sovateka-model-2/2.webp", "is_main": false, "is_preview": true, "order": 2}},
+  {"model": "shop.productimage", "pk": 28, "fields": {"product": 6, "image": "products/sovateka-model-2/3.webp", "is_main": false, "is_preview": false, "order": 3}},
+  {"model": "shop.productimage", "pk": 29, "fields": {"product": 6, "image": "products/sovateka-model-2/4.webp", "is_main": false, "is_preview": false, "order": 4}},
+  {"model": "shop.productimage", "pk": 30, "fields": {"product": 6, "image": "products/sovateka-model-2/5.webp", "is_main": false, "is_preview": false, "order": 5}},
+  {"model": "shop.productvariant", "pk": 6, "fields": {"product": 6, "color": "Черный", "size": "Универсальный", "stock": 10}},
+
+  {
+    "model": "shop.product", "pk": 7,
+    "fields": {"category": 1, "name": "Vittoria Vicci Очки солнцезащитные Lamoda Online Exclusive", "slug": "vittoria-vicci-ochki",
+      "description": "Солнцезащитные очки Vittoria Vicci Lamoda Online Exclusive.",
+      "price": "1990.00", "discount_price": "1691.00", "available": true, "brand": "Vittoria Vicci",
+      "tags": [3], "product_types": [4, 3, 5], "created": "2025-09-10T15:00:00Z"}
+  },
+  {"model": "shop.productimage", "pk": 31, "fields": {"product": 7, "image": "products/vittoria-vicci/1.webp", "is_main": true, "is_preview": true, "order": 1}},
+  {"model": "shop.productimage", "pk": 32, "fields": {"product": 7, "image": "products/vittoria-vicci/2.webp", "is_main": false, "is_preview": true, "order": 2}},
+  {"model": "shop.productimage", "pk": 33, "fields": {"product": 7, "image": "products/vittoria-vicci/3.webp", "is_main": false, "is_preview": false, "order": 3}},
+  {"model": "shop.productimage", "pk": 34, "fields": {"product": 7, "image": "products/vittoria-vicci/4.webp", "is_main": false, "is_preview": false, "order": 4}},
+  {"model": "shop.productimage", "pk": 35, "fields": {"product": 7, "image": "products/vittoria-vicci/5.webp", "is_main": false, "is_preview": false, "order": 5}},
+  {"model": "shop.productvariant", "pk": 7, "fields": {"product": 7, "color": "Золотой", "size": "Универсальный", "stock": 10}},
+
+  {
+    "model": "shop.product", "pk": 8,
+    "fields": {"category": 1, "name": "Labbra Солнцезащитные очки с поляризационными линзами", "slug": "labbra-ochki",
+      "description": "Поляризационные линзы, CAT 3, UV400.",
+      "price": "2900.00", "discount_price": "1450.00", "available": true, "brand": "Labbra",
+      "tags": [3], "product_types": [7, 2], "created": "2025-09-10T15:30:00Z"}
+  },
+  {"model": "shop.productimage", "pk": 36, "fields": {"product": 8, "image": "products/labbra/1.webp", "is_main": true, "is_preview": true, "order": 1}},
+  {"model": "shop.productimage", "pk": 37, "fields": {"product": 8, "image": "products/labbra/2.webp", "is_main": false, "is_preview": true, "order": 2}},
+  {"model": "shop.productimage", "pk": 38, "fields": {"product": 8, "image": "products/labbra/3.webp", "is_main": false, "is_preview": false, "order": 3}},
+  {"model": "shop.productimage", "pk": 39, "fields": {"product": 8, "image": "products/labbra/4.webp", "is_main": false, "is_preview": false, "order": 4}},
+  {"model": "shop.productimage", "pk": 40, "fields": {"product": 8, "image": "products/labbra/5.webp", "is_main": false, "is_preview": false, "order": 5}},
+  {"model": "shop.productvariant", "pk": 8, "fields": {"product": 8, "color": "Синий", "size": "Универсальный", "stock": 10}},
+
+  {
+    "model": "shop.product", "pk": 9,
+    "fields": {"category": 1, "name": "Marmalato Оправа PERVERT x MARMALATO", "slug": "marmalato-pervert",
+      "description": "Коллаборация PERVERT x MARMALATO.",
+      "price": "7990.00", "discount_price": "3499.00", "available": true, "brand": "Marmalato",
+      "tags": [1], "product_types": [7, 3], "created": "2025-09-10T16:00:00Z"}
+  },
+  {"model": "shop.productimage", "pk": 41, "fields": {"product": 9, "image": "products/marmalato-pervert/1.webp", "is_main": true, "is_preview": true, "order": 1}},
+  {"model": "shop.productimage", "pk": 42, "fields": {"product": 9, "image": "products/marmalato-pervert/2.webp", "is_main": false, "is_preview": true, "order": 2}},
+  {"model": "shop.productimage", "pk": 43, "fields": {"product": 9, "image": "products/marmalato-pervert/3.webp", "is_main": false, "is_preview": false, "order": 3}},
+  {"model": "shop.productimage", "pk": 44, "fields": {"product": 9, "image": "products/marmalato-pervert/4.webp", "is_main": false, "is_preview": false, "order": 4}},
+  {"model": "shop.productimage", "pk": 45, "fields": {"product": 9, "image": "products/marmalato-pervert/5.webp", "is_main": false, "is_preview": false, "order": 5}},
+  {"model": "shop.productvariant", "pk": 9, "fields": {"product": 9, "color": "Коричневый", "size": "Универсальный", "stock": 10}},
+
+  {
+    "model": "shop.product", "pk": 10,
+    "fields": {"category": 1, "name": "Ruxara Очки солнцезащитные Lamoda Online Exclusive", "slug": "ruxara-ochki",
+      "description": "Солнцезащитные очки Ruxara Lamoda Online Exclusive.",
+      "price": "3500.00", "discount_price": "2493.00", "available": true, "brand": "Ruxara",
+      "tags": [3], "product_types": [4, 5], "created": "2025-09-10T16:30:00Z"}
+  },
+  {"model": "shop.productimage", "pk": 46, "fields": {"product": 10, "image": "products/ruxara/1.webp", "is_main": true, "is_preview": true, "order": 1}},
+  {"model": "shop.productimage", "pk": 47, "fields": {"product": 10, "image": "products/ruxara/2.webp", "is_main": false, "is_preview": true, "order": 2}},
+  {"model": "shop.productimage", "pk": 48, "fields": {"product": 10, "image": "products/ruxara/3.webp", "is_main": false, "is_preview": false, "order": 3}},
+  {"model": "shop.productimage", "pk": 49, "fields": {"product": 10, "image": "products/ruxara/4.webp", "is_main": false, "is_preview": false, "order": 4}},
+  {"model": "shop.productimage", "pk": 50, "fields": {"product": 10, "image": "products/ruxara/5.webp", "is_main": false, "is_preview": false, "order": 5}},
+  {"model": "shop.productvariant", "pk": 10, "fields": {"product": 10, "color": "Золотой", "size": "Универсальный", "stock": 10}},
+
+  {
+    "model": "shop.product", "pk": 11,
+    "fields": {"category": 1, "name": "Gabriela Marioni Очки солнцезащитные с поляризационными линзами", "slug": "gabriela-marioni-ochki",
+      "description": "Солнцезащитные очки Gabriela Marioni с поляризационными линзами.",
+      "price": "2790.00", "discount_price": "2595.00", "available": true, "brand": "Gabriela Marioni",
+      "tags": [1], "product_types": [3, 1, 2], "created": "2025-09-10T17:00:00Z"}
+  },
+  {"model": "shop.productimage", "pk": 51, "fields": {"product": 11, "image": "products/gabriela-marioni/1.webp", "is_main": true, "is_preview": true, "order": 1}},
+  {"model": "shop.productimage", "pk": 52, "fields": {"product": 11, "image": "products/gabriela-marioni/2.webp", "is_main": false, "is_preview": true, "order": 2}},
+  {"model": "shop.productimage", "pk": 53, "fields": {"product": 11, "image": "products/gabriela-marioni/3.webp", "is_main": false, "is_preview": false, "order": 3}},
+  {"model": "shop.productimage", "pk": 54, "fields": {"product": 11, "image": "products/gabriela-marioni/4.webp", "is_main": false, "is_preview": false, "order": 4}},
+  {"model": "shop.productimage", "pk": 55, "fields": {"product": 11, "image": "products/gabriela-marioni/5.webp", "is_main": false, "is_preview": false, "order": 5}},
+  {"model": "shop.productvariant", "pk": 11, "fields": {"product": 11, "color": "Черный", "size": "Универсальный", "stock": 10}},
+
+  {
+    "model": "shop.product", "pk": 12,
+    "fields": {"category": 1, "name": "Vittoria Vicci Очки солнцезащитные Lamoda Online Exclusive (вариант 2)", "slug": "vittoria-vicci-ochki-2",
+      "description": "Солнцезащитные очки Vittoria Vicci Lamoda Online Exclusive. Второй вариант.",
+      "price": "1990.00", "discount_price": "1691.00", "available": true, "brand": "Vittoria Vicci",
+      "tags": [3], "product_types": [4, 3, 5], "created": "2025-09-10T17:30:00Z"}
+  },
+  {"model": "shop.productimage", "pk": 56, "fields": {"product": 12, "image": "products/vittoria-vicci-2/1.webp", "is_main": true, "is_preview": true, "order": 1}},
+  {"model": "shop.productimage", "pk": 57, "fields": {"product": 12, "image": "products/vittoria-vicci-2/2.webp", "is_main": false, "is_preview": true, "order": 2}},
+  {"model": "shop.productimage", "pk": 58, "fields": {"product": 12, "image": "products/vittoria-vicci-2/3.webp", "is_main": false, "is_preview": false, "order": 3}},
+  {"model": "shop.productimage", "pk": 59, "fields": {"product": 12, "image": "products/vittoria-vicci-2/4.webp", "is_main": false, "is_preview": false, "order": 4}},
+  {"model": "shop.productimage", "pk": 60, "fields": {"product": 12, "image": "products/vittoria-vicci-2/5.webp", "is_main": false, "is_preview": false, "order": 5}},
+  {"model": "shop.productvariant", "pk": 12, "fields": {"product": 12, "color": "Золотой", "size": "Универсальный", "stock": 10}},
+
+  {
+    "model": "shop.product", "pk": 13,
+    "fields": {"category": 1, "name": "Calliope Очки солнцезащитные", "slug": "calliope-ochki",
+      "description": "Солнцезащитные очки Calliope.",
+      "price": "1299.00", "discount_price": "649.00", "available": true, "brand": "Calliope",
+      "tags": [3], "product_types": [3, 2], "created": "2025-09-10T18:00:00Z"}
+  },
+  {"model": "shop.productimage", "pk": 61, "fields": {"product": 13, "image": "products/calliope/1.webp", "is_main": true, "is_preview": true, "order": 1}},
+  {"model": "shop.productimage", "pk": 62, "fields": {"product": 13, "image": "products/calliope/2.webp", "is_main": false, "is_preview": true, "order": 2}},
+  {"model": "shop.productimage", "pk": 63, "fields": {"product": 13, "image": "products/calliope/3.webp", "is_main": false, "is_preview": false, "order": 3}},
+  {"model": "shop.productimage", "pk": 64, "fields": {"product": 13, "image": "products/calliope/4.webp", "is_main": false, "is_preview": false, "order": 4}},
+  {"model": "shop.productimage", "pk": 65, "fields": {"product": 13, "image": "products/calliope/5.webp", "is_main": false, "is_preview": false, "order": 5}},
+  {"model": "shop.productvariant", "pk": 13, "fields": {"product": 13, "color": "Черный", "size": "Универсальный", "stock": 10}},
+
+  {
+    "model": "shop.product", "pk": 26,
+    "fields": {"category": 1, "name": "Versace Очки солнцезащитные VE2288 1002B8", "slug": "versace-ve2288",
+      "description": "Солнцезащитные очки выполнены из стали. Особенности: ободковая оправа, классический мост, градиентные линзы коричневого цвета. Футляр и салфетка в комплекте.\n\nСостав: сталь — 100%, поликарбонат — 100%.\n\nВысота линзы: 6 см. Расстояние между заушниками: 14 см.\n\nЦвет оправы: золотой. Цвет линз: коричневый. Тип линз: зеркальные. Страна: Италия.",
+      "price": "49000.00", "discount_price": "30870.00", "available": true, "brand": "Versace",
+      "tags": [1], "product_types": [10, 1], "created": "2025-09-11T11:00:00Z"}
+  },
+  {"model": "shop.productimage", "pk": 126, "fields": {"product": 26, "image": "products/versace-ve2288/1.webp", "is_main": true, "is_preview": true, "order": 1}},
+  {"model": "shop.productimage", "pk": 127, "fields": {"product": 26, "image": "products/versace-ve2288/2.webp", "is_main": false, "is_preview": true, "order": 2}},
+  {"model": "shop.productimage", "pk": 128, "fields": {"product": 26, "image": "products/versace-ve2288/3.webp", "is_main": false, "is_preview": false, "order": 3}},
+  {"model": "shop.productimage", "pk": 129, "fields": {"product": 26, "image": "products/versace-ve2288/4.webp", "is_main": false, "is_preview": false, "order": 4}},
+  {"model": "shop.productimage", "pk": 130, "fields": {"product": 26, "image": "products/versace-ve2288/5.webp", "is_main": false, "is_preview": false, "order": 5}},
+  {"model": "shop.productvariant", "pk": 26, "fields": {"product": 26, "color": "Золотой", "size": "Универсальный", "stock": 10}},
+
+  {
+    "model": "shop.product", "pk": 27,
+    "fields": {"category": 1, "name": "Versace Очки солнцезащитные", "slug": "versace-ochki",
+      "description": "Солнцезащитные очки выполнены из высококачественного пластика. Особенности: ободковая оправа, однотонные линзы серого цвета, 100% защита от солнечного света. Футляр в комплекте.\n\nСостав: пластик — 100%, поликарбонат — 100%.\n\nВысота линзы: 4 см. Расстояние между заушниками: 15 см.\n\nЦвет оправы: коричневый. Цвет линз: серый. Тип линз: однотонные.",
+      "price": "36000.00", "discount_price": "32400.00", "available": true, "brand": "Versace",
+      "tags": [1], "product_types": [3, 1], "created": "2025-09-11T11:30:00Z"}
+  },
+  {"model": "shop.productimage", "pk": 131, "fields": {"product": 27, "image": "products/versace-classic/1.webp", "is_main": true, "is_preview": true, "order": 1}},
+  {"model": "shop.productimage", "pk": 132, "fields": {"product": 27, "image": "products/versace-classic/2.webp", "is_main": false, "is_preview": true, "order": 2}},
+  {"model": "shop.productimage", "pk": 133, "fields": {"product": 27, "image": "products/versace-classic/3.webp", "is_main": false, "is_preview": false, "order": 3}},
+  {"model": "shop.productimage", "pk": 134, "fields": {"product": 27, "image": "products/versace-classic/4.webp", "is_main": false, "is_preview": false, "order": 4}},
+  {"model": "shop.productimage", "pk": 135, "fields": {"product": 27, "image": "products/versace-classic/5.webp", "is_main": false, "is_preview": false, "order": 5}},
+  {"model": "shop.productvariant", "pk": 27, "fields": {"product": 27, "color": "Коричневый", "size": "Универсальный", "stock": 10}},
+
+  {
+    "model": "shop.product", "pk": 28,
+    "fields": {"category": 1, "name": "Versace Очки солнцезащитные VE4504D GB1/87", "slug": "versace-ve4504d",
+      "description": "Солнцезащитные очки выполнены из гладкого и прочного пластика. Особенности: ободковая оправа, классический мост, однотонные линзы чёрного цвета, 100%-ная защита от УФ-излучения, традиционные шарниры, дужки с лого бренда. Футляр и салфетка в комплекте.\n\nСостав: пластик — 100%, поликарбонат — 100%.\n\nВысота линзы: 3.6 см. Длина заушника: 14 см. Расстояние между заушниками: 14.5 см.\n\nЦвет оправы: чёрный.",
+      "price": "31500.00", "discount_price": null, "available": true, "brand": "Versace",
+      "tags": [1], "product_types": [3, 1], "created": "2025-09-11T12:00:00Z"}
+  },
+  {"model": "shop.productimage", "pk": 136, "fields": {"product": 28, "image": "products/versace-ve4504d/1.webp", "is_main": true, "is_preview": true, "order": 1}},
+  {"model": "shop.productimage", "pk": 137, "fields": {"product": 28, "image": "products/versace-ve4504d/2.webp", "is_main": false, "is_preview": true, "order": 2}},
+  {"model": "shop.productimage", "pk": 138, "fields": {"product": 28, "image": "products/versace-ve4504d/3.webp", "is_main": false, "is_preview": false, "order": 3}},
+  {"model": "shop.productimage", "pk": 139, "fields": {"product": 28, "image": "products/versace-ve4504d/4.webp", "is_main": false, "is_preview": false, "order": 4}},
+  {"model": "shop.productimage", "pk": 140, "fields": {"product": 28, "image": "products/versace-ve4504d/5.webp", "is_main": false, "is_preview": false, "order": 5}},
+  {"model": "shop.productvariant", "pk": 28, "fields": {"product": 28, "color": "Черный", "size": "Универсальный", "stock": 10}},
+
+  {
+    "model": "shop.product", "pk": 29,
+    "fields": {"category": 1, "name": "Versace Очки солнцезащитные VE2274 100271", "slug": "versace-ve2274",
+      "description": "Очки выполнены из металла. Особенности: безободковая оправа, классический мост, каучуковые носовые упоры, традиционные шарниры. Футляр и салфетка в комплекте.\n\nСостав: металл — 100%.\n\nВысота линзы: 4 см. Длина заушника: 13.5 см. Расстояние между заушниками: 14 см.",
+      "price": "60500.00", "discount_price": "46585.00", "available": true, "brand": "Versace",
+      "tags": [1], "product_types": [4], "created": "2025-09-11T12:30:00Z"}
+  },
+  {"model": "shop.productimage", "pk": 141, "fields": {"product": 29, "image": "products/versace-ve2274/1.webp", "is_main": true, "is_preview": true, "order": 1}},
+  {"model": "shop.productimage", "pk": 142, "fields": {"product": 29, "image": "products/versace-ve2274/2.webp", "is_main": false, "is_preview": true, "order": 2}},
+  {"model": "shop.productimage", "pk": 143, "fields": {"product": 29, "image": "products/versace-ve2274/3.webp", "is_main": false, "is_preview": false, "order": 3}},
+  {"model": "shop.productimage", "pk": 144, "fields": {"product": 29, "image": "products/versace-ve2274/4.webp", "is_main": false, "is_preview": false, "order": 4}},
+  {"model": "shop.productimage", "pk": 145, "fields": {"product": 29, "image": "products/versace-ve2274/5.webp", "is_main": false, "is_preview": false, "order": 5}},
+  {"model": "shop.productvariant", "pk": 29, "fields": {"product": 29, "color": "Металл", "size": "Универсальный", "stock": 10}}
+]

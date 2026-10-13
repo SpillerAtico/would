@@ -17,12 +17,22 @@ def wishlist_view(request):
 def add_to_wishlist(request, product_id):
     product = get_object_or_404(Product, id=product_id)
     Wishlist.objects.get_or_create(user=request.user, product=product)
+
+    # Возврат туда, откуда пришёл
+    next_url = request.META.get('HTTP_REFERER')
+    if next_url:
+        return redirect(next_url)
     return redirect('product_detail', slug=product.slug)
 
 
 @login_required
 def remove_from_wishlist(request, product_id):
     Wishlist.objects.filter(user=request.user, product_id=product_id).delete()
+
+    # Возврат туда, откуда пришёл
+    next_url = request.META.get('HTTP_REFERER')
+    if next_url:
+        return redirect(next_url)
     return redirect('wishlist_view')
 
 

@@ -1,0 +1,593 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}Заказ #{{ order.id }} — would{% endblock %}
+
+{% block extra_css %}
+<style>
+    .order-page {
+        max-width: 1000px;
+        margin: 120px auto 60px;
+        padding: 0 20px;
+    }
+
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #888;
+        text-decoration: none;
+        font-size: 14px;
+        margin-bottom: 24px;
+        transition: color 0.2s;
+    }
+    .back-link:hover { color: #111; }
+
+    .order-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 40px;
+    }
+
+    .order-header h1 {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+
+    .order-date {
+        color: #888;
+        font-size: 14px;
+    }
+
+    .tracking {
+        background: #EFEFEF;
+        border-radius: 16px;
+        padding: 40px 32px;
+        margin-bottom: 24px;
+    }
+
+    .tracking-title {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 32px;
+        text-align: center;
+    }
+
+    .tracking-steps {
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+        margin-bottom: 16px;
+    }
+
+    .tracking-steps::before {
+        content: '';
+        position: absolute;
+        top: 20px;
+        left: 40px;
+        right: 40px;
+        height: 2px;
+        background: #ddd;
+        z-index: 0;
+    }
+
+    .tracking-steps::after {
+        content: '';
+        position: absolute;
+        top: 20px;
+        left: 40px;
+        height: 2px;
+        background: #111;
+        z-index: 1;
+        transition: width 0.5s ease;
+        width: calc((100% - 80px) * var(--progress, 0));
+    }
+
+    .tracking-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        position: relative;
+        z-index: 2;
+        flex: 1;
+    }
+
+    .step-dot {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #fff;
+        border: 2px solid #ddd;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #bbb;
+        font-size: 16px;
+        transition: all 0.3s ease;
+    }
+
+    .tracking-step.active .step-dot {
+        background: #111;
+        border-color: #111;
+        color: #fff;
+    }
+
+    .tracking-step.completed .step-dot {
+        background: #111;
+        border-color: #111;
+        color: #fff;
+    }
+
+    .step-label {
+        font-size: 12px;
+        color: #888;
+        text-align: center;
+        line-height: 1.3;
+        max-width: 90px;
+    }
+
+    .tracking-step.active .step-label {
+        color: #111;
+        font-weight: 600;
+    }
+
+    .tracking-step.completed .step-label {
+        color: #555;
+    }
+
+    .tracking.cancelled {
+        background: #ffebee;
+    }
+
+    .tracking.cancelled .tracking-title {
+        color: #c62828;
+    }
+
+    .order-info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin-bottom: 24px;
+    }
+
+    .info-card {
+        background: #EFEFEF;
+        border-radius: 12px;
+        padding: 24px;
+    }
+
+    .info-card-title {
+        font-size: 12px;
+        font-weight: 600;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 16px;
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 8px 0;
+        font-size: 14px;
+        align-items: flex-start;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+    .info-row:last-child {
+        border-bottom: none;
+    }
+
+    .info-label {
+        color: #888;
+        flex-shrink: 0;
+        min-width: 100px;
+    }
+
+    .info-value {
+        font-weight: 500;
+        color: #111;
+        text-align: right;
+        word-break: break-word;
+        max-width: 65%;
+    }
+
+    .info-value.multiline {
+        text-align: left;
+        max-width: 65%;
+    }
+
+    .order-items {
+        background: #EFEFEF;
+        border-radius: 12px;
+        padding: 24px;
+        margin-bottom: 24px;
+    }
+
+    .order-item {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        padding: 16px 0;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .order-item:first-of-type {
+        padding-top: 0;
+    }
+
+    .order-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    .order-item-img {
+        width: 70px;
+        height: 70px;
+        flex-shrink: 0;
+        background: #fff;
+        border-radius: 8px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .order-item-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .order-item-info {
+        flex: 1;
+    }
+
+    .order-item-name {
+        font-size: 15px;
+        font-weight: 500;
+        margin-bottom: 4px;
+    }
+
+    .order-item-variant {
+        font-size: 13px;
+        color: #888;
+    }
+
+    .order-item-price {
+        font-size: 15px;
+        font-weight: 600;
+        flex-shrink: 0;
+    }
+
+    .order-total {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #EFEFEF;
+        border-radius: 12px;
+        padding: 24px 32px;
+        margin-bottom: 24px;
+    }
+
+    .order-total-label {
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .order-total-value {
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .order-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .btn {
+        padding: 14px 24px;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 500;
+        text-decoration: none;
+        text-align: center;
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: all 0.2s;
+    }
+
+    .btn-primary {
+        background: #111;
+        color: #fff;
+    }
+    .btn-primary:hover {
+        background: #333;
+        color: #fff;
+    }
+
+    .btn-danger {
+        background: transparent;
+        color: #c62828;
+        border: 1px solid #c62828;
+    }
+    .btn-danger:hover {
+        background: #c62828;
+        color: #fff;
+    }
+
+    .btn-outline {
+        background: transparent;
+        color: #111;
+        border: 1px solid #ddd;
+    }
+    .btn-outline:hover {
+        border-color: #111;
+    }
+
+    .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .notification {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        padding: 16px 24px;
+        border-radius: 10px;
+        background: #111;
+        color: #fff;
+        font-size: 14px;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.3s;
+        z-index: 9999;
+    }
+    .notification.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    .notification.success { background: #2e7d32; }
+    .notification.error { background: #c62828; }
+
+    @media (max-width: 768px) {
+        .order-page {
+            margin-top: 100px;
+            padding: 0 16px;
+        }
+        .order-info-grid {
+            grid-template-columns: 1fr;
+        }
+        .tracking {
+            padding: 30px 16px;
+        }
+        .tracking-steps::before,
+        .tracking-steps::after {
+            left: 20px;
+            right: 20px;
+        }
+        .step-dot {
+            width: 32px;
+            height: 32px;
+            font-size: 13px;
+        }
+        .step-label {
+            font-size: 10px;
+        }
+        .order-actions {
+            grid-template-columns: 1fr;
+        }
+        .order-total {
+            padding: 20px;
+        }
+        .order-total-value {
+            font-size: 22px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="order-page">
+
+    <a href="{% url 'profile' %}" class="back-link">
+        <i class="fas fa-arrow-left"></i> Мои заказы
+    </a>
+
+    <div class="order-header">
+        <div>
+            <h1>Заказ #{{ order.id }}</h1>
+            <div class="order-date">от {{ order.created_at|date:"d.m.Y H:i" }}</div>
+        </div>
+    </div>
+
+    {% if order.status == 'cancelled' %}
+        <div class="tracking cancelled">
+            <div class="tracking-title">
+                <i class="fas fa-times-circle"></i> Заказ отменён
+            </div>
+        </div>
+    {% else %}
+        <div class="tracking" style="--progress: {{ order.get_status_step|add:'-1' }} / 5;">
+            <div class="tracking-title">Статус заказа</div>
+            <div class="tracking-steps">
+                <div class="tracking-step {% if order.get_status_step >= 1 %}completed{% endif %}">
+                    <div class="step-dot"><i class="fas fa-check"></i></div>
+                    <div class="step-label">Оформлен</div>
+                </div>
+                <div class="tracking-step {% if order.get_status_step >= 2 %}completed{% endif %}">
+                    <div class="step-dot"><i class="fas fa-credit-card"></i></div>
+                    <div class="step-label">Оплачен</div>
+                </div>
+                <div class="tracking-step {% if order.get_status_step == 3 %}active{% elif order.get_status_step > 3 %}completed{% endif %}">
+                    <div class="step-dot"><i class="fas fa-box"></i></div>
+                    <div class="step-label">Собирается</div>
+                </div>
+                <div class="tracking-step {% if order.get_status_step == 4 %}active{% elif order.get_status_step > 4 %}completed{% endif %}">
+                    <div class="step-dot"><i class="fas fa-truck"></i></div>
+                    <div class="step-label">Передан курьеру</div>
+                </div>
+                <div class="tracking-step {% if order.get_status_step == 5 %}active{% elif order.get_status_step > 5 %}completed{% endif %}">
+                    <div class="step-dot"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="step-label">В пути</div>
+                </div>
+                <div class="tracking-step {% if order.get_status_step >= 6 %}completed{% endif %}">
+                    <div class="step-dot"><i class="fas fa-home"></i></div>
+                    <div class="step-label">Доставлен</div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+    <div class="order-info-grid">
+        <div class="info-card">
+            <div class="info-card-title">Получатель</div>
+            {% if order.full_name %}
+                <div class="info-row">
+                    <span class="info-label">Имя</span>
+                    <span class="info-value">{{ order.full_name }}</span>
+                </div>
+            {% endif %}
+            {% if order.email %}
+                <div class="info-row">
+                    <span class="info-label">Email</span>
+                    <span class="info-value">{{ order.email }}</span>
+                </div>
+            {% endif %}
+            <div class="info-row">
+                <span class="info-label">Телефон</span>
+                <span class="info-value">{{ order.phone }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Адрес</span>
+                <span class="info-value">{{ order.address }}</span>
+            </div>
+            {% if order.comment %}
+                <div class="info-row">
+                    <span class="info-label">Комментарий</span>
+                    <span class="info-value multiline">{{ order.comment }}</span>
+                </div>
+            {% endif %}
+        </div>
+        <div class="info-card">
+            <div class="info-card-title">Оплата</div>
+            <div class="info-row">
+                <span class="info-label">Способ</span>
+                <span class="info-value">При получении</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Статус</span>
+                <span class="info-value">{{ order.get_status_display }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="order-items">
+        <div class="info-card-title">Товары в заказе</div>
+        {% for item in order.items.all %}
+            <div class="order-item">
+                <div class="order-item-img">
+                    {% if item.variant.image %}
+                        <img src="{{ item.variant.image.url }}" alt="{{ item.variant.product.name }}">
+                    {% else %}
+                        <img src="{{ item.variant.product.main_detail_image }}" alt="{{ item.variant.product.name }}">
+                    {% endif %}
+                </div>
+                <div class="order-item-info">
+                    <div class="order-item-name">{{ item.variant.product.name }}</div>
+                    <div class="order-item-variant">{{ item.variant.color }} / {{ item.variant.size }} · {{ item.quantity }} шт.</div>
+                </div>
+                <div class="order-item-price">{{ item.total_price|floatformat:0 }} ₽</div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="order-total">
+        <span class="order-total-label">Итого</span>
+        <span class="order-total-value">{{ order.total_amount|floatformat:0 }} ₽</span>
+    </div>
+
+    <div class="order-actions">
+        <a href="{% url 'catalog' %}" class="btn btn-outline">
+            <i class="fas fa-redo"></i> Повторить заказ
+        </a>
+        {% if order.can_cancel %}
+            <button class="btn btn-danger" id="cancelBtn" onclick="cancelOrder({{ order.id }})">
+                <i class="fas fa-times"></i> Отменить заказ
+            </button>
+        {% endif %}
+    </div>
+
+</div>
+
+<div id="notification" class="notification"></div>
+
+<script>
+    function cancelOrder(orderId) {
+        if (!confirm('Вы уверены, что хотите отменить заказ?')) return;
+
+        const btn = document.getElementById('cancelBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Отмена...';
+
+        fetch(`/order/${orderId}/cancel/`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCookie('csrftoken')
+            }
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                showNotification(data.message, 'success');
+                setTimeout(() => location.reload(), 1000);
+            } else {
+                showNotification(data.message || 'Ошибка', 'error');
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-times"></i> Отменить заказ';
+            }
+        })
+        .catch(() => {
+            showNotification('Ошибка соединения', 'error');
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-times"></i> Отменить заказ';
+        });
+    }
+
+    function showNotification(message, type = 'success') {
+        const el = document.getElementById('notification');
+        el.textContent = message;
+        el.className = 'notification ' + type + ' show';
+        setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function getCookie(name) {
+        let value = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    value = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return value;
+    }
+</script>
+{% endblock %}

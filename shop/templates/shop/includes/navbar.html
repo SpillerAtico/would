@@ -4,72 +4,62 @@
     <nav class="nav">
       <ul class="nav-list">
         <li class="nav-item"><a href="{% url 'catalog' %}">КАТАЛОГ</a></li>
+
+        {% for category in navbar_categories %}
         <li class="nav-item dropdown">
-          <a href="#">ЖЕНСКИЕ ОПРАВЫ</a>
+          <a href="{% url 'catalog' %}?category={{ category.name }}">{{ category.name|upper }}</a>
           <div class="mega-menu">
             <div class="mega-container">
               <div class="mega-col">
                 <h4>МАТЕРИАЛ</h4>
-                <a href="{% url 'catalog' %}?material=Антивандальный&category=Женские">Антивандальный</a>
-                <a href="{% url 'catalog' %}?material=Ацетат&category=Женские">Ацетат</a>
-                <a href="{% url 'catalog' %}?material=Гриламид&category=Женские">Гриламид</a>
-                <a href="{% url 'catalog' %}?material=Медицинская сталь&category=Женские">Медицинская сталь</a>
-                <a href="{% url 'catalog' %}?material=Металл&category=Женские">Металл</a>
-                <a href="{% url 'catalog' %}?material=Пластик&category=Женские">Пластик</a>
-                <a href="{% url 'catalog' %}?material=Титан&category=Женские">Титан</a>
+                <a href="{% url 'catalog' %}?category={{ category.name }}&material=Антивандальный">Антивандальный</a>
+                <a href="{% url 'catalog' %}?category={{ category.name }}&material=Ацетат">Ацетат</a>
+                <a href="{% url 'catalog' %}?category={{ category.name }}&material=Гриламид">Гриламид</a>
+                <a href="{% url 'catalog' %}?category={{ category.name }}&material=Медицинская сталь">Медицинская сталь</a>
+                <a href="{% url 'catalog' %}?category={{ category.name }}&material=Металл">Металл</a>
+                <a href="{% url 'catalog' %}?category={{ category.name }}&material=Пластик">Пластик</a>
+                <a href="{% url 'catalog' %}?category={{ category.name }}&material=Титан">Титан</a>
+                <a href="{% url 'catalog' %}?category={{ category.name }}&material=Поликарбонат">Поликарбонат</a>
+                <a href="{% url 'catalog' %}?category={{ category.name }}&material=Полимер">Полимер</a>
+                <a href="{% url 'catalog' %}?category={{ category.name }}&material=Нейлон">Нейлон</a>
+                <a href="{% url 'catalog' %}?category={{ category.name }}&material=Дерево">Дерево</a>
               </div>
               <div class="mega-col">
                 <h4>ФОРМА</h4>
-                <a href="{% url 'catalog' %}?shape=Авиаторы&category=Женские">Авиаторы</a>
-                <a href="{% url 'catalog' %}?shape=Бабочки&category=Женские">Бабочки</a>
-                <a href="{% url 'catalog' %}?shape=Вайфаер&category=Женские">Вайфаер</a>
-                <a href="{% url 'catalog' %}?shape=Геометрия&category=Женские">Геометрия</a>
-                <a href="{% url 'catalog' %}?shape=Квадратные&category=Женские">Квадратные</a>
-                <a href="{% url 'catalog' %}?shape=Клабастер&category=Женские">Клабастер</a>
-                <a href="{% url 'catalog' %}?shape=Кошачий глаз&category=Женские">Кошачий глаз</a>
-                <a href="{% url 'catalog' %}?shape=Круглые&category=Женские">Круглые</a>
-                <a href="{% url 'catalog' %}?shape=Многоугольные&category=Женские">Многоугольные</a>
-                <a href="{% url 'catalog' %}?shape=Овальные&category=Женские">Овальные</a>
-                <a href="{% url 'catalog' %}?shape=Панто&category=Женские">Панто</a>
-                <a href="{% url 'catalog' %}?shape=Прямоугольные&category=Женские">Прямоугольные</a>
-                <a href="{% url 'catalog' %}?shape=Спортивные&category=Женские">Спортивные</a>
+                <a href="{% url 'catalog' %}?category={{ category.name }}&shape=Авиаторы">Авиаторы</a>
+                <a href="{% url 'catalog' %}?category={{ category.name }}&shape=Бабочки">Бабочки</a>
+                <a href="{% url 'catalog' %}?category={{ category.name }}&shape=Вайфаер">Вайфаер</a>
+                <a href="{% url 'catalog' %}?category={{ category.name }}&shape=Геометрия">Геометрия</a>
+                <a href="{% url 'catalog' %}?category={{ category.name }}&shape=Квадратные">Квадратные</a>
+                <a href="{% url 'catalog' %}?category={{ category.name }}&shape=Клабастер">Клабастер</a>
+                <a href="{% url 'catalog' %}?category={{ category.name }}&shape=Кошачий глаз">Кошачий глаз</a>
+                <a href="{% url 'catalog' %}?category={{ category.name }}&shape=Круглые">Круглые</a>
+                <a href="{% url 'catalog' %}?category={{ category.name }}&shape=Многоугольные">Многоугольные</a>
+                <a href="{% url 'catalog' %}?category={{ category.name }}&shape=Овальные">Овальные</a>
+                <a href="{% url 'catalog' %}?category={{ category.name }}&shape=Панто">Панто</a>
+                <a href="{% url 'catalog' %}?category={{ category.name }}&shape=Прямоугольные">Прямоугольные</a>
+                <a href="{% url 'catalog' %}?category={{ category.name }}&shape=Спортивные">Спортивные</a>
               </div>
             </div>
           </div>
         </li>
+        {% endfor %}
+
         <li class="nav-item dropdown">
-          <a href="#">МУЖСКИЕ ОПРАВЫ</a>
+          <a href="#">БРЕНДЫ</a>
           <div class="mega-menu">
             <div class="mega-container">
-              <div class="mega-col">
-                <h4>МАТЕРИАЛ</h4>
-                <a href="{% url 'catalog' %}?material=Антивандальный&category=Мужские">Антивандальный</a>
-                <a href="{% url 'catalog' %}?material=Ацетат&category=Мужские">Ацетат</a>
-                <a href="{% url 'catalog' %}?material=Гриламид&category=Мужские">Гриламид</a>
-                <a href="{% url 'catalog' %}?material=Медицинская сталь&category=Мужские">Медицинская сталь</a>
-                <a href="{% url 'catalog' %}?material=Металл&category=Мужские">Металл</a>
-                <a href="{% url 'catalog' %}?material=Пластик&category=Мужские">Пластик</a>
-                <a href="{% url 'catalog' %}?material=Титан&category=Мужские">Титан</a>
-              </div>
-              <div class="mega-col">
-                <h4>ФОРМА</h4>
-                <a href="{% url 'catalog' %}?shape=Авиаторы&category=Мужские">Авиаторы</a>
-                <a href="{% url 'catalog' %}?shape=Вайфаер&category=Мужские">Вайфаер</a>
-                <a href="{% url 'catalog' %}?shape=Геометрия&category=Мужские">Геометрия</a>
-                <a href="{% url 'catalog' %}?shape=Квадратные&category=Мужские">Квадратные</a>
-                <a href="{% url 'catalog' %}?shape=Клабастер&category=Мужские">Клабастер</a>
-                <a href="{% url 'catalog' %}?shape=Круглые&category=Мужские">Круглые</a>
-                <a href="{% url 'catalog' %}?shape=Многоугольные&category=Мужские">Многоугольные</a>
-                <a href="{% url 'catalog' %}?shape=Овальные&category=Мужские">Овальные</a>
-                <a href="{% url 'catalog' %}?shape=Панто&category=Мужские">Панто</a>
-                <a href="{% url 'catalog' %}?shape=Прямоугольные&category=Мужские">Прямоугольные</a>
-                <a href="{% url 'catalog' %}?shape=Спортивные&category=Мужские">Спортивные</a>
+              <div class="brands-grid">
+                {% for brand in navbar_brands %}
+                  <a href="{% url 'catalog' %}?brand={{ brand }}" class="brand-tile">
+                    <div class="brand-logo">{{ brand|slice:":2"|upper }}</div>
+                    <div class="brand-name">{{ brand }}</div>
+                  </a>
+                {% endfor %}
               </div>
             </div>
           </div>
         </li>
-        <li class="nav-item"><a href="#">БРЕНДЫ</a></li>
-        <li class="nav-item"><a href="#">СКИДКИ</a></li>
       </ul>
     </nav>
     <div class="header-icons">
@@ -190,6 +180,57 @@
 .mega-col a:hover {
   color: #000;
 }
+
+/* ============ БРЕНДЫ ============ */
+.brands-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+.brand-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px 12px;
+  background: #EFEFEF;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.brand-tile:hover {
+  background: #111;
+}
+.brand-tile:hover .brand-name {
+  color: #fff;
+}
+.brand-logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #111;
+  letter-spacing: -0.02em;
+  transition: all 0.2s;
+}
+.brand-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: #333;
+  text-align: center;
+  line-height: 1.2;
+  transition: color 0.2s;
+}
+
 .header-icons {
   display: flex;
   gap: 1.2rem;
@@ -234,6 +275,11 @@
   border-radius: 50%;
   display: none;
 }
+@media (max-width: 1100px) {
+  .brands-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
 @media (max-width: 900px) {
   .header-inner {
     flex-direction: column;
@@ -259,6 +305,19 @@
   .mega-container {
     flex-direction: column;
     gap: 20px;
+  }
+  .brands-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .brands-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .brand-logo {
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
   }
 }
 
