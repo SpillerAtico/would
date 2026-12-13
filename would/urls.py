@@ -8,7 +8,7 @@ from shop import views as shop_views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('shop.urls')),
-    path('wishlist/', include('wishlist.urls')),  # ЭТА СТРОКА ДОЛЖНА БЫТЬ
+    path('wishlist/', include('wishlist.urls')),
 
     path('accounts/login/', auth_views.LoginView.as_view(
         template_name='shop/auth/login.html',
@@ -18,4 +18,9 @@ urlpatterns = [
 ]
 
 if settings.DEBUG:
+    import debug_toolbar
+    urlpatterns = [
+        path('__debug__/', include(debug_toolbar.urls)),
+    ] + urlpatterns
+
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

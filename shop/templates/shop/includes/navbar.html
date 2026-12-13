@@ -1,6 +1,7 @@
 <header class="main-header">
   <div class="header-inner">
-    <a href="{% url 'home' %}" class="logo">would</a>
+    <a href="{% url 'home' %}" class="logo">ВУД</a>
+
     <nav class="nav">
       <ul class="nav-list">
         <li class="nav-item"><a href="{% url 'catalog' %}">КАТАЛОГ</a></li>
@@ -62,8 +63,18 @@
         </li>
       </ul>
     </nav>
+
     <div class="header-icons">
-      <button class="search-btn" id="searchToggle"><i class="fas fa-search"></i></button>
+      <span class="header-city" title="Город">
+        <i class="fas fa-map-marker-alt"></i>
+        <span class="city-text">г. Санкт-Петербург</span>
+      </span>
+      <a href="tel:+79118629360" class="header-phone" aria-label="Позвонить">
+        <i class="fas fa-phone-alt"></i>
+        <span class="phone-text">+7 (911) 862-93-60</span>
+      </a>
+
+      <button class="search-btn" id="searchToggle" aria-label="Поиск"><i class="fas fa-search"></i></button>
       <form class="search-form" id="searchForm" action="{% url 'catalog' %}" method="get">
         <input type="text" name="q" class="search-input" placeholder="Поиск...">
       </form>
@@ -71,7 +82,7 @@
       <a href="{% url 'wishlist_view' %}"><i class="fas fa-heart"></i></a>
       <a href="{% url 'cart_detail' %}" class="cart-link">
         <i class="fas fa-shopping-bag"></i>
-        <span class="cart-badge" id="cartCounter">0</span>
+        <span class="cart-badge" id="cart-counter">0</span>
       </a>
     </div>
   </div>
@@ -95,13 +106,15 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
+  gap: 20px;
 }
 .logo {
   font-size: 1.6rem;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color: #111;
+  letter-spacing: 0.05em;
 }
 .nav-list {
   display: flex;
@@ -181,7 +194,6 @@
   color: #000;
 }
 
-/* ============ БРЕНДЫ ============ */
 .brands-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
@@ -233,7 +245,7 @@
 
 .header-icons {
   display: flex;
-  gap: 1.2rem;
+  gap: 1rem;
   align-items: center;
 }
 .header-icons a, .search-btn {
@@ -242,7 +254,65 @@
   background: none;
   border: none;
   cursor: pointer;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
 }
+
+/* === Таблетка: город === */
+.header-city {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 30px;
+  background: #F5F5F5;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #111;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+.header-city i {
+  font-size: 11px;
+  color: #666;
+}
+.header-city:hover {
+  background: #EBEBEB;
+}
+
+/* === Таблетка: телефон === */
+.header-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 30px;
+  background: #F5F5F5;
+  font-size: 12px !important;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #111 !important;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.header-phone:hover {
+  background: #111;
+  color: #fff !important;
+}
+.header-phone:hover i {
+  color: #fff;
+}
+.header-phone i {
+  font-size: 11px;
+  color: #666;
+  transition: color 0.2s ease;
+}
+.phone-text, .city-text {
+  white-space: nowrap;
+}
+
 .search-form {
   display: inline-block;
 }
@@ -275,10 +345,16 @@
   border-radius: 50%;
   display: none;
 }
+.cart-link { position: relative; }
+
+@media (max-width: 1200px) {
+  .city-text { display: none; }
+  .header-city { padding: 8px 12px; }
+}
 @media (max-width: 1100px) {
-  .brands-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
+  .brands-grid { grid-template-columns: repeat(4, 1fr); }
+  .phone-text { display: none; }
+  .header-phone { padding: 8px 12px; }
 }
 @media (max-width: 900px) {
   .header-inner {
@@ -321,7 +397,7 @@
   }
 }
 
-/* Стили для главной страницы */
+/* Главная страница — прозрачная шапка */
 body.home-page .main-header {
   background-color: transparent !important;
 }
@@ -351,6 +427,30 @@ body.home-page .mega-menu * {
   background-color: white !important;
   color: #333 !important;
 }
+body.home-page .header-phone,
+body.home-page .header-city {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff !important;
+  backdrop-filter: blur(4px);
+}
+body.home-page .header-phone i,
+body.home-page .header-city i {
+  color: rgba(255, 255, 255, 0.7);
+}
+body.home-page .header-phone:hover,
+body.home-page .header-city:hover {
+  background: #fff;
+  color: #111 !important;
+}
+body.home-page .main-header:hover .header-phone,
+body.home-page .main-header:hover .header-city {
+  background: #F5F5F5;
+  color: #111 !important;
+}
+body.home-page .main-header:hover .header-phone i,
+body.home-page .main-header:hover .header-city i {
+  color: #666;
+}
 </style>
 
 <script>
@@ -377,7 +477,7 @@ body.home-page .mega-menu * {
     })
     .then(r => r.json())
     .then(data => {
-      const counter = document.getElementById('cartCounter');
+      const counter = document.getElementById('cart-counter');
       if (counter && data.total_items > 0) {
         counter.textContent = data.total_items;
         counter.style.display = 'inline-block';

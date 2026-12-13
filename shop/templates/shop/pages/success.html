@@ -60,7 +60,7 @@
         background: #EFEFEF;
         border-radius: 16px;
         padding: 32px;
-        margin-bottom: 32px;
+        margin-bottom: 24px;
         text-align: left;
         animation: fadeInUp 0.5s ease-out 0.3s both;
     }
@@ -125,6 +125,34 @@
         font-size: 8px;
     }
 
+    /* Кнопка "Подробнее о заказе" внутри карточки */
+    .order-detail-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        margin-top: 24px;
+        padding: 14px 24px;
+        background: transparent;
+        color: #111;
+        border: 1.5px solid #111;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        font-family: inherit;
+        cursor: pointer;
+    }
+    .order-detail-btn:hover {
+        background: #111;
+        color: #fff;
+    }
+    .order-detail-btn i {
+        font-size: 14px;
+    }
+
     /* Кнопки */
     .success-actions {
         display: grid;
@@ -183,6 +211,16 @@
         margin-right: 6px;
     }
 
+    .success-info a {
+        color: #111;
+        text-decoration: none;
+        font-weight: 500;
+        transition: opacity 0.2s;
+    }
+    .success-info a:hover {
+        opacity: 0.7;
+    }
+
     @media (max-width: 600px) {
         .success-page {
             margin-top: 100px;
@@ -222,18 +260,15 @@
 {% block content %}
 <div class="success-page">
 
-    <!-- Анимированная галочка -->
     <div class="success-icon">
         <i class="fas fa-check"></i>
     </div>
 
     <h1 class="success-title">Спасибо за заказ!</h1>
     <p class="success-subtitle">
-        Мы получили ваш заказ и уже начали его обработку.<br>
-        Менеджер свяжется с вами в ближайшее время.
+        Мы получили ваш заказ и уже начали его обработку.
     </p>
 
-    <!-- Карточка с информацией о заказе -->
     <div class="order-card">
         <div class="order-card-title">Информация о заказе</div>
 
@@ -249,7 +284,7 @@
 
         <div class="order-row">
             <span class="order-label">Сумма заказа</span>
-            <span class="order-value">{{ order.total_amount|floatformat:0 }} ₽</span>
+            <span class="order-value">{{ order.grand_total|floatformat:0 }} ₽</span>
         </div>
 
         <div class="order-row">
@@ -269,9 +304,12 @@
                 {{ order.get_status_display }}
             </span>
         </div>
+
+        <a href="{% url 'order_detail' order.id %}" class="order-detail-btn">
+            <i class="fas fa-receipt"></i> Подробнее о заказе
+        </a>
     </div>
 
-    <!-- Кнопки -->
     <div class="success-actions">
         <a href="{% url 'profile' %}" class="btn btn-primary">
             <i class="fas fa-box"></i> Мои заказы
@@ -281,12 +319,11 @@
         </a>
     </div>
 
-    <!-- Информация -->
     <div class="success-info">
         <i class="fas fa-info-circle"></i>
         Если у вас возникли вопросы, свяжитесь с нами по телефону
-        <strong style="color: #111;">+7 (999) 123-45-67</strong>
-        или email <strong style="color: #111;">info@would.ru</strong>
+        <a href="tel:+79118629360">+7 (911) 862-93-60</a>
+        или email <a href="mailto:uretardfromkld@would.ru">uretardfromkld@would.ru</a>
     </div>
 
 </div>

@@ -18,7 +18,6 @@ def add_to_wishlist(request, product_id):
     product = get_object_or_404(Product, id=product_id)
     Wishlist.objects.get_or_create(user=request.user, product=product)
 
-    # Возврат туда, откуда пришёл
     next_url = request.META.get('HTTP_REFERER')
     if next_url:
         return redirect(next_url)
@@ -29,16 +28,18 @@ def add_to_wishlist(request, product_id):
 def remove_from_wishlist(request, product_id):
     Wishlist.objects.filter(user=request.user, product_id=product_id).delete()
 
-    # Возврат туда, откуда пришёл
     next_url = request.META.get('HTTP_REFERER')
     if next_url:
         return redirect(next_url)
     return redirect('wishlist_view')
 
 
-@login_required
 @require_http_methods(["POST"])
 def toggle_wishlist_ajax(request):
+    # Аноним — возвращаем JSON с редиректом, чтобы фронт корректно обработал
+    if not request.user.is_authenticated:
+        return JsonResponse({'success': False, 'redirect': '/accounts/login/'})
+
     try:
         data = json.loads(request.body)
         product_id = data.get('product_id')

@@ -152,9 +152,21 @@ class ProductVariant(models.Model):
     size = models.CharField("Размер/Тип", max_length=50, blank=True)
     stock = models.PositiveIntegerField("Остаток", default=10)
     image = models.ImageField("Фото вариации", upload_to='variants/', blank=True)
+    price_modifier = models.DecimalField(
+        "Надбавка к цене",
+        max_digits=10,
+        decimal_places=2,
+        default=0,
+        help_text="Например: +500 за Gold, +1500 за Titanium"
+    )
 
     def __str__(self):
         return f"{self.product.name} — {self.color} {self.size}"
+
+    @property
+    def final_price(self):
+        """Цена варианта = цена товара + надбавка."""
+        return float(self.product.final_price) + float(self.price_modifier)
 
 
 @receiver(post_save, sender=Product)

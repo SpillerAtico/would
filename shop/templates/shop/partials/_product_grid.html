@@ -1,0 +1,28 @@
+{% for product in products %}
+<div class="product-card" onclick="window.location.href='{{ product.get_absolute_url }}'">
+    <div class="product-image">
+        {% if product.preview_image_1 %}
+            <img class="img-slide first" src="{{ product.preview_image_1 }}" alt="{{ product.name }}">
+        {% endif %}
+        {% if product.preview_image_2 %}
+            <img class="img-slide second" src="{{ product.preview_image_2 }}" alt="{{ product.name }}">
+        {% endif %}
+        <button onclick="event.stopPropagation(); toggleWishlist({{ product.id }}, this)" class="heart-icon {% if product.id in wishlist_ids %}active{% endif %}">
+            <i class="{% if product.id in wishlist_ids %}fa-solid{% else %}fa-regular{% endif %} fa-heart"></i>
+        </button>
+    </div>
+    <div class="product-info">
+        <div class="product-title">{{ product.name }}</div>
+        <div class="price-wrapper">
+            <span class="current-price">{{ product.final_price|floatformat:0 }} ₽</span>
+            {% if product.discount_price %}
+                <span class="old-price">{{ product.price|floatformat:0 }} ₽</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% empty %}
+<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #888;">
+    Ничего не найдено. Измените фильтры.
+</div>
+{% endfor %}

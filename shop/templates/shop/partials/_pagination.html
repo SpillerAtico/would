@@ -1,0 +1,30 @@
+{% load query_tags %}
+{% if page_obj.has_other_pages %}
+    {% if page_obj.has_previous %}
+        <a href="?{% querystring page=page_obj.previous_page_number %}" class="page-btn prev-next" onclick="return ajaxPage(event, {{ page_obj.previous_page_number }})">
+            <i class="fas fa-chevron-left"></i>
+        </a>
+    {% else %}
+        <button class="page-btn prev-next" disabled><i class="fas fa-chevron-left"></i></button>
+    {% endif %}
+
+    {% for num in page_obj.paginator.page_range %}
+        {% if num == 1 or num == page_obj.paginator.num_pages or num >= page_obj.number|add:'-1' and num <= page_obj.number|add:'1' %}
+            {% if num == page_obj.number %}
+                <button class="page-btn active">{{ num }}</button>
+            {% else %}
+                <a href="?{% querystring page=num %}" class="page-btn" onclick="return ajaxPage(event, {{ num }})">{{ num }}</a>
+            {% endif %}
+        {% elif num == page_obj.number|add:'-2' or num == page_obj.number|add:'2' %}
+            <span style="padding: 0 6px; color: #888;">...</span>
+        {% endif %}
+    {% endfor %}
+
+    {% if page_obj.has_next %}
+        <a href="?{% querystring page=page_obj.next_page_number %}" class="page-btn prev-next" onclick="return ajaxPage(event, {{ page_obj.next_page_number }})">
+            <i class="fas fa-chevron-right"></i>
+        </a>
+    {% else %}
+        <button class="page-btn prev-next" disabled><i class="fas fa-chevron-right"></i></button>
+    {% endif %}
+{% endif %}

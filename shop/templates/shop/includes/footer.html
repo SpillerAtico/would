@@ -1,27 +1,32 @@
 <footer class="site-footer">
     <div class="footer-container">
         <div class="footer-section">
-            <h4 class="brand">would</h4>
+            <h4 class="brand">ВУД</h4>
             <p>Стильные очки для каждого дня.<br>Качество и комфорт.</p>
         </div>
         <div class="footer-section">
             <h4>Контакты</h4>
-            <p>Email: uretardfromkld@would.ru</p>
-            <p>Телефон: +7 (123) 456-78-90</p>
-            <p>Адрес: Москва, ул. Тверская, 15</p>
+            <p><a href="tel:+79118629360">+7 (911) 862-93-60</a></p>
+            <p>Санкт-Петербург,<br>площадь Стачек, 5</p>
+            <p><a href="mailto:uretardfromkld@would.ru">uretardfromkld@would.ru</a></p>
         </div>
         <div class="footer-section">
             <h4>Следите за нами</h4>
             <div class="social-links">
-                <a href="#"><i class="fab fa-telegram"></i></a>
-                <a href="#"><i class="fab fa-vk"></i></a>
-                <a href="#"><i class="fab fa-instagram"></i></a>
-                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="https://vk.ru/uretardd" target="_blank" rel="noopener" aria-label="ВКонтакте">
+                    <i class="fab fa-vk"></i>
+                </a>
+                <a href="#" aria-label="Telegram">
+                    <i class="fab fa-telegram"></i>
+                </a>
+                <a href="#" aria-label="YouTube">
+                    <i class="fab fa-youtube"></i>
+                </a>
             </div>
         </div>
     </div>
     <div class="copyright">
-        <p>&copy; 2026 <span class="brand">would</span>. Все права защищены.</p>
+        <p>&copy; 2026 <span class="brand">ВУД</span>. Все права защищены.</p>
     </div>
 </footer>
 
@@ -32,7 +37,6 @@
         margin-top: 60px;
         border-top: 1px solid #e5e5e5;
     }
-
     .footer-container {
         max-width: 1300px;
         margin: 0 auto;
@@ -40,7 +44,6 @@
         grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
         gap: 40px;
     }
-
     .footer-section h4 {
         font-size: 0.75rem;
         font-weight: 600;
@@ -48,15 +51,13 @@
         margin-bottom: 16px;
         color: #111111;
     }
-
     .brand {
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        font-weight: 600;
+        font-weight: 700;
         font-size: 0.85rem;
-        letter-spacing: 0.02em;
+        letter-spacing: 0.05em;
         text-transform: none;
     }
-
     .footer-section p,
     .footer-section a {
         font-size: 0.85rem;
@@ -65,26 +66,31 @@
         line-height: 1.8;
         transition: color 0.2s ease;
     }
-
-    .footer-section a:hover {
-        color: #111111;
-    }
-
+    .footer-section a:hover { color: #111111; }
     .social-links {
         display: flex;
-        gap: 20px;
+        gap: 16px;
         margin-top: 8px;
     }
-
     .social-links a {
-        font-size: 1.2rem;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
         color: #555555;
+        transition: all 0.2s ease;
+        border: 1px solid #e5e5e5;
     }
-
     .social-links a:hover {
-        color: #111111;
+        background: #111;
+        color: #fff;
+        border-color: #111;
+        transform: translateY(-2px);
     }
-
     .copyright {
         text-align: center;
         padding-top: 32px;
@@ -93,14 +99,8 @@
         font-size: 0.75rem;
         color: #888888;
     }
-
     @media (max-width: 768px) {
-        .site-footer {
-            padding: 32px 16px 20px;
-            margin-top: 40px;
-        }
-        .footer-container {
-            gap: 24px;
-        }
+        .site-footer { padding: 32px 16px 20px; margin-top: 40px; }
+        .footer-container { gap: 24px; }
     }
 </style>

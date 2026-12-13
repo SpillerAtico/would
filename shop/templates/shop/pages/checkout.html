@@ -1,341 +1,178 @@
 {% extends 'shop/base.html' %}
 {% load static %}
 
-{% block title %}Оформление заказа — would{% endblock %}
+{% block title %}Оформление заказа — ВУД{% endblock %}
 
 {% block extra_css %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <style>
-    .checkout-page {
-        max-width: 1200px;
-        margin: 120px auto 60px;
-        padding: 0 20px;
+    .checkout-page { max-width: 1200px; margin: 120px auto 60px; padding: 0 20px; }
+    .checkout-title { font-size: 32px; font-weight: 600; margin-bottom: 8px; }
+    .checkout-subtitle { font-size: 15px; color: #888; margin-bottom: 40px; }
+    .checkout-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; }
+    .checkout-form-block { background: #EFEFEF; border-radius: 12px; padding: 32px; }
+    .form-section { margin-bottom: 32px; }
+    .form-section:last-of-type { margin-bottom: 0; }
+    .form-section-title { font-size: 16px; font-weight: 600; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+    .form-section-title .num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #111; color: #fff; font-size: 12px; font-weight: 600; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .form-row.triple { grid-template-columns: 1fr 1fr 1fr; }
+    .form-row.single { grid-template-columns: 1fr; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 13px; font-weight: 500; color: #555; }
+    .form-group label .req { color: #e53935; }
+    .form-input, .form-textarea, .form-select { width: 100%; padding: 12px 16px; border: 1px solid transparent; border-radius: 8px; font-size: 15px; font-family: inherit; background: #fff; transition: border-color 0.2s, box-shadow 0.2s; outline: none; color: #111; }
+    .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: #111; box-shadow: 0 0 0 3px rgba(0,0,0,0.05); }
+    .form-textarea { resize: vertical; min-height: 90px; line-height: 1.5; }
+    .form-select { appearance: none; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px; cursor: pointer; }
+
+    .details-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 600px) { .details-grid { grid-template-columns: 1fr 1fr; } }
+    .details-grid .form-input { padding: 10px 14px; font-size: 14px; }
+
+    .date-pills { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+    @media (max-width: 600px) { .date-pills { grid-template-columns: repeat(3, 1fr); } }
+    .date-pill {
+        padding: 12px 8px; background: #fff; border: 1.5px solid #e5e5e5;
+        border-radius: 10px; font-size: 13px; font-weight: 500; color: #111;
+        cursor: pointer; text-align: center; transition: all 0.15s ease;
+        font-family: inherit; line-height: 1.3;
     }
+    .date-pill:hover { border-color: #999; }
+    .date-pill.active { background: #111; border-color: #111; color: #fff; }
+    .date-pill .date-day { font-weight: 600; font-size: 15px; display: block; }
+    .date-pill .date-month { font-size: 11px; opacity: 0.7; text-transform: lowercase; }
 
-    .checkout-title {
-        font-size: 32px;
-        font-weight: 600;
-        margin-bottom: 8px;
+    .switch-row {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 16px; padding: 14px 18px; background: #fff; border-radius: 10px;
+        cursor: pointer; user-select: none; transition: background 0.15s ease;
     }
+    .switch-row:hover { background: #FAFAFA; }
+    .switch-text { font-size: 14px; font-weight: 500; color: #111; }
+    .switch-hint { font-size: 12px; color: #888; margin-top: 2px; }
+    .switch { position: relative; display: inline-block; width: 44px; height: 26px; flex-shrink: 0; }
+    .switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+    .switch-slider { position: absolute; cursor: pointer; inset: 0; background: #D5D5D5; border-radius: 26px; transition: background 0.2s ease; }
+    .switch-slider::before { content: ''; position: absolute; height: 20px; width: 20px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: transform 0.2s ease; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+    .switch input:checked + .switch-slider { background: #111; }
+    .switch input:checked + .switch-slider::before { transform: translateX(18px); }
 
-    .checkout-subtitle {
-        font-size: 15px;
-        color: #888;
-        margin-bottom: 40px;
+    .method-grid { display: grid; gap: 10px; }
+    .method-option {
+        position: relative; display: flex; align-items: center; gap: 14px;
+        padding: 16px 18px; background: #fff; border: 1.5px solid #e5e5e5;
+        border-radius: 10px; cursor: pointer; transition: all 0.15s ease;
     }
+    .method-option:hover { border-color: #999; }
+    .method-option input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+    .method-radio { width: 20px; height: 20px; border: 1.5px solid #ccc; border-radius: 50%; flex-shrink: 0; position: relative; transition: all 0.15s ease; display: flex; align-items: center; justify-content: center; }
+    .method-radio::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #111; transform: scale(0); transition: transform 0.15s ease; }
+    .method-option input[type="radio"]:checked ~ .method-radio { border-color: #111; }
+    .method-option input[type="radio"]:checked ~ .method-radio::after { transform: scale(1); }
+    .method-option:has(input:checked) { border-color: #111; background: #FAFAFA; }
+    .method-info { flex: 1; min-width: 0; }
+    .method-title { font-size: 14px; font-weight: 600; color: #111; margin-bottom: 2px; }
+    .method-desc { font-size: 12px; color: #888; line-height: 1.4; }
+    .method-price { font-size: 14px; font-weight: 600; color: #111; flex-shrink: 0; white-space: nowrap; }
+    .method-price.free { color: #2e7d32; }
 
-    .checkout-grid {
-        display: grid;
-        grid-template-columns: 1.5fr 1fr;
-        gap: 40px;
+    .address-field {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        width: 100%; padding: 14px 18px; background: #fff; border: 1px solid transparent;
+        border-radius: 8px; font-size: 15px; font-family: inherit; cursor: pointer;
+        transition: border-color 0.2s, box-shadow 0.2s; text-align: left; color: #111;
     }
+    .address-field:hover { border-color: #111; }
+    .address-field .placeholder { color: #999; }
+    .address-field .icon { color: #111; opacity: 0.6; font-size: 16px; }
 
-    /* ============ ФОРМА ============ */
-    .checkout-form-block {
-        background: #EFEFEF;
-        border-radius: 12px;
-        padding: 32px;
+    .checkout-summary { background: #EFEFEF; border-radius: 12px; padding: 32px; align-self: start; position: sticky; top: 100px; }
+    .summary-title { font-size: 18px; font-weight: 600; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #ddd; }
+    .summary-items { display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px; max-height: 300px; overflow-y: auto; padding-right: 4px; }
+    .summary-item { display: flex; gap: 12px; align-items: center; }
+    .summary-item-image { width: 60px; height: 60px; flex-shrink: 0; background: #fff; border-radius: 6px; overflow: hidden; }
+    .summary-item-image img { width: 100%; height: 100%; object-fit: contain; }
+    .summary-item-info { flex: 1; min-width: 0; }
+    .summary-item-name { font-size: 14px; font-weight: 500; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .summary-item-qty { font-size: 12px; color: #888; }
+    .summary-item-price { font-size: 14px; font-weight: 600; flex-shrink: 0; }
+    .summary-divider { border: none; border-top: 1px solid #ddd; margin: 20px 0; }
+    .summary-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 8px 0; font-size: 15px; }
+    .summary-row > span:first-child { flex-shrink: 0; color: #555; }
+    .summary-row > span:last-child { text-align: right; color: #111; font-weight: 500; }
+    .summary-total { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; margin-top: 16px; border-top: 1px solid #ddd; font-size: 16px; font-weight: 600; }
+    .summary-total .total-price { font-size: 26px; font-weight: 700; }
+    .checkout-submit { display: block; width: 100%; padding: 16px; background: #111; color: #fff; text-align: center; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.2s; margin-top: 24px; font-family: inherit; }
+    .checkout-submit:hover { background: #333; }
+    .checkout-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+    .back-to-cart { display: inline-block; margin-top: 16px; color: #888; text-decoration: none; font-size: 14px; }
+    .back-to-cart:hover { color: #111; }
+    .error-banner { background: #FEE; color: #C62828; padding: 14px 18px; border-radius: 8px; margin-bottom: 24px; font-size: 14px; }
+
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center; padding: 20px; }
+    .modal-overlay.visible { display: flex; }
+    .modal-box { background: #fff; border-radius: 16px; width: 100%; max-width: 720px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+    .modal-header { padding: 20px 24px; border-bottom: 1px solid #eee; display: flex; align-items: center; justify-content: space-between; }
+    .modal-title { font-size: 18px; font-weight: 600; }
+    .modal-close { background: none; border: none; font-size: 22px; color: #999; cursor: pointer; padding: 4px 8px; border-radius: 6px; }
+    .modal-close:hover { background: #f5f5f5; color: #111; }
+    .modal-body { padding: 20px 24px; overflow-y: auto; flex: 1; }
+    .address-search { position: relative; margin-bottom: 16px; z-index: 9999; }
+    .address-search input { width: 100%; padding: 12px 16px; border: 1px solid #ddd; border-radius: 8px; font-size: 15px; font-family: inherit; outline: none; }
+    .address-search input:focus { border-color: #111; }
+    .suggestions-list { position: absolute; top: calc(100% + 4px); left: 0; right: 0; background: #fff; border: 1px solid #eee; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.15); max-height: 260px; overflow-y: auto; z-index: 9999; display: none; }
+    .suggestions-list.visible { display: block; }
+    .suggestion-item { padding: 12px 16px; cursor: pointer; font-size: 14px; border-bottom: 1px solid #f5f5f5; }
+    .suggestion-item:last-child { border-bottom: none; }
+    .suggestion-item:hover { background: #f5f5f5; }
+    #map { width: 100%; height: 320px; border-radius: 8px; overflow: hidden; background: #f5f5f5; position: relative; z-index: 1; }
+
+    .selected-address {
+        margin-top: 16px; padding: 14px 18px; background: #F5F5F5;
+        border-radius: 10px; font-size: 13px; color: #666; min-height: 60px;
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 16px; transition: background 0.2s ease;
     }
+    .selected-address.has-value { background: #111; color: #fff; }
+    .selected-address .sa-info { flex: 1; min-width: 0; line-height: 1.5; }
+    .selected-address .sa-address { font-size: 13px; opacity: 0.75; margin-bottom: 4px; word-break: break-word; }
+    .selected-address .sa-price { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+    .selected-address .sa-price small { font-size: 12px; font-weight: 500; opacity: 0.6; margin-left: 6px; }
+    .selected-address .sa-loading { font-size: 13px; opacity: 0.7; }
 
-    .form-section {
-        margin-bottom: 32px;
-    }
+    .modal-footer { padding: 16px 24px; border-top: 1px solid #eee; display: flex; gap: 12px; justify-content: flex-end; }
+    .modal-btn { padding: 12px 24px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; font-family: inherit; }
+    .modal-btn.secondary { background: #F5F5F5; color: #111; }
+    .modal-btn.secondary:hover { background: #E5E5E5; }
+    .modal-btn.primary { background: #111; color: #fff; }
+    .modal-btn.primary:hover { background: #333; }
+    .modal-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    .form-section:last-of-type {
-        margin-bottom: 0;
-    }
-
-    .form-section-title {
-        font-size: 16px;
-        font-weight: 600;
-        margin-bottom: 20px;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-    }
-
-    .form-section-title .num {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 24px;
-        height: 24px;
-        border-radius: 50%;
-        background: #111;
-        color: #fff;
-        font-size: 12px;
-        font-weight: 600;
-    }
-
-    .form-row {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 16px;
-        margin-bottom: 16px;
-    }
-
-    .form-row.single {
-        grid-template-columns: 1fr;
-    }
-
-    .form-group {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-    }
-
-    .form-group label {
-        font-size: 13px;
-        font-weight: 500;
-        color: #555;
-    }
-
-    .form-group label .req {
-        color: #e53935;
-    }
-
-    .form-input,
-    .form-textarea {
-        width: 100%;
-        padding: 12px 16px;
-        border: 1px solid transparent;
-        border-radius: 8px;
-        font-size: 15px;
-        font-family: inherit;
-        background: #fff;
-        transition: border-color 0.2s, box-shadow 0.2s;
-        outline: none;
-        color: #111;
-    }
-
-    .form-input:focus,
-    .form-textarea:focus {
-        border-color: #111;
-        box-shadow: 0 0 0 3px rgba(0,0,0,0.05);
-    }
-
-    .form-textarea {
-        resize: vertical;
-        min-height: 90px;
-        line-height: 1.5;
-    }
-
-    /* ============ СВОДКА ============ */
-    .checkout-summary {
-        background: #EFEFEF;
-        border-radius: 12px;
-        padding: 32px;
-        align-self: start;
-        position: sticky;
-        top: 100px;
-    }
-
-    .summary-title {
-        font-size: 18px;
-        font-weight: 600;
-        margin-bottom: 20px;
-        padding-bottom: 16px;
-        border-bottom: 1px solid #ddd;
-    }
-
-    .summary-items {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        margin-bottom: 20px;
-        max-height: 300px;
-        overflow-y: auto;
-        padding-right: 4px;
-    }
-
-    .summary-items::-webkit-scrollbar {
-        width: 4px;
-    }
-
-    .summary-items::-webkit-scrollbar-thumb {
-        background: #ccc;
-        border-radius: 2px;
-    }
-
-    .summary-item {
-        display: flex;
-        gap: 12px;
-        align-items: center;
-    }
-
-    .summary-item-image {
-        width: 60px;
-        height: 60px;
-        flex-shrink: 0;
-        background: #fff;
-        border-radius: 6px;
-        overflow: hidden;
-    }
-
-    .summary-item-image img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-    }
-
-    .summary-item-info {
-        flex: 1;
-        min-width: 0;
-    }
-
-    .summary-item-name {
-        font-size: 14px;
-        font-weight: 500;
-        margin-bottom: 2px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-
-    .summary-item-qty {
-        font-size: 12px;
-        color: #888;
-    }
-
-    .summary-item-price {
-        font-size: 14px;
-        font-weight: 600;
-        flex-shrink: 0;
-    }
-
-    .summary-divider {
-        border: none;
-        border-top: 1px solid #ddd;
-        margin: 20px 0;
-    }
-
-    .summary-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 16px;
-        padding: 8px 0;
-        font-size: 15px;
-    }
-
-    .summary-row > span:first-child {
-        flex-shrink: 0;
-        color: #555;
-    }
-
-    .summary-row > span:last-child {
-        text-align: right;
-        color: #111;
-        font-weight: 500;
-    }
-
-    .summary-row.delivery > span:last-child {
-        font-weight: 400;
-        font-size: 13px;
-        color: #888;
-        max-width: 150px;
-        line-height: 1.3;
-    }
-
-    .summary-total {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding-top: 20px;
-        margin-top: 16px;
-        border-top: 1px solid #ddd;
-        font-size: 16px;
-        font-weight: 600;
-    }
-
-    .summary-total .total-price {
-        font-size: 26px;
-        font-weight: 700;
-    }
-
-    .checkout-submit {
-        display: block;
-        width: 100%;
-        padding: 16px;
-        background: #111;
-        color: #fff;
-        text-align: center;
-        border: none;
-        border-radius: 8px;
-        font-size: 16px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: background 0.2s, transform 0.1s;
-        margin-top: 24px;
-        font-family: inherit;
-    }
-
-    .checkout-submit:hover {
-        background: #333;
-    }
-
-    .checkout-submit:active {
-        transform: scale(0.98);
-    }
-
-    .checkout-submit:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
-    }
-
-    .back-to-cart {
-        display: inline-block;
-        margin-top: 16px;
-        color: #888;
-        text-decoration: none;
-        font-size: 14px;
-        transition: color 0.2s;
-    }
-
-    .back-to-cart:hover {
-        color: #111;
-    }
-
-    @media (max-width: 900px) {
-        .checkout-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .checkout-summary {
-            position: static;
-        }
-
-        .form-row {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    @media (max-width: 600px) {
-        .checkout-page {
-            margin-top: 100px;
-            padding: 0 16px;
-        }
-
-        .checkout-title {
-            font-size: 24px;
-        }
-
-        .checkout-form-block,
-        .checkout-summary {
-            padding: 20px;
-        }
-    }
+    @media (max-width: 900px) { .checkout-grid { grid-template-columns: 1fr; } .checkout-summary { position: static; } .form-row, .form-row.triple { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .checkout-page { margin-top: 100px; padding: 0 16px; } .checkout-title { font-size: 24px; } .checkout-form-block, .checkout-summary { padding: 20px; } #map { height: 240px; } }
 </style>
 {% endblock %}
 
 {% block content %}
 <div class="checkout-page">
     <h1 class="checkout-title">Оформление заказа</h1>
-    <p class="checkout-subtitle">Заполните данные для доставки — это займёт меньше минуты</p>
+    <p class="checkout-subtitle">Заполните данные — это займёт меньше минуты</p>
+
+    {% if error %}
+        <div class="error-banner">{{ error }}</div>
+    {% endif %}
 
     <form method="POST" id="checkoutForm">
         {% csrf_token %}
-        <div class="checkout-grid">
+        <input type="hidden" name="lat" id="id_lat" value="{{ form_data.lat|default:'' }}">
+        <input type="hidden" name="lon" id="id_lon" value="{{ form_data.lon|default:'' }}">
+        <input type="hidden" name="address" id="id_address" value="{{ form_data.address|default:'' }}">
+        <input type="hidden" name="delivery_method" id="id_delivery_method" value="{{ form_data.delivery_method|default:'courier' }}">
+        <input type="hidden" name="payment_method" id="id_payment_method" value="{{ form_data.payment_method|default:'cash_courier' }}">
+        <input type="hidden" name="delivery_date" id="id_delivery_date" value="{{ form_data.delivery_date|default:'' }}">
 
+        <div class="checkout-grid">
             <div class="checkout-form-block">
 
                 <div class="form-section">
@@ -345,42 +182,146 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label>Имя и фамилия <span class="req">*</span></label>
-                            <input type="text" name="full_name" class="form-input" placeholder="Иван Иванов" required>
+                            <input type="text" name="full_name" class="form-input" placeholder="Иван Иванов" value="{{ form_data.full_name|default:'' }}" required>
                         </div>
                         <div class="form-group">
                             <label>Телефон <span class="req">*</span></label>
-                            <input type="tel" name="phone" class="form-input" placeholder="+7 (___) ___-__-__" required>
+                            <input type="tel" name="phone" class="form-input" placeholder="+7 (___) ___-__-__" value="{{ form_data.phone|default:'' }}" required>
                         </div>
                     </div>
                     <div class="form-row single">
                         <div class="form-group">
-                            <label>Email</label>
-                            <input type="email" name="email" class="form-input" placeholder="example@mail.ru">
+                            <label>Email <span class="req">*</span></label>
+                            <input type="email" name="email" class="form-input" placeholder="example@mail.ru" value="{{ form_data.email|default:'' }}" required>
                         </div>
                     </div>
                 </div>
 
                 <div class="form-section">
                     <div class="form-section-title">
-                        <span class="num">2</span> Адрес доставки
+                        <span class="num">2</span> Способ доставки
                     </div>
-                    <div class="form-row single">
-                        <div class="form-group">
-                            <label>Город <span class="req">*</span></label>
-                            <input type="text" name="city" class="form-input" placeholder="Москва" required>
+                    <div class="method-grid">
+                        <label class="method-option">
+                            <input type="radio" name="delivery_radio" value="pickup" {% if form_data.delivery_method == 'pickup' %}checked{% endif %}>
+                            <span class="method-radio"></span>
+                            <div class="method-info">
+                                <div class="method-title">Самовывоз</div>
+                                <div class="method-desc">Санкт-Петербург, площадь Стачек, 5</div>
+                            </div>
+                            <span class="method-price free">Бесплатно</span>
+                        </label>
+
+                        <label class="method-option">
+                            <input type="radio" name="delivery_radio" value="courier" {% if not form_data.delivery_method or form_data.delivery_method == 'courier' %}checked{% endif %}>
+                            <span class="method-radio"></span>
+                            <div class="method-info">
+                                <div class="method-title">Курьером по Санкт-Петербургу</div>
+                                <div class="method-desc">До двери. Стоимость зависит от расстояния</div>
+                            </div>
+                            <span class="method-price" id="courierPrice">от 300 ₽</span>
+                        </label>
+
+                        <label class="method-option">
+                            <input type="radio" name="delivery_radio" value="post" {% if form_data.delivery_method == 'post' %}checked{% endif %}>
+                            <span class="method-radio"></span>
+                            <div class="method-info">
+                                <div class="method-title">Почтой России</div>
+                                <div class="method-desc">По всей России. Оплата при получении</div>
+                            </div>
+                            <span class="method-price">400 ₽</span>
+                        </label>
+                    </div>
+
+                    <div id="block-courier" style="margin-top: 20px; display: none;">
+                        <div class="form-row single">
+                            <div class="form-group">
+                                <label>Адрес доставки <span class="req">*</span></label>
+                                <button type="button" id="openAddressModal" class="address-field">
+                                    <span id="addressDisplay">
+                                        {% if form_data.address %}{{ form_data.address }}{% else %}<span class="placeholder">Нажмите, чтобы выбрать адрес на карте</span>{% endif %}
+                                    </span>
+                                    <span class="icon"><i class="fas fa-map-marker-alt"></i></span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="details-grid">
+                            <div class="form-group">
+                                <label>Квартира / офис</label>
+                                <input type="text" name="apartment" class="form-input" placeholder="42" value="{{ form_data.apartment|default:'' }}">
+                            </div>
+                            <div class="form-group">
+                                <label>Подъезд</label>
+                                <input type="text" name="entrance" class="form-input" placeholder="3" value="{{ form_data.entrance|default:'' }}">
+                            </div>
+                            <div class="form-group">
+                                <label>Этаж</label>
+                                <input type="text" name="floor" class="form-input" placeholder="5" value="{{ form_data.floor|default:'' }}">
+                            </div>
+                            <div class="form-group">
+                                <label>Домофон</label>
+                                <input type="text" name="intercom" class="form-input" placeholder="42К1234" value="{{ form_data.intercom|default:'' }}">
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 16px;">
+                            <label>Дата доставки</label>
+                            <div class="date-pills" id="datePills"></div>
+                        </div>
+
+                        <div class="form-row single" style="margin-bottom: 16px;">
+                            <div class="form-group">
+                                <label>Время</label>
+                                <select name="delivery_time" class="form-select">
+                                    <option value="">Любое время</option>
+                                    <option value="10:00-14:00" {% if form_data.delivery_time == '10:00-14:00' %}selected{% endif %}>10:00 — 14:00</option>
+                                    <option value="14:00-18:00" {% if form_data.delivery_time == '14:00-18:00' %}selected{% endif %}>14:00 — 18:00</option>
+                                    <option value="18:00-22:00" {% if form_data.delivery_time == '18:00-22:00' %}selected{% endif %}>18:00 — 22:00</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <label class="switch-row">
+                            <div>
+                                <div class="switch-text">Оставить у двери</div>
+                                <div class="switch-hint">Курьер оставит заказ у двери и позвонит вам</div>
+                            </div>
+                            <span class="switch">
+                                <input type="checkbox" name="leave_at_door" id="id_leave_at_door" {% if form_data.leave_at_door %}checked{% endif %}>
+                                <span class="switch-slider"></span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div id="block-post" style="margin-top: 20px; display: none;">
+                        <div class="form-row single">
+                            <div class="form-group">
+                                <label>Отделение Почты России <span class="req">*</span></label>
+                                <button type="button" id="openPostalModal" class="address-field">
+                                    <span id="postalDisplay">
+                                        {% if form_data.address_post %}{{ form_data.address_post }}{% else %}<span class="placeholder">Нажмите, чтобы выбрать отделение на карте</span>{% endif %}
+                                    </span>
+                                    <span class="icon"><i class="fas fa-map-marker-alt"></i></span>
+                                </button>
+                                <input type="hidden" name="address_post" id="id_address_post" value="{{ form_data.address_post|default:'' }}">
+                                <input type="hidden" name="postal_code" id="id_postal_code" value="{{ form_data.postal_code|default:'' }}">
+                            </div>
                         </div>
                     </div>
-                    <div class="form-row single">
-                        <div class="form-group">
-                            <label>Адрес (улица, дом, квартира) <span class="req">*</span></label>
-                            <textarea name="address" class="form-textarea" placeholder="ул. Тверская, д. 15, кв. 42" required></textarea>
-                        </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span class="num">3</span> Способ оплаты
                     </div>
-                    <div class="form-row single">
-                        <div class="form-group">
-                            <label>Комментарий к заказу</label>
-                            <textarea name="comment" class="form-textarea" placeholder="Например: позвоните за час до доставки"></textarea>
-                        </div>
+                    <div class="method-grid" id="paymentMethods"></div>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-group">
+                        <label>Комментарий к заказу</label>
+                        <textarea name="comment" class="form-textarea" placeholder="Например: позвоните за час до доставки">{{ form_data.comment|default:'' }}</textarea>
                     </div>
                 </div>
 
@@ -388,7 +329,6 @@
 
             <div class="checkout-summary">
                 <h3 class="summary-title">Ваш заказ</h3>
-
                 <div class="summary-items">
                     {% for item in cart %}
                         <div class="summary-item">
@@ -414,14 +354,18 @@
                     <span>Товары ({{ cart|length }})</span>
                     <span>{{ cart.get_total_price|floatformat:2 }} ₽</span>
                 </div>
-                <div class="summary-row delivery">
+                <div class="summary-row">
                     <span>Доставка</span>
-                    <span>Рассчитывается<br>при оформлении</span>
+                    <span id="deliveryPrice">—</span>
+                </div>
+                <div class="summary-row" id="codFeeRow" style="display: none;">
+                    <span>Наложенный платёж (3%)</span>
+                    <span id="codFee">—</span>
                 </div>
 
                 <div class="summary-total">
                     <span>Итого</span>
-                    <span class="total-price">{{ cart.get_total_price|floatformat:0 }} ₽</span>
+                    <span class="total-price" id="grandTotal">{{ cart.get_total_price|floatformat:0 }} ₽</span>
                 </div>
 
                 <button type="submit" class="checkout-submit" id="submitBtn">
@@ -432,16 +376,609 @@
                     <i class="fas fa-arrow-left"></i> Вернуться в корзину
                 </a>
             </div>
-
         </div>
     </form>
 </div>
 
+<div class="modal-overlay" id="addressModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <div class="modal-title" id="modalTitle">Выбор адреса доставки</div>
+            <button type="button" class="modal-close" id="closeAddressModal">×</button>
+        </div>
+        <div class="modal-body">
+            <div class="address-search">
+                <input type="text" id="addressSearchInput" placeholder="Начните вводить адрес..." autocomplete="off">
+                <div class="suggestions-list" id="suggestionsList"></div>
+            </div>
+            <div id="map"></div>
+            <div class="selected-address" id="selectedAddress">
+                <div class="sa-info">
+                    <div class="sa-address">Ничего не выбрано</div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="modal-btn secondary" id="cancelAddressBtn">Отмена</button>
+            <button type="button" class="modal-btn primary" id="confirmAddressBtn" disabled>Выбрать</button>
+        </div>
+    </div>
+</div>
+
+{{ cart.get_total_price|stringformat:"s"|json_script:"cart-total-data" }}
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-    document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+    const cartTotal = parseFloat(JSON.parse(document.getElementById('cart-total-data').textContent)) || 0;
+
+    const form = document.getElementById('checkoutForm');
+    const deliveryMethodInput = document.getElementById('id_delivery_method');
+    const paymentMethodInput = document.getElementById('id_payment_method');
+    const paymentMethodsBox = document.getElementById('paymentMethods');
+    const blockCourier = document.getElementById('block-courier');
+    const blockPost = document.getElementById('block-post');
+    const deliveryPriceEl = document.getElementById('deliveryPrice');
+    const codFeeRow = document.getElementById('codFeeRow');
+    const codFeeEl = document.getElementById('codFee');
+    const grandTotalEl = document.getElementById('grandTotal');
+
+    let currentDeliveryPrice = 0;
+    let currentCodFee = 0;
+
+    const MONTHS_SHORT = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+
+    function generateDatePills() {
+        const container = document.getElementById('datePills');
+        if (!container) return;
+        const today = new Date();
+        let html = '';
+        for (let i = 1; i <= 6; i++) {
+            const d = new Date(today);
+            d.setDate(today.getDate() + i);
+            const day = d.getDate();
+            const month = MONTHS_SHORT[d.getMonth()];
+            const iso = d.toISOString().split('T')[0];
+            html += `
+                <button type="button" class="date-pill" data-date="${iso}">
+                    <span class="date-day">${day}</span>
+                    <span class="date-month">${month}</span>
+                </button>
+            `;
+        }
+        container.innerHTML = html;
+        container.querySelectorAll('.date-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                container.querySelectorAll('.date-pill').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('id_delivery_date').value = btn.dataset.date;
+            });
+        });
+        const saved = document.getElementById('id_delivery_date').value;
+        if (saved) {
+            const btn = container.querySelector(`.date-pill[data-date="${saved}"]`);
+            if (btn) btn.classList.add('active');
+        }
+    }
+
+    // ===== БЕЗ ОНЛАЙН-ОПЛАТЫ =====
+    const PAYMENT_METHODS = {
+        pickup: [
+            { value: 'cash_pickup', title: 'Наличными при самовывозе', desc: 'Оплата на складе при получении' },
+        ],
+        courier: [
+            { value: 'cash_courier', title: 'Наличными курьеру', desc: 'Оплата при получении' },
+        ],
+        post: [
+            { value: 'cod', title: 'Наложенный платёж', desc: 'Оплата при получении в отделении Почты' },
+        ],
+    };
+
+    function getSelectedDelivery() {
+        const radio = form.querySelector('input[name="delivery_radio"]:checked');
+        return radio ? radio.value : 'courier';
+    }
+
+    function renderPaymentMethods(deliveryMethod) {
+        const methods = PAYMENT_METHODS[deliveryMethod] || [];
+        const current = paymentMethodInput.value;
+        let html = '';
+        methods.forEach((m, idx) => {
+            const checked = (idx === 0 && !methods.find(x => x.value === current)) || m.value === current;
+            html += `
+                <label class="method-option">
+                    <input type="radio" name="payment_radio" value="${m.value}" ${checked ? 'checked' : ''}>
+                    <span class="method-radio"></span>
+                    <div class="method-info">
+                        <div class="method-title">${m.title}</div>
+                        <div class="method-desc">${m.desc}</div>
+                    </div>
+                </label>
+            `;
+        });
+        paymentMethodsBox.innerHTML = html;
+        const firstRadio = paymentMethodsBox.querySelector('input[name="payment_radio"]');
+        if (firstRadio) paymentMethodInput.value = firstRadio.value;
+        paymentMethodsBox.querySelectorAll('input[name="payment_radio"]').forEach(r => {
+            r.addEventListener('change', () => {
+                paymentMethodInput.value = r.value;
+                updateCodFee();
+                updateTotals();
+            });
+        });
+        updateCodFee();
+        updateTotals();
+    }
+
+    function updateCodFee() {
+        if (paymentMethodInput.value === 'cod') {
+            currentCodFee = Math.round(cartTotal * 0.03 * 100) / 100;
+            codFeeRow.style.display = 'flex';
+            codFeeEl.textContent = currentCodFee.toFixed(0) + ' ₽';
+        } else {
+            currentCodFee = 0;
+            codFeeRow.style.display = 'none';
+        }
+    }
+
+    function updateTotals() {
+        const total = cartTotal + currentDeliveryPrice + currentCodFee;
+        grandTotalEl.textContent = Math.round(total).toLocaleString('ru-RU') + ' ₽';
+    }
+
+    function updateVisibility() {
+        const m = getSelectedDelivery();
+        deliveryMethodInput.value = m;
+        blockCourier.style.display = m === 'courier' ? 'block' : 'none';
+        blockPost.style.display = m === 'post' ? 'block' : 'none';
+
+        if (m === 'pickup') {
+            currentDeliveryPrice = 0;
+            deliveryPriceEl.innerHTML = '<b style="color: #2e7d32;">Бесплатно</b>';
+        } else if (m === 'post') {
+            currentDeliveryPrice = 400;
+            deliveryPriceEl.innerHTML = '<b>400 ₽</b>';
+        } else {
+            currentDeliveryPrice = 0;
+            deliveryPriceEl.textContent = '—';
+            if (hiddenAddress.value) recalcCourier();
+        }
+        renderPaymentMethods(m);
+        updateTotals();
+    }
+
+    form.querySelectorAll('input[name="delivery_radio"]').forEach(r => {
+        r.addEventListener('change', updateVisibility);
+    });
+
+    const openModalBtn = document.getElementById('openAddressModal');
+    const openPostalModalBtn = document.getElementById('openPostalModal');
+    const closeModalBtn = document.getElementById('closeAddressModal');
+    const cancelModalBtn = document.getElementById('cancelAddressBtn');
+    const confirmModalBtn = document.getElementById('confirmAddressBtn');
+    const addressModal = document.getElementById('addressModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const addressDisplay = document.getElementById('addressDisplay');
+    const postalDisplay = document.getElementById('postalDisplay');
+    const hiddenAddress = document.getElementById('id_address');
+    const hiddenLat = document.getElementById('id_lat');
+    const hiddenLon = document.getElementById('id_lon');
+    const hiddenAddressPost = document.getElementById('id_address_post');
+    const hiddenPostalCode = document.getElementById('id_postal_code');
+    const addressSearchInput = document.getElementById('addressSearchInput');
+    const suggestionsList = document.getElementById('suggestionsList');
+    const selectedAddressEl = document.getElementById('selectedAddress');
+
+    let map = null;
+    let marker = null;
+    let officeMarkers = [];
+    let selectedAddress = hiddenAddress.value || '';
+    let selectedLat = parseFloat(hiddenLat.value) || null;
+    let selectedLon = parseFloat(hiddenLon.value) || null;
+    let selectedPostalCode = '';
+    let modalMode = 'courier';
+
+    let modalCalculatedPrice = null;
+    let modalCalculatedDistance = null;
+    const priceCache = {};
+
+    const WAREHOUSE_LAT = 59.901459;
+    const WAREHOUSE_LON = 30.272354;
+
+    function initMap() {
+        if (map) return;
+        map = L.map('map', { zoomControl: true }).setView(
+            [selectedLat || WAREHOUSE_LAT, selectedLon || WAREHOUSE_LON], 13
+        );
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap', maxZoom: 19, subdomains: 'abc',
+        }).addTo(map);
+        L.circleMarker([WAREHOUSE_LAT, WAREHOUSE_LON], {
+            radius: 6, color: '#111', fillColor: '#111', fillOpacity: 0.8,
+        }).addTo(map).bindPopup('Склад');
+
+        if (selectedLat && selectedLon && modalMode === 'courier') {
+            placeMarker(selectedLat, selectedLon);
+            map.setView([selectedLat, selectedLon], 15);
+        }
+
+        map.on('click', function(e) {
+            if (modalMode === 'courier') {
+                placeMarker(e.latlng.lat, e.latlng.lng);
+                reverseGeocode(e.latlng.lat, e.latlng.lng);
+            }
+        });
+    }
+
+    function clearOfficeMarkers() {
+        officeMarkers.forEach(m => map.removeLayer(m));
+        officeMarkers = [];
+    }
+
+    function loadPostalOffices(lat, lon, query) {
+        clearOfficeMarkers();
+        selectedAddress = '';
+        selectedLat = null;
+        selectedLon = null;
+        confirmModalBtn.disabled = true;
+        updateSelectedAddressUI('', null, null, 'post');
+
+        const body = {};
+        if (query) body.query = query;
+        if (lat && lon) { body.lat = lat; body.lon = lon; }
+
+        fetch('/cart/postal-offices/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') },
+            body: JSON.stringify(body)
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (!data.success || !data.offices.length) {
+                updateSelectedAddressUI('', null, null, 'post', 'Отделения не найдены');
+                return;
+            }
+            data.offices.forEach(office => {
+                const m = L.marker([office.lat, office.lon], {
+                    icon: L.divIcon({
+                        className: 'postal-marker',
+                        html: '<div style="background:#111;width:14px;height:14px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.3);"></div>',
+                        iconSize: [20, 20], iconAnchor: [10, 10],
+                    })
+                }).addTo(map);
+                m.on('click', function() {
+                    selectedAddress = office.address;
+                    selectedLat = office.lat;
+                    selectedLon = office.lon;
+                    selectedPostalCode = office.postal_code || '';
+                    confirmModalBtn.disabled = false;
+                    officeMarkers.forEach(om => {
+                        const el = om.getElement();
+                        if (el) el.querySelector('div').style.background = '#111';
+                    });
+                    const el = this.getElement();
+                    if (el) el.querySelector('div').style.background = '#4CAF50';
+                    updateSelectedAddressUI(office.address, null, null, 'post');
+                });
+                officeMarkers.push(m);
+            });
+            if (data.offices.length) map.setView([data.offices[0].lat, data.offices[0].lon], 12);
+        })
+        .catch(() => updateSelectedAddressUI('', null, null, 'post', 'Ошибка загрузки'));
+    }
+
+    function placeMarker(lat, lon) {
+        if (marker) marker.setLatLng([lat, lon]);
+        else {
+            marker = L.marker([lat, lon], { draggable: true }).addTo(map);
+            marker.on('dragend', e => {
+                const pos = e.target.getLatLng();
+                reverseGeocode(pos.lat, pos.lng);
+            });
+        }
+        selectedLat = lat;
+        selectedLon = lon;
+        confirmModalBtn.disabled = false;
+    }
+
+    function reverseGeocode(lat, lon) {
+        fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat=' + lat + '&lon=' + lon + '&accept-language=ru')
+            .then(r => r.json())
+            .then(data => {
+                const addr = data.display_name || (lat.toFixed(5) + ', ' + lon.toFixed(5));
+                selectedAddress = addr;
+                calcPriceForAddress(addr, lat, lon);
+            })
+            .catch(() => {
+                selectedAddress = lat.toFixed(5) + ', ' + lon.toFixed(5);
+                calcPriceForAddress(selectedAddress, lat, lon);
+            });
+    }
+
+    function calcPriceForAddress(address, lat, lon) {
+        const cacheKey = (lat && lon) ? `${lat.toFixed(5)},${lon.toFixed(5)}` : address;
+        if (priceCache[cacheKey]) {
+            const c = priceCache[cacheKey];
+            updateSelectedAddressUI(address, c.price, c.distance, 'courier');
+            return;
+        }
+        updateSelectedAddressUI(address, null, null, 'courier', null, true);
+
+        const body = { method: 'courier', address: address };
+        if (lat && lon) { body.lat = lat; body.lon = lon; }
+
+        fetch('/cart/calculate-delivery/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') },
+            body: JSON.stringify(body)
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                const price = parseFloat(data.delivery_price);
+                const distance = parseFloat(data.distance);
+                priceCache[cacheKey] = { price: price, distance: distance };
+                updateSelectedAddressUI(address, price, distance, 'courier');
+            } else {
+                updateSelectedAddressUI(address, null, null, 'courier', data.error || 'Не удалось рассчитать');
+            }
+        })
+        .catch(() => {
+            updateSelectedAddressUI(address, null, null, 'courier', 'Ошибка соединения');
+        });
+    }
+
+    function updateSelectedAddressUI(address, price, distance, mode, errorText, loading) {
+        if (!selectedAddressEl) return;
+        if (!address) {
+            selectedAddressEl.classList.remove('has-value');
+            selectedAddressEl.innerHTML = `
+                <div class="sa-info">
+                    <div class="sa-address">${errorText || 'Ничего не выбрано'}</div>
+                </div>
+            `;
+            modalCalculatedPrice = null;
+            modalCalculatedDistance = null;
+            return;
+        }
+        if (loading) {
+            selectedAddressEl.classList.remove('has-value');
+            selectedAddressEl.innerHTML = `
+                <div class="sa-info">
+                    <div class="sa-address">${escapeHtml(address)}</div>
+                </div>
+                <div class="sa-loading">Расчёт доставки...</div>
+            `;
+            return;
+        }
+        if (mode === 'post') {
+            selectedAddressEl.classList.add('has-value');
+            selectedAddressEl.innerHTML = `
+                <div class="sa-info">
+                    <div class="sa-address">${escapeHtml(address)}</div>
+                </div>
+                <div class="sa-price">400 ₽<small>Почта</small></div>
+            `;
+            modalCalculatedPrice = 400;
+            return;
+        }
+        if (price !== null && price !== undefined) {
+            selectedAddressEl.classList.add('has-value');
+            const distText = distance ? `<small>${distance} км</small>` : '';
+            selectedAddressEl.innerHTML = `
+                <div class="sa-info">
+                    <div class="sa-address">${escapeHtml(address)}</div>
+                </div>
+                <div class="sa-price">${Math.round(price)} ₽${distText}</div>
+            `;
+            modalCalculatedPrice = price;
+            modalCalculatedDistance = distance;
+        } else {
+            selectedAddressEl.classList.remove('has-value');
+            selectedAddressEl.innerHTML = `
+                <div class="sa-info">
+                    <div class="sa-address">${escapeHtml(address)}</div>
+                </div>
+                <div class="sa-loading">${errorText || 'Не удалось рассчитать'}</div>
+            `;
+            modalCalculatedPrice = null;
+        }
+    }
+
+    function openModal(mode) {
+        modalMode = mode;
+        modalTitle.textContent = mode === 'post' ? 'Выбор отделения Почты' : 'Выбор адреса доставки';
+        addressModal.classList.add('visible');
+        setTimeout(() => {
+            initMap();
+            if (map) map.invalidateSize();
+            if (mode === 'post') {
+                loadPostalOffices(WAREHOUSE_LAT, WAREHOUSE_LON);
+            } else {
+                clearOfficeMarkers();
+                if (selectedLat && selectedLon) {
+                    placeMarker(selectedLat, selectedLon);
+                }
+                if (hiddenAddress.value) {
+                    const savedPrice = parseFloat(hiddenLat.value) && parseFloat(hiddenLon.value)
+                        ? priceCache[`${parseFloat(hiddenLat.value).toFixed(5)},${parseFloat(hiddenLon.value).toFixed(5)}`]
+                        : null;
+                    if (savedPrice) {
+                        updateSelectedAddressUI(hiddenAddress.value, savedPrice.price, savedPrice.distance, 'courier');
+                    } else {
+                        updateSelectedAddressUI(hiddenAddress.value, null, null, 'courier', null, true);
+                        calcPriceForAddress(hiddenAddress.value, hiddenLat.value, hiddenLon.value);
+                    }
+                }
+            }
+        }, 100);
+    }
+
+    function closeModal() {
+        addressModal.classList.remove('visible');
+        suggestionsList.classList.remove('visible');
+    }
+
+    if (openModalBtn) openModalBtn.addEventListener('click', () => openModal('courier'));
+    if (openPostalModalBtn) openPostalModalBtn.addEventListener('click', () => openModal('post'));
+    if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+    if (cancelModalBtn) cancelModalBtn.addEventListener('click', closeModal);
+    if (addressModal) addressModal.addEventListener('click', e => { if (e.target === addressModal) closeModal(); });
+
+    if (confirmModalBtn) {
+        confirmModalBtn.addEventListener('click', () => {
+            if (!selectedAddress) return;
+            if (modalMode === 'post') {
+                hiddenAddressPost.value = selectedAddress;
+                hiddenPostalCode.value = selectedPostalCode || '';
+                hiddenAddress.value = selectedAddress;
+                postalDisplay.innerHTML = selectedAddress;
+                postalDisplay.classList.add('has-value');
+                currentDeliveryPrice = 400;
+                deliveryPriceEl.innerHTML = '<b>400 ₽</b>';
+                updateTotals();
+            } else {
+                hiddenAddress.value = selectedAddress;
+                hiddenLat.value = selectedLat;
+                hiddenLon.value = selectedLon;
+                addressDisplay.innerHTML = selectedAddress;
+                addressDisplay.classList.add('has-value');
+                if (modalCalculatedPrice !== null) {
+                    currentDeliveryPrice = modalCalculatedPrice;
+                    deliveryPriceEl.innerHTML = '<b>' + currentDeliveryPrice.toFixed(0) + ' ₽</b>';
+                    updateTotals();
+                } else {
+                    recalcCourier();
+                }
+            }
+            closeModal();
+        });
+    }
+
+    let searchTimer = null;
+    if (addressSearchInput) {
+        addressSearchInput.addEventListener('input', function() {
+            const q = this.value.trim();
+            clearTimeout(searchTimer);
+            if (q.length < 3) { suggestionsList.classList.remove('visible'); return; }
+            searchTimer = setTimeout(() => {
+                const endpoint = modalMode === 'post' ? '/cart/postal-offices/' : '/cart/suggest-address/';
+                fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') },
+                    body: JSON.stringify({ query: q })
+                })
+                .then(r => r.json())
+                .then(data => {
+                    const items = modalMode === 'post' ? data.offices : data.suggestions;
+                    if (data.success && items && items.length) {
+                        suggestionsList.innerHTML = items.map(s => {
+                            const val = s.value || s.address || '';
+                            return `<div class="suggestion-item" data-value="${escapeHtml(val)}" data-lat="${s.lat}" data-lon="${s.lon}" data-postal="${s.postal_code || ''}">${escapeHtml(val)}</div>`;
+                        }).join('');
+                        suggestionsList.classList.add('visible');
+                    } else suggestionsList.classList.remove('visible');
+                })
+                .catch(() => suggestionsList.classList.remove('visible'));
+            }, 400);
+        });
+    }
+
+    if (suggestionsList) {
+        suggestionsList.addEventListener('click', e => {
+            const item = e.target.closest('.suggestion-item');
+            if (!item) return;
+            const value = item.dataset.value;
+            const lat = parseFloat(item.dataset.lat);
+            const lon = parseFloat(item.dataset.lon);
+            const postal = item.dataset.postal || '';
+
+            if (modalMode === 'post') {
+                selectedAddress = value;
+                selectedPostalCode = postal;
+                hiddenPostalCode.value = postal;
+                if (lat && lon) {
+                    loadPostalOffices(lat, lon);
+                    if (map) map.setView([lat, lon], 12);
+                }
+                confirmModalBtn.disabled = false;
+            } else {
+                selectedAddress = value;
+                if (lat && lon) {
+                    placeMarker(lat, lon);
+                    if (map) map.setView([lat, lon], 16);
+                }
+                confirmModalBtn.disabled = false;
+                calcPriceForAddress(value, lat, lon);
+            }
+
+            addressSearchInput.value = value;
+            suggestionsList.classList.remove('visible');
+        });
+    }
+
+    document.addEventListener('click', e => {
+        if (!e.target.closest('.address-search')) suggestionsList?.classList.remove('visible');
+    });
+
+    function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+    }
+
+    function recalcCourier() {
+        const lat = hiddenLat.value;
+        const lon = hiddenLon.value;
+        const address = hiddenAddress.value;
+        if (!address) return;
+        const body = { method: 'courier', address: address };
+        if (lat && lon) { body.lat = lat; body.lon = lon; }
+        fetch('/cart/calculate-delivery/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') },
+            body: JSON.stringify(body)
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                currentDeliveryPrice = parseFloat(data.delivery_price);
+                deliveryPriceEl.innerHTML = '<b>' + currentDeliveryPrice.toFixed(0) + ' ₽</b>';
+                updateTotals();
+            } else {
+                currentDeliveryPrice = 0;
+                deliveryPriceEl.textContent = '—';
+                updateTotals();
+            }
+        })
+        .catch(() => {
+            currentDeliveryPrice = 0;
+            deliveryPriceEl.textContent = '—';
+            updateTotals();
+        });
+    }
+
+    generateDatePills();
+    updateVisibility();
+
+    form.addEventListener('submit', function() {
         const btn = document.getElementById('submitBtn');
         btn.disabled = true;
         btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Оформляем...';
     });
+
+    function getCookie(name) {
+        let value = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    value = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return value;
+    }
 </script>
 {% endblock %}

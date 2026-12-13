@@ -43,11 +43,13 @@
         font-size: 14px;
     }
 
+    /* ============ Трекинг ============ */
     .tracking {
         background: #EFEFEF;
         border-radius: 16px;
         padding: 40px 32px;
         margin-bottom: 24px;
+        overflow-x: auto;
     }
 
     .tracking-title {
@@ -62,6 +64,7 @@
         justify-content: space-between;
         position: relative;
         margin-bottom: 16px;
+        min-width: 600px;
     }
 
     .tracking-steps::before {
@@ -84,7 +87,7 @@
         background: #111;
         z-index: 1;
         transition: width 0.5s ease;
-        width: calc((100% - 80px) * var(--progress, 0));
+        width: calc((100% - 80px) * {{ order.status_progress }});
     }
 
     .tracking-step {
@@ -148,6 +151,7 @@
         color: #c62828;
     }
 
+    /* ============ Инфо-карточки ============ */
     .order-info-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -174,7 +178,7 @@
         display: flex;
         justify-content: space-between;
         gap: 16px;
-        padding: 8px 0;
+        padding: 10px 0;
         font-size: 14px;
         align-items: flex-start;
         border-bottom: 1px solid #e0e0e0;
@@ -182,12 +186,16 @@
 
     .info-row:last-child {
         border-bottom: none;
+        padding-bottom: 0;
+    }
+    .info-row:first-of-type {
+        padding-top: 0;
     }
 
     .info-label {
         color: #888;
         flex-shrink: 0;
-        min-width: 100px;
+        min-width: 110px;
     }
 
     .info-value {
@@ -199,10 +207,29 @@
     }
 
     .info-value.multiline {
-        text-align: left;
+        text-align: right;
         max-width: 65%;
+        line-height: 1.5;
     }
 
+    .info-value.highlight {
+        color: #2e7d32;
+        font-weight: 600;
+    }
+
+    .info-value.leave-door {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        background: #111;
+        color: #fff;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    /* ============ Товары ============ */
     .order-items {
         background: #EFEFEF;
         border-radius: 12px;
@@ -266,22 +293,33 @@
         flex-shrink: 0;
     }
 
-    .order-total {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
+    /* ============ Итого ============ */
+    .order-totals {
         background: #EFEFEF;
         border-radius: 12px;
         padding: 24px 32px;
         margin-bottom: 24px;
     }
 
-    .order-total-label {
-        font-size: 16px;
-        font-weight: 600;
+    .total-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 6px 0;
+        font-size: 14px;
+        color: #555;
     }
 
-    .order-total-value {
+    .total-row.grand {
+        padding-top: 16px;
+        margin-top: 12px;
+        border-top: 1px solid #ddd;
+        font-size: 16px;
+        font-weight: 600;
+        color: #111;
+    }
+
+    .total-row.grand .value {
         font-size: 28px;
         font-weight: 700;
     }
@@ -309,38 +347,24 @@
         transition: all 0.2s;
     }
 
-    .btn-primary {
-        background: #111;
-        color: #fff;
-    }
-    .btn-primary:hover {
-        background: #333;
-        color: #fff;
-    }
+    .btn-primary { background: #111; color: #fff; }
+    .btn-primary:hover { background: #333; color: #fff; }
 
     .btn-danger {
         background: transparent;
         color: #c62828;
         border: 1px solid #c62828;
     }
-    .btn-danger:hover {
-        background: #c62828;
-        color: #fff;
-    }
+    .btn-danger:hover { background: #c62828; color: #fff; }
 
     .btn-outline {
         background: transparent;
         color: #111;
         border: 1px solid #ddd;
     }
-    .btn-outline:hover {
-        border-color: #111;
-    }
+    .btn-outline:hover { border-color: #111; }
 
-    .btn:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
-    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .notification {
         position: fixed;
@@ -356,46 +380,21 @@
         transition: all 0.3s;
         z-index: 9999;
     }
-    .notification.show {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    .notification.show { opacity: 1; transform: translateY(0); }
     .notification.success { background: #2e7d32; }
     .notification.error { background: #c62828; }
 
     @media (max-width: 768px) {
-        .order-page {
-            margin-top: 100px;
-            padding: 0 16px;
-        }
-        .order-info-grid {
-            grid-template-columns: 1fr;
-        }
-        .tracking {
-            padding: 30px 16px;
-        }
+        .order-page { margin-top: 100px; padding: 0 16px; }
+        .order-info-grid { grid-template-columns: 1fr; }
+        .tracking { padding: 30px 16px; }
         .tracking-steps::before,
-        .tracking-steps::after {
-            left: 20px;
-            right: 20px;
-        }
-        .step-dot {
-            width: 32px;
-            height: 32px;
-            font-size: 13px;
-        }
-        .step-label {
-            font-size: 10px;
-        }
-        .order-actions {
-            grid-template-columns: 1fr;
-        }
-        .order-total {
-            padding: 20px;
-        }
-        .order-total-value {
-            font-size: 22px;
-        }
+        .tracking-steps::after { left: 20px; right: 20px; }
+        .step-dot { width: 32px; height: 32px; font-size: 13px; }
+        .step-label { font-size: 10px; }
+        .order-actions { grid-template-columns: 1fr; }
+        .order-totals { padding: 20px; }
+        .total-row.grand .value { font-size: 22px; }
     }
 </style>
 {% endblock %}
@@ -421,33 +420,15 @@
             </div>
         </div>
     {% else %}
-        <div class="tracking" style="--progress: {{ order.get_status_step|add:'-1' }} / 5;">
+        <div class="tracking">
             <div class="tracking-title">Статус заказа</div>
             <div class="tracking-steps">
-                <div class="tracking-step {% if order.get_status_step >= 1 %}completed{% endif %}">
-                    <div class="step-dot"><i class="fas fa-check"></i></div>
-                    <div class="step-label">Оформлен</div>
-                </div>
-                <div class="tracking-step {% if order.get_status_step >= 2 %}completed{% endif %}">
-                    <div class="step-dot"><i class="fas fa-credit-card"></i></div>
-                    <div class="step-label">Оплачен</div>
-                </div>
-                <div class="tracking-step {% if order.get_status_step == 3 %}active{% elif order.get_status_step > 3 %}completed{% endif %}">
-                    <div class="step-dot"><i class="fas fa-box"></i></div>
-                    <div class="step-label">Собирается</div>
-                </div>
-                <div class="tracking-step {% if order.get_status_step == 4 %}active{% elif order.get_status_step > 4 %}completed{% endif %}">
-                    <div class="step-dot"><i class="fas fa-truck"></i></div>
-                    <div class="step-label">Передан курьеру</div>
-                </div>
-                <div class="tracking-step {% if order.get_status_step == 5 %}active{% elif order.get_status_step > 5 %}completed{% endif %}">
-                    <div class="step-dot"><i class="fas fa-map-marker-alt"></i></div>
-                    <div class="step-label">В пути</div>
-                </div>
-                <div class="tracking-step {% if order.get_status_step >= 6 %}completed{% endif %}">
-                    <div class="step-dot"><i class="fas fa-home"></i></div>
-                    <div class="step-label">Доставлен</div>
-                </div>
+                {% for step in order.status_steps %}
+                    <div class="tracking-step {% if step.state == 'completed' %}completed{% elif step.state == 'active' %}active{% endif %}">
+                        <div class="step-dot"><i class="fas fa-{{ step.icon }}"></i></div>
+                        <div class="step-label">{{ step.label }}</div>
+                    </div>
+                {% endfor %}
             </div>
         </div>
     {% endif %}
@@ -471,9 +452,92 @@
                 <span class="info-label">Телефон</span>
                 <span class="info-value">{{ order.phone }}</span>
             </div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-card-title">Доставка</div>
             <div class="info-row">
-                <span class="info-label">Адрес</span>
-                <span class="info-value">{{ order.address }}</span>
+                <span class="info-label">Способ</span>
+                <span class="info-value">{{ order.delivery_label }}</span>
+            </div>
+
+            {% if order.delivery_method == 'courier' %}
+                <div class="info-row">
+                    <span class="info-label">Адрес</span>
+                    <span class="info-value multiline">{{ order.address }}</span>
+                </div>
+
+                {% if order.apartment or order.entrance or order.floor or order.intercom %}
+                    <div class="info-row">
+                        <span class="info-label">Детали</span>
+                        <span class="info-value multiline">
+                            {% if order.apartment %}кв. {{ order.apartment }}{% endif %}
+                            {% if order.entrance %}{% if order.apartment %}, {% endif %}подъезд {{ order.entrance }}{% endif %}
+                            {% if order.floor %}{% if order.apartment or order.entrance %}, {% endif %}этаж {{ order.floor }}{% endif %}
+                            {% if order.intercom %}{% if order.apartment or order.entrance or order.floor %}, {% endif %}домофон {{ order.intercom }}{% endif %}
+                        </span>
+                    </div>
+                {% endif %}
+
+                {% if order.delivery_date %}
+                    <div class="info-row">
+                        <span class="info-label">Дата</span>
+                        <span class="info-value">{{ order.delivery_date|date:"d.m.Y" }}{% if order.delivery_time %} · {{ order.delivery_time }}{% endif %}</span>
+                    </div>
+                {% endif %}
+
+                {% if order.leave_at_door %}
+                    <div class="info-row">
+                        <span class="info-label">У двери</span>
+                        <span class="info-value"><span class="leave-door"><i class="fas fa-door-closed"></i> Оставить у двери</span></span>
+                    </div>
+                {% endif %}
+
+            {% elif order.delivery_method == 'post' %}
+                <div class="info-row">
+                    <span class="info-label">Отделение</span>
+                    <span class="info-value multiline">{{ order.address }}</span>
+                </div>
+                {% if order.delivery_postal_code %}
+                    <div class="info-row">
+                        <span class="info-label">Индекс</span>
+                        <span class="info-value">{{ order.delivery_postal_code }}</span>
+                    </div>
+                {% endif %}
+
+            {% elif order.delivery_method == 'pickup' %}
+                <div class="info-row">
+                    <span class="info-label">Адрес склада</span>
+                    <span class="info-value multiline">Санкт-Петербург, площадь Стачек, 5</span>
+                </div>
+            {% endif %}
+
+            <div class="info-row">
+                <span class="info-label">Стоимость</span>
+                <span class="info-value">
+                    {% if order.delivery_price %}
+                        {{ order.delivery_price|floatformat:0 }} ₽
+                        {% if order.delivery_method == 'courier' and order.delivery_distance %}
+                            <span style="color:#888;font-weight:400;"> ({{ order.delivery_distance }} км)</span>
+                        {% endif %}
+                    {% else %}
+                        <span class="highlight">Бесплатно</span>
+                    {% endif %}
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="order-info-grid" style="grid-template-columns: 1fr;">
+        <div class="info-card">
+            <div class="info-card-title">Оплата</div>
+            <div class="info-row">
+                <span class="info-label">Способ</span>
+                <span class="info-value">{{ order.payment_label }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Статус</span>
+                <span class="info-value">{{ order.get_status_display }}</span>
             </div>
             {% if order.comment %}
                 <div class="info-row">
@@ -481,17 +545,6 @@
                     <span class="info-value multiline">{{ order.comment }}</span>
                 </div>
             {% endif %}
-        </div>
-        <div class="info-card">
-            <div class="info-card-title">Оплата</div>
-            <div class="info-row">
-                <span class="info-label">Способ</span>
-                <span class="info-value">При получении</span>
-            </div>
-            <div class="info-row">
-                <span class="info-label">Статус</span>
-                <span class="info-value">{{ order.get_status_display }}</span>
-            </div>
         </div>
     </div>
 
@@ -515,9 +568,19 @@
         {% endfor %}
     </div>
 
-    <div class="order-total">
-        <span class="order-total-label">Итого</span>
-        <span class="order-total-value">{{ order.total_amount|floatformat:0 }} ₽</span>
+    <div class="order-totals">
+        <div class="total-row">
+            <span>Товары</span>
+            <span>{{ order.total_amount|floatformat:0 }} ₽</span>
+        </div>
+        <div class="total-row">
+            <span>Доставка</span>
+            <span>{% if order.delivery_price %}{{ order.delivery_price|floatformat:0 }} ₽{% else %}Бесплатно{% endif %}</span>
+        </div>
+        <div class="total-row grand">
+            <span>Итого</span>
+            <span class="value">{{ order.grand_total|floatformat:0 }} ₽</span>
+        </div>
     </div>
 
     <div class="order-actions">

@@ -4,31 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token }}">
-    <title>{% block title %}would — магазин очков{% endblock %}</title>
+    <title>{% block title %}ВУД — магазин очков{% endblock %}</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     {% block extra_css %}{% endblock %}
 
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
             color: #111;
             line-height: 1.5;
             background-color: #fff;
         }
-        body.home-page {
-            background-color: transparent !important;
-        }
-        main {
-            min-height: 100vh;
-        }
+        body.home-page { background-color: transparent !important; }
+        main { min-height: 100vh; }
         .container-custom {
             max-width: 1300px;
             margin: 0 auto;
@@ -36,14 +27,12 @@
         }
         .brand {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 1rem;
-            letter-spacing: 0.02em;
+            letter-spacing: 0.05em;
         }
         @media (max-width: 768px) {
-            .container-custom {
-                padding: 0 16px;
-            }
+            .container-custom { padding: 0 16px; }
         }
     </style>
 </head>
